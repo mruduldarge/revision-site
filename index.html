@@ -1123,6 +1123,76 @@ body.noscroll{overflow:hidden}
 .pp-emb svg{width:70px;height:70px;fill:none;stroke:#e3c77a;stroke-width:2}
 .pp-cover b{font-family:var(--head);font-size:1.15rem;letter-spacing:.2em}.pp-cover span{font-size:.7rem;font-weight:700;letter-spacing:.1em;opacity:.8}
 .pp-cap{margin:0;color:#fff;font-weight:800;text-align:center}
+
+/* ================= given tests ================= */
+.tk-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.76rem;color:#6c6555;margin-top:4px}.tk-meta b{color:#1e2026;font-variant-numeric:tabular-nums}
+.gv-entry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin:12px 0 4px;border-radius:18px;background:linear-gradient(135deg,#173a5e,#0d2238);color:#f2e6c4;border:1px solid #2a5480}
+.gv-entry b{display:block;font-family:var(--head);font-size:1.05rem}.gv-entry small{font-size:.78rem;opacity:.8}.gv-entry i{margin-left:auto;font-style:normal;font-size:1.4rem}
+.gv-pp{font-size:1.8rem}
+.gv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.gv-stats div{padding:10px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}.gv-stats b{display:block;font-family:var(--head);font-size:1.25rem}.gv-stats span{font-size:.72rem;color:var(--ink3);font-weight:700}
+.gv-pass{display:grid;grid-template-columns:1fr 1.25fr;border-radius:10px 10px 10px 10px;overflow:hidden;box-shadow:0 24px 40px -18px rgba(0,0,0,.6);border:8px solid #173a5e;background:#173a5e}
+.gv-pg{position:relative;padding:14px;color:#2b2a26;background:repeating-linear-gradient(45deg,#f5efe0 0 6px,#f1e9d6 6px 12px);display:flex;flex-direction:column;gap:10px;min-height:340px}
+.gv-holder{box-shadow:inset -14px 0 18px -14px rgba(0,0,0,.45)}.gv-visas{box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.45)}
+.gv-ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #cfc3a4;padding-bottom:6px;font-size:.72rem;font-weight:800;color:#7c7260}.gv-ph b{font-family:var(--head);font-size:1rem;color:#2b2a26}
+.gv-id{display:flex;gap:12px;align-items:flex-start;flex:1}
+.gv-photo{width:74px;height:92px;flex:none;border-radius:6px;display:grid;place-items:center;font-family:var(--head);font-size:1.7rem;font-weight:800;color:#173a5e;background:linear-gradient(160deg,#dfe6ee,#b9c6d6);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.gv-id dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.82rem}.gv-id dt{color:#7c7260;font-weight:700;font-size:.7rem;align-self:center}.gv-id dd{margin:0;font-weight:800}
+.gv-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start;justify-items:center;padding:6px 0}
+.gv-st{width:88px;height:88px;padding:0;cursor:pointer;transition:transform .15s}.gv-st:hover{transform:rotate(var(--r)) scale(1.06)}
+.gv-st.sq{border-radius:12px}.gv-st.ov{border-radius:50%/42%;width:96px}
+.gv-st em{font-style:normal;font-size:.6rem;font-weight:800}.gv-st small{font-size:.5rem!important}
+
+.gv-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.gv-nav .btn{color:#2b2a26;border-color:#cfc3a4}
+@media (max-width:700px){.gv-pass{grid-template-columns:1fr}.gv-holder{box-shadow:inset 0 -14px 18px -14px rgba(0,0,0,.45);min-height:0}.gv-visas{box-shadow:inset 0 14px 18px -14px rgba(0,0,0,.45)}.gv-stats{grid-template-columns:repeat(2,1fr)}.gv-st{width:80px;height:80px}.gv-st.ov{width:88px}}
+.gv-list{display:grid;gap:8px}
+.gv-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.gv-seat{flex:none;padding:6px 8px;border-radius:8px;border:2px dashed var(--c);color:var(--c);font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:.74rem;filter:brightness(1.4)}
+.gv-rt{flex:1;min-width:0}.gv-rt b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gv-rt small{font-size:.74rem;color:var(--ink3);font-weight:600}
+.gv-sc{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--bad)}.gv-sc.good{color:var(--ok)}.gv-sc small{font-size:.75rem;color:var(--ink3)}
+/* ticket modal */
+.gv-modal{position:fixed;inset:0;z-index:300;overflow:auto;padding:30px 14px 40px;background:rgba(8,10,14,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.gv-mc{position:relative;max-width:620px;margin:0 auto}
+.gv-x{position:absolute;right:0;top:-22px;z-index:3;color:#fff;background:rgba(255,255,255,.12)!important}
+/* the aged, half-torn ticket */
+.aged{--age:.5;position:relative;margin:24px 18px 20px 0;padding:18px 34px 18px 22px;color:#2a2620;transform:rotate(var(--tilt));
+  background:
+   radial-gradient(ellipse 60% 40% at 85% 80%,rgba(176,128,40,calc(var(--age)*.28)),transparent 70%),
+   radial-gradient(ellipse 40% 30% at 12% 15%,rgba(160,112,30,calc(var(--age)*.22)),transparent 70%),
+   radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(120,84,30,calc(var(--age)*.35)) 100%),
+   linear-gradient(170deg,#f7efd9,#efe0b9);
+  filter:sepia(calc(var(--age)*.35)) contrast(.96) saturate(.9);
+  box-shadow:0 18px 34px -14px rgba(0,0,0,.7),0 2px 0 rgba(0,0,0,.05);
+  clip-path:polygon(0 1%,3% 0,40% .6%,70% 0,calc(100% - 14px) .5%,100% 3%,calc(100% - 6px) 7%,calc(100% - 1px) 11%,calc(100% - 7px) 15%,calc(100% - 2px) 20%,calc(100% - 8px) 24%,calc(100% - 3px) 29%,100% 33%,calc(100% - 6px) 38%,calc(100% - 1px) 42%,calc(100% - 9px) 47%,calc(100% - 3px) 52%,calc(100% - 7px) 56%,100% 61%,calc(100% - 5px) 65%,calc(100% - 1px) 70%,calc(100% - 8px) 74%,calc(100% - 2px) 79%,calc(100% - 6px) 84%,100% 88%,calc(100% - 7px) 93%,calc(100% - 2px) 97%,calc(100% - 10px) 100%,55% 99.4%,20% 100%,0 99%)}
+.aged::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(.25 + var(--age)*.35);mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");background-size:100% 100%,160px 160px}
+.aged::after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 5px,rgba(90,70,40,.25) 5px 7px);-webkit-mask:linear-gradient(90deg,#000,transparent);mask:linear-gradient(90deg,#000,transparent);opacity:.7}
+.ag-crease{position:absolute;pointer-events:none}
+.ag-crease.c1{left:38%;top:-10%;bottom:-10%;width:3px;transform:rotate(4deg);background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(90,66,30,calc(.12 + var(--age)*.2)) 60%,transparent)}
+.ag-crease.c2{left:-5%;right:-5%;top:58%;height:3px;transform:rotate(-2deg);background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(90,66,30,calc(.1 + var(--age)*.18)) 60%,transparent)}
+.ag-ring{position:absolute;right:16%;bottom:-24px;width:110px;height:110px;border-radius:50%;pointer-events:none;border:6px solid rgba(140,96,40,calc(var(--age)*.14));filter:blur(1.2px);border-left-color:transparent}
+.aged > *:not(i){position:relative;opacity:calc(1 - var(--age)*.18)}
+.ag-sub{font-size:.76rem;font-weight:700;color:#6b604c}
+.ag-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.74rem;color:#6b604c;margin-top:3px}.ag-meta b{color:#2a2620}
+.aged h2{font-size:clamp(1.15rem,4.5vw,1.55rem);margin:8px 0 10px;color:#2a2620;line-height:1.15}
+.ag-f{display:flex;border-top:1.5px solid rgba(120,100,60,.35);border-bottom:1.5px solid rgba(120,100,60,.35)}
+.ag-f div{flex:1;padding:7px 0}.ag-f div+div{border-left:1.5px solid rgba(120,100,60,.35);padding-left:10px}
+.ag-f span,.ag-who span{display:block;font-size:.66rem;font-weight:700;color:#8a7e66}.ag-f b{font-family:var(--head);font-size:1.5rem}
+.ag-who{margin-top:8px}.ag-who b{font-size:.95rem}
+.ag-admit{position:absolute!important;right:34px;bottom:18px;transform:rotate(-12deg);padding:4px 10px;border:3px double #b5382c;border-radius:8px;color:#b5382c;text-align:center;font-family:var(--head);opacity:calc(.82 - var(--age)*.25)!important;mix-blend-mode:multiply}
+.ag-admit b{display:block;font-size:1.2rem;letter-spacing:.12em}.ag-admit span{font-size:.58rem;font-weight:800;letter-spacing:.08em}
+.ag-score{position:absolute!important;right:34px;top:14px;transform:rotate(8deg);width:86px;height:86px;border-radius:50%;border:3px solid #1d5fa8;color:#1d5fa8;display:grid;place-content:center;text-align:center;font-family:var(--head);opacity:calc(.8 - var(--age)*.2)!important;mix-blend-mode:multiply;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5.5px #1d5fa8}
+.ag-score b{font-size:1.05rem}.ag-score span{font-size:.5rem;font-weight:800;letter-spacing:.1em}
+.ag-score.void{border-color:#b5382c;color:#b5382c;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5.5px #b5382c}
+@media (max-width:480px){.ag-admit{right:26px;bottom:14px}.ag-admit b{font-size:1rem}.ag-score{width:68px;height:68px;right:24px;top:10px}.aged{padding-right:26px}.aged h2,.ag-meta,.ag-sub{padding-right:62px}}
+.gv-det{display:grid;gap:8px;margin-top:6px}
+.gv-kv{padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;gap:2px}
+.gv-kv span{font-size:.72rem;font-weight:800;color:var(--ink3)}.gv-kv b{font-size:.96rem}.gv-kv small{font-size:.78rem;color:var(--ink2);line-height:1.4}
+.gv-btns{margin-top:12px}
+.gv-st.gv-now{outline:3px dashed rgba(243,181,43,.8);outline-offset:5px}
+.gv-st.gv-now.hit{animation:ppStamp .4s .35s cubic-bezier(.5,0,.75,0) both}
+.gv-nav .btn{background:transparent!important}.gv-nav .btn:disabled{opacity:.35}
 </style></head>
 <body>
 <header id="top"><button id="backBtn" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="logo"><span class="mk" id="mk">SE</span><span class="t" id="ttl">Class 11 Revision</span></div><button class="subjbtn hidden" id="subjBtn" aria-label="Switch subject"></button><span id="syncDot" class="hidden small muted" title="Synced">Synced</span><button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode"></button></header>
@@ -1165,7 +1235,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='4.4'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='4.5'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -1736,7 +1806,7 @@ function renderPractice(el){
   $('#qStart',w).onclick=()=>startQuiz(m,n,df);
   $('#pPaper',w).onclick=()=>openPaperBuilder();
   $('#pFlash',w).onclick=()=>openFlash();
-  const hist=paperHistoryHTML(s.id);if(hist){$('#pHist',w).innerHTML=`<h2 class="sech">Your recent papers</h2>${hist}`;$$('.ph-it',w).forEach(b=>b.onclick=()=>showPaperResult(S.papers.find(p=>p.id===b.dataset.id)));}
+  const hist=paperHistoryHTML(s.id);if(hist){const nG=givenFor(s.id).length;$('#pHist',w).innerHTML=`<button class="gv-entry" id="pGiven"><span class="gv-pp">🛂</span><span><b>Given tests</b><small>${nG} test${nG===1?'':'s'} · passport, stamps and your torn tickets</small></span><i>›</i></button><h2 class="sech">Your recent papers</h2>${hist}`;$('#pGiven',w).onclick=()=>openGivenTests(s.id);$$('.ph-it',w).forEach(b=>b.onclick=()=>showPaperResult(S.papers.find(p=>p.id===b.dataset.id)));}
 }
 function startQuiz(mode,n,df='x'){
   let pool=MCQ.filter(q=>(mode==='mix'?subjOf(q.ch)&&subjOf(q.ch).id===(App.subj||'bio'):q.ch===+mode.slice(1)));
@@ -4571,6 +4641,7 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'4.5',items:['Given tests: every paper you handed in, kept in an exam passport with a visa stamp for each. Tap a stamp to see its half-torn boarding pass – yellowed, creased and fading with age – plus seat, issue time, start and hand-in time, score, marking, anti-cheating and topics.','Seat numbers now mean something: PHY-JM-007 = Physics, JEE Main pattern, your 7th Physics paper. The ticket shows the issue date and time.']},
  {v:'4.4',items:['Exam ticket: an ADMITTED stamp thuds on, then the stub tears off along a ragged edge with paper fibres and falls away.','New Exam Passport: after the tear, a passport opens and gets a visa stamp for this paper next to your earlier ones. Tap to start straight away.']},
  {v:'4.3',items:['Paper maker: in Mix subjects, chapters are grouped under Physics, Chemistry and Biology headings with their own counts.','Biology and mixed-subject papers get a Mix pattern (NEET-like + MHT-CET-like).','Games hub redesigned: colourful game tiles, Today’s pick with bonus points, plays and best scores.','6 new games: Memory Match, Survival, Odd One Out, Which Chapter?, Range Duel and Resultant Rush. The 60-second Speed Round now works in every subject.']},
  {v:'4.2',items:['Parent view removed.','Reset progress now takes three warnings: what you will lose, why you want to reset (reason required), then type RESET after a short countdown. Your name and theme stay.']},
@@ -4865,13 +4936,17 @@ function buildPaper(s,pool,sel,diff,pat,extra){
 }
 
 /* ---------- instructions: the exam ticket ---------- */
+/* Seat = SUBJECT-PATTERN-number: PHY-JM-007 is your 7th Physics paper, JEE Main pattern */
+const SUBJ_CODE={bio:'BIO',phy:'PHY',chem:'CHE',mix:'PCB'},PAT_CODE={neet:'NT',jee:'JM',cet:'CET',mix:'MX'};
+function seatCode(subj,pat,n){return `${SUBJ_CODE[subj]||'SE'}-${PAT_CODE[pat]||'NT'}-${String(n).padStart(3,'0')}`;}
+function fmtWhen(t){const d=new Date(t);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});}
 function barcode(seed){let x=parseInt(hashStr(seed),36)>>>0,s='',p=0;for(let i=0;i<34;i++){x=(x*1103515245+12345)>>>0;const w=1+(x>>>28)%3;if(i%2===0)s+=`<rect x="${p}" y="0" width="${w}" height="34"/>`;p+=w+1;}return `<svg viewBox="0 0 ${p} 34" preserveAspectRatio="none">${s}</svg>`;}
 function paperInstructions(paper){
   const qs=paper.items.map(it=>MCQ.find(q=>q.id===it.id));
   const byPat=countBy(paper.items,it=>it.pat);const nNum=qs.filter(q=>q.num).length;
   const syl={};qs.forEach(q=>{const c=chapOf(q.ch).title;(syl[c]=syl[c]||new Set()).add(topicName(q.t));});
   const sname=paper.subj==='mix'?mixSubject().name:SUBJECTS.find(x=>x.id===paper.subj).name;const bySub=paper.subj==='mix'?countBy(qs,q=>subjOf(q.ch).name):null;const name=S.name?esc(S.name):'No name';
-  const seat=hashStr(paper.id).toUpperCase().slice(-6).padStart(6,'0');
+  if(!paper.seat){paper.seq=(S.papers||[]).filter(p=>p.subj===paper.subj).length+1;paper.seat=seatCode(paper.subj,paper.pat,paper.seq);}paper.issued=Date.now();const seat=paper.seat,issuedTx=fmtWhen(paper.issued);
   const rules=[['⏳','Clock','Starts when you tear the ticket. At zero the paper hands itself in.'],
     ['✏️','Answers','Saved the moment you fill a bubble. You only see right or wrong after you hand in.'],
     ['⚑','Flags','Flag a question to come back to it. Flagged answers still count.'],
@@ -4883,13 +4958,13 @@ function paperInstructions(paper){
    <button class="iconbtn tk-x" aria-label="Close">✕</button>
    <div class="tk">
     <div class="tk-main">
-     <div class="tk-sub">${sname} · ${Object.keys(byPat).map(p=>PATTERNS[p].short).join(' + ')} · ${DIFF[paper.diff]}</div>
+     <div class="tk-sub">${sname} · ${Object.keys(byPat).map(p=>PATTERNS[p].short).join(' + ')} · ${DIFF[paper.diff]}</div><div class="tk-meta"><span>Seat <b>${seat}</b></span><span>Issued <b>${issuedTx}</b></span></div>
      <h1>${paper.title.replace(/ \(.*\)$/,'')}</h1>
      <div class="tk-f"><div><span>Questions</span><b>${qs.length}</b></div><div><span>Marks</span><b>${paper.max}</b></div><div><span>Minutes</span><b>${Math.round(paper.dur/60)}</b></div></div>
      <div class="tk-mark">${Object.entries(byPat).map(([p,n])=>{const P=PATTERNS[p];return `<span><b>${n}</b> × ${P.short} <em class="p">+${P.pos}</em>${P.neg?` <em class="n">−${P.neg}</em>`:' <em>no negative</em>'}</span>`;}).join('')}${nNum?`<span><b>${nNum}</b> numerical – type the value</span>`:''}${bySub?Object.entries(bySub).map(([k,n])=>`<span><b>${n}</b> ${k}</span>`).join(''):''}<span>${Object.entries(countBy(qs,q=>qSec(q))).map(([sec,n])=>`${n} × ${sec/60} min`).join(' + ')}</span></div>
      <details class="tk-syl"><summary>Syllabus · ${Object.keys(syl).length} chapter${Object.keys(syl).length>1?'s':''}</summary>${Object.entries(syl).map(([c,ts])=>`<p><b>${c}</b><br><span>${[...ts].join(' · ')}</span></p>`).join('')}${paper.shortfall.length?`<p class="muted small">Some questions came from other levels for: ${paper.shortfall.join(', ')}</p>`:''}</details>
     </div>
-    <div class="tk-stub"><div class="tk-who"><span>Candidate</span><b>${name}</b></div><div class="tk-who"><span>Seat</span><b>${seat}</b></div><div class="tk-bc">${barcode(paper.id)}</div><div class="tk-who"><span>Issued</span><b>${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</b></div></div>
+    <div class="tk-stub"><div class="tk-who"><span>Candidate</span><b>${name}</b></div><div class="tk-who"><span>Seat</span><b>${seat}</b></div><div class="tk-bc">${barcode(seat)}</div><div class="tk-who"><span>Issued</span><b>${issuedTx}</b></div></div>
    </div>
    <div class="tk-rules">${rules.map(([i,t,x])=>`<div class="tk-r"><i>${i}</i><div><b>${t}</b><p>${x}</p></div></div>`).join('')}</div>
    <label class="tk-pledge"><input type="checkbox" id="piChk"><span class="tk-stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="36"/><text x="50" y="47">FAIR</text><text x="50" y="63">PLAY</text></svg></span><span class="tk-pt">I have read the rules and will not use unfair means.</span></label>
@@ -4937,7 +5012,7 @@ function tearRun(d,paper,seat,sname,done){
   setTimeout(()=>{
     const past=(S.papers||[]).slice(0,7).reverse();const code=x=>({bio:'BIO',phy:'PHY',chem:'CHEM',mix:'PCB'})[x]||'SE';
     const stamp=(p,k,neu)=>{const rot=((k*37)%24)-12,cols=['#b5382c','#1d5fa8','#1d7a4c','#7b3fc6','#a0631c'];const c=cols[(k+(neu?3:0))%cols.length];
-      return `<div class="pp-st ${neu?'neu':''}" style="--r:${rot}deg;--c:${c}"><b>${code(p.subj)}</b><span>${neu?date:new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'}).toUpperCase()}</span><small>${neu?'ENTRY':p.score+'/'+p.max}</small></div>`;};
+      return `<div class="pp-st ${neu?'neu':''}" style="--r:${rot}deg;--c:${c}"><b>${code(p.subj)}</b><span>${neu?date:new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'}).toUpperCase()}</span><small>${neu?seat:p.score+'/'+p.max}</small></div>`;};
     const pp=h(`<div class="pp"><div class="pp-book"><div class="pp-page"><div class="pp-ph"><span>Exam visas</span><b>${(S.papers||[]).length+1}</b></div><div class="pp-grid">${past.map((p,k)=>stamp(p,k)).join('')}${stamp({subj:paper.subj},past.length,true)}</div><div class="pp-mrz">P&lt;SE&lt;${(S.name||'NO NAME').toUpperCase().replace(/[^A-Z]/g,'&lt;').slice(0,14)}&lt;&lt;${seat}&lt;&lt;&lt;</div></div>
       <div class="pp-cover"><div class="pp-emb"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="17"/><path d="M30 8v44M8 30h44"/></svg></div><b>EXAM PASSPORT</b><span>Class 11 Revision · SE</span></div></div><p class="pp-cap">${esc(sname)} paper stamped – good luck!<br><small style="opacity:.6;font-weight:600">Tap to start now</small></p></div>`);
     d.appendChild(pp);
@@ -5028,7 +5103,7 @@ const CBT={
       else if(res[i]==='u'){S.unatt=S.unatt||{};S.unatt[base.key]=Object.assign({},base,{subj:subjOf(q.ch).id,t:Date.now()});}
       else if(res[i]==='c'&&S.wrong[base.key]&&!S.wrong[base.key].fixed){S.wrong[base.key].fixed=true;S.wrong[base.key].fixedAt=Date.now();}});
     const rec={id:p.id,title:p.title,subj:p.subj,pat:p.pat,diff:p.diff,date:Date.now(),qids:p.items.map(x=>x.id),pats:p.items.map(x=>x.pat),ans:st.qs.map((q,i)=>st.ans[i]==null?null:st.ans[i]),
-      res,score,max:p.max,cor,wr,un,used:Math.round((Date.now()-st.t0)/1000),dur:p.dur,perQ:st.perQ.map(x=>Math.round(x/1000)),flags:st.flags,warn:st.warn,auto,wl:WARN_LIMIT,mal:!!st.mal};
+      res,score,max:p.max,name:S.name||'',seat:p.seat,seq:p.seq,issued:p.issued,start:st.t0,cor,wr,un,used:Math.round((Date.now()-st.t0)/1000),dur:p.dur,perQ:st.perQ.map(x=>Math.round(x/1000)),flags:st.flags,warn:st.warn,auto,wl:WARN_LIMIT,mal:!!st.mal};
     S.papers=S.papers||[];S.papers.unshift(rec);S.papers=S.papers.slice(0,60);save();updateBadge();
     this.el.remove();document.body.classList.remove('noscroll');this.st=null;
     showPaperResult(rec,true);}};
@@ -5115,9 +5190,9 @@ function showPaperResult(rec,fresh){
       <div class="card"><h3>Time</h3><p class="small">Used <b>${fm(rec.used)}</b> of ${fm(rec.dur)}${rec.mal?' · submitted automatically for malpractice':rec.auto?' · submitted automatically when time ended':''}. Average <b>${Math.round(rec.perQ.reduce((a,b)=>a+b,0)/Math.max(1,rec.perQ.length))} s</b> a question.</p></div>
       <div class="card"><h3>By topic</h3><div class="pr-topics">${Object.entries(byT).map(([t,v])=>{const n=v.c+v.w+v.u;return `<div class="pr-t"><span>${topicName(t)}</span><div class="pr-bar"><i class="c" style="width:${v.c/n*100}%"></i><i class="w" style="width:${v.w/n*100}%"></i><i class="u" style="width:${v.u/n*100}%"></i></div><b>${v.c}/${n}</b></div>`;}).join('')}</div>
       <p class="small muted"><span class="dot c"></span>correct <span class="dot w"></span>wrong <span class="dot u"></span>unattempted</p></div>
-      <div class="row"><button class="btn" id="prRev">Review answers</button>${rec.wr?`<button class="btn bad" id="prWrong">Fix ${rec.wr} wrong</button>`:''}${rec.un?`<button class="btn ghost" id="prUn">${rec.un} unattempted</button>`:''}</div>`;
+      <div class="row"><button class="btn" id="prRev">Review answers</button><button class="btn ghost" id="prGiven">🛂 Given tests</button>${rec.wr?`<button class="btn bad" id="prWrong">Fix ${rec.wr} wrong</button>`:''}${rec.un?`<button class="btn ghost" id="prUn">${rec.un} unattempted</button>`:''}</div>`;
     if(fresh&&pct>=60)confetti(60);
-    $('#prRev',scr).onclick=()=>reviewPaper(rec);
+    $('#prRev',scr).onclick=()=>reviewPaper(rec);$('#prGiven',scr).onclick=()=>openGivenTests(rec.subj==='mix'?(App.subj||'bio'):rec.subj,rec.id);
     $('#prWrong',scr)&&($('#prWrong',scr).onclick=()=>{App.wrongTab='wrong';App.go('wrong');});
     $('#prUn',scr)&&($('#prUn',scr).onclick=()=>{App.wrongTab='un';App.go('wrong');});
   },'Paper result',{ch:(MCQ.find(q=>q.id===rec.qids[0])||{}).ch||5});
@@ -6039,6 +6114,84 @@ function gRRush(scr){
       $('[data-h=s]',scr).textContent='⭐ '+score;$('[data-h=k]',scr).textContent='🔥 '+streak;setTimeout(show,ok?250:1000);});};
   timer=setInterval(()=>{if(!scr.isConnected)return clearInterval(timer);left--;$('[data-h=t]',scr).textContent='⏱ '+left;$('.tb',scr).style.width=(left/45*100)+'%';if(left<=0){clearInterval(timer);addScore(Math.round(score/10),'Resultant Rush');endCard(scr,'rrush',score,'',()=>gRRush(scr));}},1000);
   show();
+}
+
+/* =================== Given tests: exam passport + preserved torn tickets =================== */
+function givenFor(subj){
+  const all=(S.papers||[]).slice().sort((a,b)=>a.date-b.date);const seq={};
+  all.forEach(p=>{seq[p.subj]=(seq[p.subj]||0)+1;if(!p.seat){p._seq=seq[p.subj];p._seat=seatCode(p.subj,p.pat,seq[p.subj]);}});
+  return all.filter(p=>p.subj===subj||(p.subj==='mix'&&p.qids.some(id=>{const q=MCQ.find(x=>x.id===id);return q&&subjOf(q.ch)&&subjOf(q.ch).id===subj;})));}
+const ord=n=>{const t=['th','st','nd','rd'],v=n%100;return n+(t[(v-20)%10]||t[v]||t[0]);};
+const seatOf=p=>p.seat||p._seat||'—';
+const pctOf=p=>Math.max(0,Math.round(p.score/p.max*100));
+const STAMP_COL={bio:'#2e7d4f',phy:'#1d5fa8',chem:'#7b3fc6',mix:'#a0631c'};
+function stampHTML(p,k,cls=''){const rot=((hashStr(p.id).charCodeAt(0)*7+k*13)%22)-11,shape=['','sq','ov'][k%3];const c=p.mal?'#b5382c':({neet:'#1d5fa8',jee:'#7b3fc6',cet:'#2e7d4f',mix:'#a0631c'})[p.pat]||STAMP_COL[p.subj]||'#555';
+  const d=new Date(p.date);return `<button class="pp-st gv-st ${shape} ${cls}" data-id="${p.id}" style="--r:${rot}deg;--c:${c}" aria-label="Test ${seatOf(p)}"><b>${SUBJ_CODE[p.subj]}</b><span>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}).toUpperCase()} ${String(d.getFullYear()).slice(2)}</span><small>${seatOf(p)}</small><em>${p.mal?'VOID':pctOf(p)+'%'}</em></button>`;}
+
+function openGivenTests(subj,focusId){
+  const sj=SUBJECTS.find(x=>x.id===subj)||SUBJECTS[0];let page=null;const PER=6;
+  App.push(scr=>{
+    const L=givenFor(sj.id);
+    if(!L.length){scr.innerHTML=`<div class="ph"><h1>Given tests</h1></div><div class="empty"><div class="big-emoji">🛂</div><h3>No ${sj.name} tests yet</h3><p>Hand in a paper and its stamp and torn ticket are kept here.</p><button class="btn" id="gvMake">Make a paper</button></div>`;$('#gvMake',scr).onclick=()=>{App.subj=sj.id;openPaperBuilder();};return;}
+    const pages=Math.ceil(L.length/PER);if(page==null){const fi=focusId?L.findIndex(p=>p.id===focusId):L.length-1;page=Math.max(0,Math.floor(fi/PER));}
+    const best=Math.max(...L.map(pctOf)),avg=Math.round(L.reduce((a,p)=>a+pctOf(p),0)/L.length),mins=Math.round(L.reduce((a,p)=>a+(p.used||0),0)/60);
+    const nm=(S.name||'No name').toUpperCase(),ini=(S.name||'SE').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const ppNo=`SE${SUBJ_CODE[sj.id]}${(parseInt(hashStr(S.name||'student'),36)%9000+1000)}`;
+    scr.innerHTML=`<div class="ph"><h1>Given tests</h1><p>Every ${sj.name} paper you handed in, stamped in your exam passport. Tap a stamp to see its torn ticket and details.</p></div>
+      <div class="gv-stats"><div><b>${L.length}</b><span>tests</span></div><div><b>${best}%</b><span>best</span></div><div><b>${avg}%</b><span>average</span></div><div><b>${mins}</b><span>minutes</span></div></div>
+      <div class="gv-pass">
+        <div class="gv-pg gv-holder"><div class="gv-ph"><span>Exam passport</span><b>${ppNo}</b></div>
+          <div class="gv-id"><div class="gv-photo">${esc(ini)}</div><dl><dt>Name</dt><dd>${esc(S.name||'No name')}</dd><dt>Subject</dt><dd>${sj.name}</dd><dt>First entry</dt><dd>${fmtWhen(L[0].date).split(',').slice(0,2).join(',')}</dd><dt>Entries</dt><dd>${L.length}</dd></dl></div>
+          <div class="pp-mrz">P&lt;SE${SUBJ_CODE[sj.id]}&lt;${esc(nm.replace(/[^A-Z]/g,'<').slice(0,18)).replace(/</g,'&lt;')}&lt;&lt;&lt;<br>${ppNo}&lt;${L.length}&lt;&lt;${seatOf(L[L.length-1]).replace(/-/g,'&lt;')}&lt;&lt;</div></div>
+        <div class="gv-pg gv-visas"><div class="gv-ph"><span>Visas · page ${page+1} of ${pages}</span><b>${L.length}</b></div>
+          <div class="gv-grid">${L.slice(page*PER,page*PER+PER).map((p,k)=>stampHTML(p,page*PER+k,p.id===focusId?'gv-now':'')).join('')}</div>
+          <div class="gv-nav"><button class="btn ghost sm" id="gvPrev" ${page?'':'disabled'}>‹ Page</button><span class="small muted">Tap a stamp</span><button class="btn ghost sm" id="gvNext" ${page<pages-1?'':'disabled'}>Page ›</button></div></div>
+      </div>
+      <h2 class="sech">All tests <small>${L.length} · newest first</small></h2>
+      <div class="gv-list">${L.slice().reverse().map(p=>`<button class="gv-row" data-id="${p.id}"><span class="gv-seat" style="--c:${STAMP_COL[p.subj]}">${seatOf(p)}</span><span class="gv-rt"><b>${esc(p.title.replace(/ \(.*\)$/,''))}</b><small>${fmtWhen(p.date)} · ${PATTERNS[p.pat]?PATTERNS[p.pat].short:'Mix'} · ${p.qids.length} Q${p.mal?' · auto-submitted':''}</small></span><span class="gv-sc ${pctOf(p)>=60?'good':''}">${p.score}<small>/${p.max}</small></span></button>`).join('')}</div>`;
+    $$('[data-id]',scr).forEach(b=>b.onclick=()=>openTicket(L.find(p=>p.id===b.dataset.id)));
+    $('#gvPrev',scr).onclick=()=>{page--;App.render(false,true);};$('#gvNext',scr).onclick=()=>{page++;App.render(false,true);};
+    const f=$('.gv-st.gv-now',scr);if(f&&!FX.lite)f.classList.add('hit');
+  },'Given tests',{ch:sj.chapters[0]&&sj.chapters[0].key});
+}
+
+/* the preserved half of the boarding pass, aged a little more every week */
+function openTicket(p){
+  const days=(Date.now()-(p.issued||p.date))/864e5,age=Math.min(1,.35+days/45);
+  const qs=p.qids.map(id=>MCQ.find(q=>q.id===id)).filter(Boolean);const byPat=countBy(p.pats||p.qids.map(()=>p.pat),x=>x);
+  const sname=p.subj==='mix'?'Physics + Chemistry + Biology'.split(' + ').filter(n=>qs.some(q=>subjOf(q.ch).name===n)).join(' + '):(SUBJECTS.find(x=>x.id===p.subj)||{}).name;
+  const fm=x=>`${Math.floor(x/60)} min ${x%60} s`;const wl=p.wl||2;const seat=seatOf(p);const [sc,pt,no]=seat.split('-');
+  const tops=[...new Set(qs.map(q=>topicName(q.t)))];
+  const m=document.createElement('div');m.className='gv-modal';
+  m.innerHTML=`<div class="gv-mc"><button class="iconbtn gv-x" aria-label="Close">✕</button>
+    <div class="aged" style="--age:${age.toFixed(2)};--tilt:${(((hashStr(p.id).charCodeAt(1)%7)-3)*.6).toFixed(1)}deg">
+      <div class="ag-sub">${sname} · ${Object.keys(byPat).map(k=>PATTERNS[k]?PATTERNS[k].short:k).join(' + ')} · ${DIFF[p.diff]||'Mix'}</div>
+      <div class="ag-meta"><span>Seat <b>${seat}</b></span><span>Issued <b>${fmtWhen(p.issued||p.date)}</b></span></div>
+      <h2>${esc(p.title.replace(/ \(.*\)$/,''))}</h2>
+      <div class="ag-f"><div><span>Questions</span><b>${p.qids.length}</b></div><div><span>Marks</span><b>${p.max}</b></div><div><span>Minutes</span><b>${Math.round((p.dur||0)/60)}</b></div></div>
+      <div class="ag-who"><span>Candidate</span><b>${esc(p.name||S.name||'No name')}</b></div>
+      <div class="ag-admit"><b>ADMITTED</b><span>${new Date(p.start||p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'}).toUpperCase()} · ${seat}</span></div>
+      <div class="ag-score ${p.mal?'void':''}"><b>${p.mal?'VOID':p.score+'/'+p.max}</b><span>${p.mal?'AUTO-SUBMITTED':'MARKED'}</span></div>
+      <i class="ag-crease c1"></i><i class="ag-crease c2"></i><i class="ag-ring"></i>
+    </div>
+    <div class="gv-det">
+      <div class="gv-kv"><span>Seat number</span><b>${seat}</b><small>${sc} = ${sname.split(' + ').length>1?'mixed subjects':sname} · ${pt} = ${({NT:'NEET-like',JM:'JEE Main-like',CET:'MHT-CET-like',MX:'mixed marking'})[pt]||pt} · ${+no} = your ${ord(+no)} ${sname.split(' + ').length>1?'mixed':sname} paper</small></div>
+      <div class="gv-kv"><span>Ticket issued</span><b>${fmtWhen(p.issued||p.date)}</b></div>
+      <div class="gv-kv"><span>Started</span><b>${p.start?fmtWhen(p.start):'—'}</b></div>
+      <div class="gv-kv"><span>Handed in</span><b>${fmtWhen(p.date)}</b><small>${p.mal?'submitted automatically for malpractice':p.auto?'time ran out':'by you'}</small></div>
+      <div class="gv-kv"><span>Time used</span><b>${fm(p.used||0)} of ${fm(p.dur||0)}</b><small>average ${Math.round((p.perQ||[]).reduce((a,b)=>a+b,0)/Math.max(1,p.qids.length))} s a question</small></div>
+      <div class="gv-kv"><span>Score</span><b>${p.score} / ${p.max} · ${pctOf(p)}%</b><small>✓ ${p.cor} correct · ✗ ${p.wr} wrong · — ${p.un} blank · accuracy ${p.cor+p.wr?Math.round(p.cor/(p.cor+p.wr)*100):0}%</small></div>
+      <div class="gv-kv"><span>Marking</span><b>${Object.entries(byPat).map(([k,n])=>`${n} × ${PATTERNS[k].short} (+${PATTERNS[k].pos}${PATTERNS[k].neg?' / −'+PATTERNS[k].neg:''})`).join(', ')}</b><small>Difficulty: ${DIFF[p.diff]||'Mix'}</small></div>
+      <div class="gv-kv"><span>Anti-cheating</span><b>${p.warn?`${p.warn} violation${p.warn>1?'s':''}`:'Clean – no violations'}</b>${p.flags&&p.flags.length?`<small>${p.flags.map(f=>`${f.n<=wl?'Warning '+f.n:p.mal?'Auto-submitted':'Recorded'}: ${f.why} (Q${f.q})`).join(' · ')}</small>`:''}</div>
+      <div class="gv-kv"><span>Topics</span><b>${tops.length}</b><small>${tops.join(' · ')}</small></div>
+    </div>
+    <div class="row gv-btns"><button class="btn" id="gvRev">Review answers</button><button class="btn ghost" id="gvRes">Full result</button></div></div>`;
+  document.body.appendChild(m);document.body.classList.add('noscroll');
+  const close=()=>{m.remove();document.body.classList.remove('noscroll');};
+  $('.gv-x',m).onclick=close;m.onclick=e=>{if(e.target===m)close();};
+  $('#gvRev',m).onclick=()=>{close();reviewPaper(p);};$('#gvRes',m).onclick=()=>{close();showPaperResult(p);};
+  if(!FX.lite){$('.aged',m).animate([{transform:'translateY(40px) rotate(calc(var(--tilt) - 4deg))',opacity:0},{transform:'rotate(var(--tilt))',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.9,.3,1.1)'});
+    $('.gv-det',m).animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:400,delay:200,fill:'backwards'});}
 }
 
 Object.keys(LESSONS).forEach(c=>LESSONS[c].sort((a,b)=>a.n-b.n));buildFlash();Store.loadLocal();App.init();Store.initRemote();
