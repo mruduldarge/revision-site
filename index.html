@@ -921,7 +921,7 @@ body.noscroll{overflow:hidden}
   .dk-paper{padding:12px 12px 18px}.cb-q{padding:12px 8px 104px}
   .dk-b{padding:0 12px;min-width:48px;height:50px}
 }
-@media (max-width:420px){.dk-b span{display:none}.cb-next span{display:inline}.omr{grid-template-columns:1fr}}
+@media (max-width:420px){.dk-b{padding:0 11px;gap:5px;font-size:.86rem}.omr{grid-template-columns:1fr}}@media (max-width:340px){.dk-b span{display:none}.cb-next span{display:inline}}
 @media (min-width:900px){.cb-pal{display:none}.dk-dock{left:calc(50% - 150px)}}
 @media (prefers-reduced-motion:reduce){.cb-opt.on .ink{transition:none}}
 
@@ -1193,9 +1193,36 @@ body.noscroll{overflow:hidden}
 .gv-st.gv-now{outline:3px dashed rgba(243,181,43,.8);outline-offset:5px}
 .gv-st.gv-now.hit{animation:ppStamp .4s .35s cubic-bezier(.5,0,.75,0) both}
 .gv-nav .btn{background:transparent!important}.gv-nav .btn:disabled{opacity:.35}
+
+/* phone: dock below the question, not floating at the screen bottom */
+@media (max-width:899px){
+  .cb-q .dk-dock{position:relative;left:auto;bottom:auto;transform:none;margin:18px auto 8px;width:max-content;max-width:100%;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+  .cb-q{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .dk-sheet{min-height:0}
+}
+.ag-score b,.ag-score span{white-space:nowrap}
+.ag-score.void b{font-size:1.15rem;letter-spacing:.06em}.ag-score.void span{font-size:.42rem;letter-spacing:.04em}
+@media (max-width:480px){.ag-score{width:74px;height:74px}.ag-score b{font-size:.95rem}}
+
+.ag-score.void{width:auto!important;height:auto!important;padding:6px 12px;border-radius:12px;transform:rotate(10deg)}.ag-score.void span{font-size:.5rem;letter-spacing:.08em}
+.gv-st small{font-size:.44rem!important;letter-spacing:-.02em}
+.gv-kv small b{font-size:inherit}
+
+/* offline pill */
+.netpill{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:18px;border:1.5px solid transparent;font-weight:800;font-size:.8rem;white-space:nowrap;margin-left:auto;margin-right:6px}
+.netpill.hidden{display:none}
+.netpill i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.netpill.off{background:rgba(214,59,47,.16);border-color:#d63b2f;color:#ff6b5e}
+.netpill.off i{animation:netb 1.4s ease-in-out infinite}
+@keyframes netb{50%{opacity:.25}}
+.netpill.back{background:rgba(47,158,107,.16);border-color:#2f9e6b;color:#3fbf84}
+.netpill .np-x{font-weight:600;opacity:.9}
+[data-theme=light] .netpill.off{color:#c0392b}[data-theme=light] .netpill.back{color:#1d7a4c}
+#cbt .netpill{margin:0;height:38px}#cbt:not(.dark) .netpill.off{color:#c0392b}
+@media (max-width:620px){.netpill .np-x{display:none}.netpill{padding:0 10px;height:32px}}
 </style></head>
 <body>
-<header id="top"><button id="backBtn" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="logo"><span class="mk" id="mk">SE</span><span class="t" id="ttl">Class 11 Revision</span></div><button class="subjbtn hidden" id="subjBtn" aria-label="Switch subject"></button><span id="syncDot" class="hidden small muted" title="Synced">Synced</span><button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode"></button></header>
+<header id="top"><button id="backBtn" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="logo"><span class="mk" id="mk">SE</span><span class="t" id="ttl">Class 11 Revision</span></div><button class="subjbtn hidden" id="subjBtn" aria-label="Switch subject"></button><span id="syncDot" class="hidden small muted" title="Synced">Synced</span><button class="netpill hidden" id="netPill" aria-live="polite"></button><button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode"></button></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <filter id="dz" x="-8%" y="-8%" width="120%" height="126%" color-interpolation-filters="sRGB">
 <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b"/>
@@ -1235,7 +1262,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='4.5'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='4.7'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -1249,8 +1276,8 @@ const Store={db:null,uid:null,ref:null,timer:null,writing:false,pending:false,
   loadLocal(){try{const j=localStorage.getItem(LSKEY);if(j){S=Object.assign(DEFAULT_STATE(),JSON.parse(j));}}catch(e){}},
   saveLocal(){try{localStorage.setItem(LSKEY,JSON.stringify(S));}catch(e){}},
   save(){S.ts=Date.now();this.saveLocal();clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),1500);},
-  async push(){if(!this.ref)return;if(this.writing){this.pending=true;return;}this.writing=true;
-    try{await this.ref.set({state:JSON.stringify(S),ts:S.ts});}catch(e){if(e&&e.code==='invalid_argument'){this.ref=null;}}
+  async push(){if(!Net.online){Net.queue();return;}if(!this.ref){Net.flushed();return;}if(this.writing){this.pending=true;return;}this.writing=true;
+    try{await this.ref.set({state:JSON.stringify(S),ts:S.ts});Net.flushed();}catch(e){if(e&&e.code==='invalid_argument'){this.ref=null;}else{Net.queue();}}
     this.writing=false;if(this.pending){this.pending=false;this.push();}},
   async initRemote(){
     try{
@@ -1270,6 +1297,24 @@ const Store={db:null,uid:null,ref:null,timer:null,writing:false,pending:false,
   }
 };
 function save(){Store.save();}
+/* ---------- offline: everything is kept on the portal (this device) and synced when the internet is back ---------- */
+const Net={online:navigator.onLine!==false,
+  queue(){try{localStorage.setItem('se-unsynced','1');}catch(e){}},
+  flushed(){try{localStorage.removeItem('se-unsynced');}catch(e){}},
+  pending(){try{return localStorage.getItem('se-unsynced')==='1';}catch(e){return false;}},
+  inTest(){return !!document.getElementById('cbt');},
+  msg(){return this.inTest()?'Offline – your answers are saved on the portal (this device). They sync when the internet is back.':'Offline – your progress and work are saved on the portal (this device). They sync when the internet is back.';},
+  paint(back){const pills=[$('#netPill'),$('#cbt .cb-net')].filter(Boolean);
+    pills.forEach(p=>{const t=p.classList.contains('cb-net');p.classList.remove('hidden');p.classList.toggle('off',!this.online);p.classList.toggle('back',this.online&&!!back);
+      p.innerHTML=this.online?(back?`<i></i><span>Back online · ${back}</span>`:''):`<i></i><b>Offline</b><span class="np-x">${t?'Answers saved on portal':'Progress saved on portal'}</span>`;
+      p.title=this.online?'Online':this.msg();p.setAttribute('aria-label',this.online?'Online':this.msg());
+      if(this.online&&!back)p.classList.add('hidden');});},
+  set(on){if(on===this.online)return;this.online=on;
+    if(!on){this.paint();toast(this.inTest()?'Offline – answers are saved on the portal':'Offline – progress is saved on the portal');}
+    else{const had=this.pending();this.paint(had?'syncing…':'all saved');Store.push();setTimeout(()=>{this.paint(had?'synced ✓':'all saved');setTimeout(()=>this.paint(),2600);},900);}},
+  init(){addEventListener('online',()=>this.set(true));addEventListener('offline',()=>this.set(false));
+    document.addEventListener('click',e=>{if(e.target.closest('#netPill,.cb-net'))toast(this.online?'You are online – everything is synced':this.msg());});
+    if(!this.online)this.paint();else if(this.pending())Store.push();}};
 
 /* ---------- feedback ---------- */
 let toastT;
@@ -1364,6 +1409,7 @@ const App={tab:'home',stack:[],subj:null,learnCh:5,
     const tabs=$('#tabs');
     tabs.innerHTML=TABS.map(([id,l])=>`<button data-tab="${id}" aria-label="${l}">${icon(id)}<span class="lb">${l}</span>${id==='wrong'?'<span class="badge hidden" id="wrongBadge">0</span>':''}</button>`).join('');
     tabs.onclick=e=>{const b=e.target.closest('[data-tab]');if(b)this.go(b.dataset.tab);};
+    Net.init();
     $('#themeBtn').onclick=()=>{S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme();save();};
     $('#backBtn').onclick=()=>this.back();$('#subjBtn').onclick=clearSubject;
     window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)&&t!==this.tab)this.go(t,true);});
@@ -4641,6 +4687,9 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'4.7',items:['Offline mode: a red “Offline” sign appears next to the light/dark button. Progress and work keep saving on the portal (this device) and sync automatically when the internet is back, with a green “Back online · synced” sign.','Tests save every answer, flag and the clock on the portal the moment you change them – offline or not. After a reload or crash you can resume with your saved answers (the clock keeps running) or hand in.']},
+ {v:'4.6',items:['Seat numbers now describe the paper and the person: PHY-JM-7K2Q-MD1X7 – Physics, JEE Main, paper code 7K2Q (same topics, counts and difficulty always get the same code), then you: initials, attempt number and your personal code. Every attempt gets a different seat, even for an identical paper.']},
+ {v:'4.5.1',items:['Phone tests: Back, Flag, Erase and Next now sit right under the question, so browser full-screen pop-ups and gesture bars can’t cover them.','Given tests: the VOID stamp text now fits inside its circle on phones.']},
  {v:'4.5',items:['Given tests: every paper you handed in, kept in an exam passport with a visa stamp for each. Tap a stamp to see its half-torn boarding pass – yellowed, creased and fading with age – plus seat, issue time, start and hand-in time, score, marking, anti-cheating and topics.','Seat numbers now mean something: PHY-JM-007 = Physics, JEE Main pattern, your 7th Physics paper. The ticket shows the issue date and time.']},
  {v:'4.4',items:['Exam ticket: an ADMITTED stamp thuds on, then the stub tears off along a ragged edge with paper fibres and falls away.','New Exam Passport: after the tear, a passport opens and gets a visa stamp for this paper next to your earlier ones. Tap to start straight away.']},
  {v:'4.3',items:['Paper maker: in Mix subjects, chapters are grouped under Physics, Chemistry and Biology headings with their own counts.','Biology and mixed-subject papers get a Mix pattern (NEET-like + MHT-CET-like).','Games hub redesigned: colourful game tiles, Today’s pick with bonus points, plays and best scores.','6 new games: Memory Match, Survival, Odd One Out, Which Chapter?, Range Duel and Resultant Rush. The 60-second Speed Round now works in every subject.']},
@@ -4932,12 +4981,24 @@ function buildPaper(s,pool,sel,diff,pat,extra){
   const chs=[...new Set(qs.map(q=>q.ch))].map(k=>chapOf(k).title);
   const d=new Date();const stamp=d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
   return {id:'p'+Date.now().toString(36),subj:s.id,title:(extra&&extra.title||'My paper: '+(chs.length>2?chs.length+' chapters':chs.join(' + ')))+' ('+stamp+')',
-    items,pat,diff,dur,max,topics:Object.keys(sel).length?Object.keys(sel):[...new Set(qs.map(q=>q.t))],shortfall,created:Date.now()};
+    items,pat,diff,dur,max,topics:Object.keys(sel).length?Object.keys(sel):[...new Set(qs.map(q=>q.t))],shortfall,created:Date.now(),...seatFor(s.id,pat,diff,sel,extra)};
 }
 
 /* ---------- instructions: the exam ticket ---------- */
 /* Seat = SUBJECT-PATTERN-number: PHY-JM-007 is your 7th Physics paper, JEE Main pattern */
 const SUBJ_CODE={bio:'BIO',phy:'PHY',chem:'CHE',mix:'PCB'},PAT_CODE={neet:'NT',jee:'JM',cet:'CET',mix:'MX'};
+/* New seat: SUBJECT-PATTERN-PAPER-YOU
+   PAPER (4) = fingerprint of the paper itself (subject, pattern, difficulty, topics and counts) – same settings, same code
+   YOU   (5) = your initials + attempt number of this exact paper + 2-character code of this device/person – never repeats */
+function devCode(){if(!S.devId){S.devId=Math.random().toString(36).slice(2,10)+Date.now().toString(36);save();}return S.devId;}
+const c36=(str,n)=>parseInt(hashStr(str),36).toString(36).toUpperCase().replace(/[^A-Z0-9]/g,'').padStart(n,'X').slice(-n).replace(/0/g,'Q').replace(/O/g,'W').replace(/1/g,'7').replace(/I/g,'J');
+function seatFor(subj,pat,diff,sel,extra){
+  const recipe=extra&&extra.ids?'ids:'+extra.ids.slice().sort().join(','):Object.entries(sel).sort().map(([t,n])=>t+'x'+n).join('|');
+  const code=c36([subj,pat,diff,recipe].join('#'),4);
+  const attempt=(S.papers||[]).filter(p=>p.code===code).length+1;
+  const ini=((S.name||'').trim().split(/\s+/).map(w=>w[0]||'').join('').toUpperCase().replace(/[^A-Z]/g,'')+'SE').slice(0,2);
+  const you=ini+attempt+c36(devCode()+'|'+(S.name||'')+'|'+code+'|'+attempt,2);
+  return {code,attempt,seat:`${SUBJ_CODE[subj]||'SE'}-${PAT_CODE[pat]||'NT'}-${code}-${you}`};}
 function seatCode(subj,pat,n){return `${SUBJ_CODE[subj]||'SE'}-${PAT_CODE[pat]||'NT'}-${String(n).padStart(3,'0')}`;}
 function fmtWhen(t){const d=new Date(t);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});}
 function barcode(seed){let x=parseInt(hashStr(seed),36)>>>0,s='',p=0;for(let i=0;i<34;i++){x=(x*1103515245+12345)>>>0;const w=1+(x>>>28)%3;if(i%2===0)s+=`<rect x="${p}" y="0" width="${w}" height="34"/>`;p+=w+1;}return `<svg viewBox="0 0 ${p} 34" preserveAspectRatio="none">${s}</svg>`;}
@@ -4946,8 +5007,8 @@ function paperInstructions(paper){
   const byPat=countBy(paper.items,it=>it.pat);const nNum=qs.filter(q=>q.num).length;
   const syl={};qs.forEach(q=>{const c=chapOf(q.ch).title;(syl[c]=syl[c]||new Set()).add(topicName(q.t));});
   const sname=paper.subj==='mix'?mixSubject().name:SUBJECTS.find(x=>x.id===paper.subj).name;const bySub=paper.subj==='mix'?countBy(qs,q=>subjOf(q.ch).name):null;const name=S.name?esc(S.name):'No name';
-  if(!paper.seat){paper.seq=(S.papers||[]).filter(p=>p.subj===paper.subj).length+1;paper.seat=seatCode(paper.subj,paper.pat,paper.seq);}paper.issued=Date.now();const seat=paper.seat,issuedTx=fmtWhen(paper.issued);
-  const rules=[['⏳','Clock','Starts when you tear the ticket. At zero the paper hands itself in.'],
+  if(!paper.seat)Object.assign(paper,seatFor(paper.subj,paper.pat,paper.diff,{},{ids:paper.items.map(x=>x.id)}));paper.issued=Date.now();const seat=paper.seat,issuedTx=fmtWhen(paper.issued);
+  const rules=[['⏳','Clock','Starts when you tear the ticket and keeps running even if the internet goes or the page reloads. At zero the paper hands itself in.'],
     ['✏️','Answers','Saved the moment you fill a bubble. You only see right or wrong after you hand in.'],
     ['⚑','Flags','Flag a question to come back to it. Flagged answers still count.'],
     ['∅','Blanks','Score 0 and go to Unattempted. Wrong ones go to the Wrong Tab.'],
@@ -5027,22 +5088,23 @@ function tearRun(d,paper,seat,sname,done){
 /* ---------- the exam desk ---------- */
 const RING=2*Math.PI*21;
 const CBT={
-  start(paper){
+  start(paper,draft){if(!paper.issued)paper.issued=Date.now();
     const st={paper,qs:paper.items.map(it=>MCQ.find(q=>q.id===it.id)),i:0,ans:{},mark:{},seen:{0:true},perQ:paper.items.map(()=>0),
       t0:Date.now(),end:Date.now()+paper.dur*1000,qT0:performance.now(),warn:0,flags:[],done:false,dark:document.documentElement.dataset.theme==='dark'};
+    if(draft){['i','ans','mark','seen','t0','end','warn','flags','perQ'].forEach(k=>{if(draft[k]!=null)st[k]=draft[k];});st.qT0=performance.now();}
     this.st=st;const wrap=document.createElement('div');wrap.id='cbt';wrap.className=st.dark?'dark':'';
     const name=S.name?esc(S.name):'No name';
     wrap.innerHTML=`<header class="dk-h">
        <div class="cb-time" aria-live="off"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" class="bg"/><circle cx="25" cy="25" r="21" class="fg" stroke-dasharray="${RING}" stroke-dashoffset="0"/></svg><b></b></div>
        <div class="dk-ti"><b>${paper.title.replace(/ \(.*\)$/,'')}</b><small>${name} · <span class="cb-saved">all saved</span></small></div>
-       <button class="dk-ib cb-theme" aria-label="Switch screen colour"></button>
+       <button class="cb-net netpill hidden" aria-live="polite"></button><button class="dk-ib cb-theme" aria-label="Switch screen colour"></button>
        <button class="dk-ib cb-pal" aria-label="Answer sheet"><span class="dk-omri"></span><span class="n"></span></button></header>
       <div class="dk-rail" aria-hidden="true"></div>
       <div class="cb-flag hidden"></div>
       <main class="cb-main"><section class="cb-q"></section><aside class="cb-side"></aside></main>
       <nav class="dk-dock"><button class="dk-b cb-back" aria-label="Previous question">‹</button><button class="dk-b cb-mark"><i>⚑</i><span>Flag</span></button><button class="dk-b cb-clear"><i>⌫</i><span>Erase</span></button><button class="dk-b cb-next"><span>Next</span> ›</button></nav>
       <div class="cb-wm" aria-hidden="true"></div>`;
-    document.body.appendChild(wrap);document.body.classList.add('noscroll');this.el=wrap;
+    document.body.appendChild(wrap);document.body.classList.add('noscroll');this.el=wrap;this.dock=$('.dk-dock',wrap);
     $('.cb-wm',wrap).innerHTML=Array.from({length:24},()=>`<span>${name} · ${new Date().toLocaleDateString('en-IN')} · SE</span>`).join('');
     $('.cb-theme',wrap).onclick=()=>{st.dark=!st.dark;wrap.classList.toggle('dark',st.dark);this.themeLbl();};this.themeLbl();
     $('.cb-back',wrap).onclick=()=>this.go(st.i-1);
@@ -5053,22 +5115,28 @@ const CBT={
     this.tick=setInterval(()=>this.clock(),250);
     AntiCheat.on(this);this.el.addEventListener('pointerdown',()=>{try{window.focus();}catch(e){}});
     try{const r=document.documentElement;(r.requestFullscreen||r.webkitRequestFullscreen||(()=>{})).call(r);}catch(e){}
-    this.draw();this.clock();
+    this.draw();this.clock();Net.paint();this.persist();
+    if(draft)setTimeout(()=>toast('Test resumed – your saved answers are back'),400);
   },
+  /* every change is written to the portal (this device) at once, so nothing is lost offline or on a reload */
+  persist(){const st=this.st;if(!st||st.done)return;const now=performance.now();const perQ=st.perQ.slice();perQ[st.i]+=now-st.qT0;
+    try{localStorage.setItem('se-cbt-draft',JSON.stringify({paper:st.paper,i:st.i,ans:st.ans,mark:st.mark,seen:st.seen,t0:st.t0,end:st.end,warn:st.warn,flags:st.flags,perQ,saved:Date.now()}));}catch(e){}},
   themeLbl(){$('.cb-theme',this.el).innerHTML=this.st.dark?'☀︎':'☾';},
-  saved(t='all saved'){const s=$('.cb-saved',this.el);s.textContent=t;s.animate([{opacity:.3},{opacity:1}],{duration:300});clearTimeout(this._sv);this._sv=setTimeout(()=>{s.textContent='all saved';},1400);},
+  saved(t){this.persist();if(!t)t=Net.online?'all saved':'saved on portal';const s=$('.cb-saved',this.el);s.textContent=t;s.animate([{opacity:.3},{opacity:1}],{duration:300});clearTimeout(this._sv);this._sv=setTimeout(()=>{s.textContent=Net.online?'all saved':'saved on portal (offline)';},1400);},
   status(i){const st=this.st;const a=st.ans[i]!=null,m=!!st.mark[i];return a&&m?'am':m?'mk':a?'an':st.seen[i]?'na':'nv';},
   saveNum(){const st=this.st;const inp=$('.dk-num input',this.el);if(!inp)return;const v=inp.value.trim().replace(',','.');if(v===''||isNaN(+v))delete st.ans[st.i];else st.ans[st.i]=+v;},
-  go(j){const st=this.st;if(j<0||j>=st.qs.length)return;this.saveNum();const now=performance.now();st.perQ[st.i]+=now-st.qT0;st.qT0=now;const dir=j>st.i?1:-1;st.i=j;st.seen[j]=true;this.el.classList.remove('palopen');this.draw(dir);},
+  go(j){const st=this.st;if(j<0||j>=st.qs.length)return;this.saveNum();setTimeout(()=>this.persist(),0);const now=performance.now();st.perQ[st.i]+=now-st.qT0;st.qT0=now;const dir=j>st.i?1:-1;st.i=j;st.seen[j]=true;this.el.classList.remove('palopen');this.draw(dir);},
   draw(dir=0){const st=this.st,q=st.qs[st.i],it=st.paper.items[st.i],P=PATTERNS[it.pat];
     const body=q.num?`<label class="dk-num"><span>Your answer</span><input type="text" inputmode="decimal" autocomplete="off" value="${st.ans[st.i]!=null?st.ans[st.i]:''}" placeholder="type a number"><em>${q.unit||''}</em></label>`
       :`<div class="dk-opts">${q.o.map((o,k)=>`<button class="cb-opt ${st.ans[st.i]===k?'on':''}" data-k="${k}"><span class="bub"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="ring"/><circle class="ink" cx="20" cy="20" r="16"/></svg><b>${'ABCD'[k]}</b></span><span class="tx">${o}</span></button>`).join('')}</div>`;
     $('.cb-q',this.el).innerHTML=`<article class="dk-sheet ${st.mark[st.i]?'flagged':''}"><div class="dk-margin"><b>${st.i+1}</b><small>/${st.qs.length}</small>${st.mark[st.i]?'<i class="dk-fl">⚑</i>':''}</div>
       <div class="dk-paper"><div class="dk-meta"><span>${qType(q)}</span><span class="p">+${P.pos}</span>${P.neg?`<span class="n">−${P.neg}</span>`:'<span>no negative</span>'}${st.paper.pat==='mix'?`<span>${P.short}</span>`:''}${st.paper.subj==='mix'?`<span>${subjOf(q.ch).name}</span>`:''}<span class="cb-qt">⏱ <b>0:00</b></span></div>
       <div class="cb-qbody">${qHTML(q)}</div>${body}</div></article>`;
+    /* phones: dock sits right under the question so system bars and browser pop-ups at the bottom can't cover it */
+    const dock=this.dock;if(matchMedia('(max-width:899px)').matches)$('.cb-q',this.el).appendChild(dock);else if(dock.parentNode!==this.el)this.el.insertBefore(dock,$('.cb-wm',this.el));
     if(dir&&!FX.lite)$('.dk-sheet',this.el).animate([{transform:`translateX(${dir*28}px) rotate(${dir*.6}deg)`,opacity:.2},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
     $$('.cb-opt',this.el).forEach(b=>b.onclick=()=>{st.ans[st.i]=+b.dataset.k;$$('.cb-opt',this.el).forEach(x=>x.classList.toggle('on',x===b));this.saved();this.side();});
-    const ni=$('.dk-num input',this.el);if(ni){ni.oninput=()=>{this.saveNum();this.side();};ni.onblur=()=>{this.saveNum();this.saved();};}
+    const ni=$('.dk-num input',this.el);if(ni){ni.oninput=()=>{this.saveNum();this.side();this.persist();};ni.onblur=()=>{this.saveNum();this.saved();};}
     $('.cb-back',this.el).disabled=st.i===0;$('.cb-next span',this.el).textContent=st.i===st.qs.length-1?'Finish':'Next';
     $('.cb-mark',this.el).classList.toggle('on',!!st.mark[st.i]);
     this.side();},
@@ -5094,7 +5162,7 @@ const CBT={
       <p class="muted">${Math.floor(left/60)} min ${left%60} s still on the clock. Once handed in, answers are locked.</p>
       <div class="row" style="justify-content:center"><button class="btn ghost" id="cbNo">Keep writing</button><button class="btn dk-hand" id="cbYes">Hand in paper</button></div></div>`;
     this.el.appendChild(m);$('#cbNo',m).onclick=()=>m.remove();$('#cbYes',m).onclick=()=>{m.remove();this.submit(false);};},
-  submit(auto){const st=this.st;if(st.done)return;this.saveNum();st.done=true;if(st.mal)toast('Malpractice caught after the last warning – test submitted');clearInterval(this.tick);st.perQ[st.i]+=performance.now()-st.qT0;AntiCheat.off();
+  submit(auto){const st=this.st;if(st.done)return;this.saveNum();st.done=true;try{localStorage.removeItem('se-cbt-draft');}catch(e){}if(st.mal)toast('Malpractice caught after the last warning – test submitted');clearInterval(this.tick);st.perQ[st.i]+=performance.now()-st.qT0;AntiCheat.off();
     try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();}catch(e){}
     const p=st.paper;let score=0,cor=0,wr=0,un=0;const res=st.qs.map((q,i)=>{const it=p.items[i],P=PATTERNS[it.pat],a=st.ans[i];
       let r;const right=q.num?numOk(q,a):a===q.a;if(a==null){un++;r='u';}else if(right){cor++;score+=P.pos;r='c';}else{wr++;score-=P.neg;r='w';}return r;});
@@ -5103,8 +5171,8 @@ const CBT={
       else if(res[i]==='u'){S.unatt=S.unatt||{};S.unatt[base.key]=Object.assign({},base,{subj:subjOf(q.ch).id,t:Date.now()});}
       else if(res[i]==='c'&&S.wrong[base.key]&&!S.wrong[base.key].fixed){S.wrong[base.key].fixed=true;S.wrong[base.key].fixedAt=Date.now();}});
     const rec={id:p.id,title:p.title,subj:p.subj,pat:p.pat,diff:p.diff,date:Date.now(),qids:p.items.map(x=>x.id),pats:p.items.map(x=>x.pat),ans:st.qs.map((q,i)=>st.ans[i]==null?null:st.ans[i]),
-      res,score,max:p.max,name:S.name||'',seat:p.seat,seq:p.seq,issued:p.issued,start:st.t0,cor,wr,un,used:Math.round((Date.now()-st.t0)/1000),dur:p.dur,perQ:st.perQ.map(x=>Math.round(x/1000)),flags:st.flags,warn:st.warn,auto,wl:WARN_LIMIT,mal:!!st.mal};
-    S.papers=S.papers||[];S.papers.unshift(rec);S.papers=S.papers.slice(0,60);save();updateBadge();
+      res,score,max:p.max,name:S.name||'',seat:p.seat,code:p.code,attempt:p.attempt,issued:p.issued,start:st.t0,cor,wr,un,used:Math.round((Date.now()-st.t0)/1000),dur:p.dur,perQ:st.perQ.map(x=>Math.round(x/1000)),flags:st.flags,warn:st.warn,auto,wl:WARN_LIMIT,mal:!!st.mal};
+    S.papers=S.papers||[];S.papers.unshift(rec);S.papers=S.papers.slice(0,60);save();updateBadge();if(!Net.online){Net.queue();setTimeout(()=>toast('Offline – your paper is saved on the portal and will sync when you are back online'),900);}
     this.el.remove();document.body.classList.remove('noscroll');this.st=null;
     showPaperResult(rec,true);}};
 
@@ -5207,6 +5275,19 @@ function reviewPaper(rec){
 /* ---------- paper history (Practice page) ---------- */
 function paperHistoryHTML(subj){const ps=(S.papers||[]).filter(p=>p.subj===subj||p.subj==='mix').slice(0,5);if(!ps.length)return '';
   return `<div class="ph-list">${ps.map(p=>`<button class="ph-it" data-id="${p.id}"><b>${p.score}/${p.max}</b><span>${p.title}</span>${p.flags&&p.flags.length?'<em>⚠️</em>':''}</button>`).join('')}</div>`;}
+
+/* unfinished test after a reload or crash: resume with the clock still running, or hand in what was saved */
+function checkDraft(){if(document.querySelector('#splash,#nameask')||$('#modal.on')){return setTimeout(checkDraft,700);}let d;try{d=JSON.parse(localStorage.getItem('se-cbt-draft')||'null');}catch(e){}if(!d||!d.paper)return;
+  if(!d.paper.items||!d.paper.items.every(it=>MCQ.find(q=>q.id===it.id))){localStorage.removeItem('se-cbt-draft');return;}
+  const left=Math.round((d.end-Date.now())/1000),n=Object.keys(d.ans||{}).length;
+  const m=$('#modal');m.classList.add('on');
+  m.innerHTML=`<div class="box"><div style="font-size:2.2rem;text-align:center">📝</div><h2>Unfinished test found</h2><p class="muted">${esc(d.paper.title.replace(/ \(.*\)$/,''))} · seat ${d.paper.seat||'—'}<br>${n} of ${d.paper.items.length} answers were saved on the portal ${new Date(d.saved).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}.</p>
+    <p>${left>0?`The clock kept running: <b>${Math.floor(left/60)} min ${left%60} s</b> left.`:'Time is up, so it will be handed in with your saved answers.'}</p>
+    <div class="row mt"><button class="btn ghost" id="drSub" style="flex:1">Hand in now</button>${left>0?'<button class="btn" id="drRes" style="flex:1">Resume test</button>':''}</div></div>`;
+  const close=()=>{m.classList.remove('on');m.innerHTML='';};
+  $('#drSub',m).onclick=()=>{close();CBT.start(d.paper,d);CBT.submit(true);};
+  const r=$('#drRes',m);if(r)r.onclick=()=>{close();CBT.start(d.paper,d);};
+}
 
 /* ===== Parent view: progress, weak areas, guidance and a paper on mistakes ===== */
 function topicStats(subj){
@@ -6160,7 +6241,7 @@ function openTicket(p){
   const days=(Date.now()-(p.issued||p.date))/864e5,age=Math.min(1,.35+days/45);
   const qs=p.qids.map(id=>MCQ.find(q=>q.id===id)).filter(Boolean);const byPat=countBy(p.pats||p.qids.map(()=>p.pat),x=>x);
   const sname=p.subj==='mix'?'Physics + Chemistry + Biology'.split(' + ').filter(n=>qs.some(q=>subjOf(q.ch).name===n)).join(' + '):(SUBJECTS.find(x=>x.id===p.subj)||{}).name;
-  const fm=x=>`${Math.floor(x/60)} min ${x%60} s`;const wl=p.wl||2;const seat=seatOf(p);const [sc,pt,no]=seat.split('-');
+  const fm=x=>`${Math.floor(x/60)} min ${x%60} s`;const wl=p.wl||2;const seat=seatOf(p);
   const tops=[...new Set(qs.map(q=>topicName(q.t)))];
   const m=document.createElement('div');m.className='gv-modal';
   m.innerHTML=`<div class="gv-mc"><button class="iconbtn gv-x" aria-label="Close">✕</button>
@@ -6175,7 +6256,7 @@ function openTicket(p){
       <i class="ag-crease c1"></i><i class="ag-crease c2"></i><i class="ag-ring"></i>
     </div>
     <div class="gv-det">
-      <div class="gv-kv"><span>Seat number</span><b>${seat}</b><small>${sc} = ${sname.split(' + ').length>1?'mixed subjects':sname} · ${pt} = ${({NT:'NEET-like',JM:'JEE Main-like',CET:'MHT-CET-like',MX:'mixed marking'})[pt]||pt} · ${+no} = your ${ord(+no)} ${sname.split(' + ').length>1?'mixed':sname} paper</small></div>
+      <div class="gv-kv"><span>Seat number</span><b>${seat}</b><small>${seatExplain(p,sname)}</small></div>
       <div class="gv-kv"><span>Ticket issued</span><b>${fmtWhen(p.issued||p.date)}</b></div>
       <div class="gv-kv"><span>Started</span><b>${p.start?fmtWhen(p.start):'—'}</b></div>
       <div class="gv-kv"><span>Handed in</span><b>${fmtWhen(p.date)}</b><small>${p.mal?'submitted automatically for malpractice':p.auto?'time ran out':'by you'}</small></div>
@@ -6194,6 +6275,13 @@ function openTicket(p){
     $('.gv-det',m).animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:400,delay:200,fill:'backwards'});}
 }
 
-Object.keys(LESSONS).forEach(c=>LESSONS[c].sort((a,b)=>a.n-b.n));buildFlash();Store.loadLocal();App.init();Store.initRemote();
+function seatExplain(p,sname){const parts=seatOf(p).split('-');const PT={NT:'NEET-like',JM:'JEE Main-like',CET:'MHT-CET-like',MX:'mixed marking'};
+  const multi=sname.split(' + ').length>1;
+  if(parts.length===4){const [sc,pt,code,you]=parts;const m=you.match(/^([A-Z]{2})(\d+)(\w{2})$/)||[];
+    const same=(S.papers||[]).filter(x=>x.code===code).length;
+    return `${sc} = ${multi?'mixed subjects':sname} · ${pt} = ${PT[pt]||pt} · <b>${code}</b> = this paper (the same topics, counts and difficulty always get ${code}${same>1?` – you have taken it ${same} times`:''}) · <b>${you}</b> = you: ${m[1]||''} initials, attempt ${m[2]||1}, ${m[3]||''} your personal code. No two attempts or people share a seat.`;}
+  const [sc,pt,no]=parts;return `${sc} = ${multi?'mixed subjects':sname} · ${PT[pt]||pt} · your ${ord(+no||1)} ${multi?'mixed':sname} paper (older seat style)`;}
+
+Object.keys(LESSONS).forEach(c=>LESSONS[c].sort((a,b)=>a.n-b.n));buildFlash();Store.loadLocal();App.init();Store.initRemote();setTimeout(checkDraft,900);
 </script>
 </body></html>
