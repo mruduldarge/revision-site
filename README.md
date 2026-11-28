@@ -1,2 +1,6 @@
 # revision-site
-Interactive Class 11 revision website – tap-to-explore diagrams, animations, quizzes, flashcards and games. Biology: Morphology &amp; Anatomy of Flowering Plants. Made by Mrudul.
+# We'll be back soon
+
+Class 11 Revision is down for scheduled maintenance while we add improvements and fix a few things. Your saved progress, scores and Wrong Tab are safe and will be waiting for you when we're back.
+
+# Thanks for your patience. Happy revising!
