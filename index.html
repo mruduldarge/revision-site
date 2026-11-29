@@ -1571,7 +1571,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='4.19'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='4.19.1'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -5020,6 +5020,7 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'4.19.1',items:['Sounds are much louder now – clicks, right and wrong tones are easy to hear on phone speakers.']},
  {v:'4.19',items:['Tap “lessons done” on the home screen to see every lesson you have finished, by subject and chapter.','Points track record: each paper shows as “My paper” – tap it to see the paper, subject, chapters, questions, time and score, and open the full result from there.','Sounds are louder and clearer, play on iPhone and iPad too, and you hear a sample when you switch them on.']},
  {v:'4.18.2',items:['The phone’s back button now steps back one page at a time – from notes, flashcards, games or Progress, all the way to the subject screen – and only closes the app from there.']},
  {v:'4.18',items:['Share your boarding pass: the result page now shares a picture of your clean, stamped boarding pass with a formatted message and the site link.','Points for every paper you hand in – based on difficulty, speed, streaks, accuracy, attempting everything and a clean test. See the breakdown on the result page.','The phone’s back button now goes back inside the app instead of closing it.','New notifications: celebrations for papers, full marks and points milestones, a welcome back, and alerts for new updates, new chapters, new questions and updated notes (with subject and chapter) – plus fresh daily reminders.','The shared boarding pass and message now name each chapter with its subject.','Chemistry no longer shows games until its first chapter arrives.']},
@@ -7873,17 +7874,17 @@ const Feel={ctx:null,
   buzz(p){if(this.hapt())try{navigator.vibrate(p);}catch(e){}},
   /* one shared audio engine, woken on the first tap (phones only allow sound after a tap) */
   ac(){try{if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ctx=new A();
-        this.out=this.ctx.createGain();this.out.gain.value=.9;this.out.connect(this.ctx.destination);}
+        this.out=this.ctx.createGain();this.out.gain.value=1;const cp=this.ctx.createDynamicsCompressor();cp.threshold.value=-20;cp.knee.value=6;cp.ratio.value=8;cp.attack.value=.002;cp.release.value=.12;const mk=this.ctx.createGain();mk.gain.value=1.9;this.out.connect(cp);cp.connect(mk);mk.connect(this.ctx.destination);}
       if(navigator.audioSession&&navigator.audioSession.type!=='playback')try{navigator.audioSession.type='playback';}catch(e){}
       if(this.ctx.state!=='running')this.ctx.resume();return this.ctx;}catch(e){return null;}},
   tone(f,d=.07,type='sine',g=.2,f2,at=0){if(S.sound!==true)return;const c=this.ac();if(!c)return;try{
     const t=c.currentTime+.005+at,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
     v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+d);
     o.connect(v);v.connect(this.out);o.start(t);o.stop(t+d+.03);}catch(e){}},
-  tap(){this.buzz(6);this.tone(1500,.03,'triangle',.07,1100);},
-  ok(){this.buzz([12,40,18]);this.tone(880,.12,'sine',.22);this.tone(1320,.2,'sine',.2,null,.09);},
-  bad(){this.buzz([40,50,40]);this.tone(330,.14,'triangle',.22,300);this.tone(247,.24,'triangle',.22,220,.13);},
-  big(){this.buzz([20,40,20,40,60]);[523,659,784,1047].forEach((f,i)=>this.tone(f,.16,'sine',.2,null,i*.09));},
+  tap(){this.buzz(6);this.tone(1500,.04,'triangle',.3,1000);},
+  ok(){this.buzz([12,40,18]);this.tone(880,.14,'triangle',.7);this.tone(1320,.24,'triangle',.7,null,.1);},
+  bad(){this.buzz([40,50,40]);this.tone(330,.16,'square',.35,300);this.tone(247,.28,'square',.35,220,.15);},
+  big(){this.buzz([20,40,20,40,60]);[523,659,784,1047].forEach((f,i)=>this.tone(f,.18,'triangle',.6,null,i*.09));},
   sample(){this.tap();setTimeout(()=>this.ok(),250);setTimeout(()=>this.bad(),750);}};
 /* every button press: a tiny tick and a ripple */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn,[role=button],label.tk-pledge');if(!b||b.disabled)return;Feel.tap();
