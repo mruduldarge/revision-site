@@ -1625,6 +1625,84 @@ svg .akln{stroke:var(--d-lead);stroke-width:1.8}
 @media (max-width:700px){.pv-stats{grid-template-columns:1fr 1fr}.tv-heroes{grid-template-columns:1fr}.pv-acts{justify-content:flex-start}.pv-st b{font-size:1.4rem}}
 .pv-bar i.mid{background:var(--yel)}
 @media (max-width:700px){.pv-acts{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pv-acts::-webkit-scrollbar{display:none}.pv-acts>*{flex:none}}
+/* v6.4 speed: the background is drawn once and stays still – no full-screen repaint every frame */
+.au,.bart,body.s-bio .bart-bio{animation:none!important;will-change:auto!important}
+.bk{display:none!important}
+#bgfx{transform:translateZ(0)}
+.rd{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;font-size:.92rem;line-height:1.45}
+.rd-fast{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ink)}
+.rd-warn{background:color-mix(in srgb,var(--yel) 22%,transparent);color:var(--ink)}
+.rd-ic{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid currentColor;position:relative;margin-top:1px;opacity:.85;
+  background:conic-gradient(from 0deg,currentColor 0 60deg,transparent 60deg)}
+.rd-card h2{display:flex;gap:10px;align-items:center}
+.rd-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rd-q{font-size:.82rem;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--card2)}
+.rd-q.c{color:var(--ok)}.rd-q.w{color:var(--bad)}
+/* ===== engines (About) ===== */
+.eng-card h2{margin-bottom:4px}
+.eng-loop{margin:14px 0 18px;padding:14px;border-radius:16px;background:var(--card2);display:flex;flex-direction:column;align-items:center;gap:6px}
+.el-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.el-you{font-weight:800;font-size:.9rem;padding:8px 12px;border-radius:999px;background:var(--ink);color:var(--card)}
+.el-st{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--ec) 55%,transparent);text-align:left;transition:transform .15s}
+.el-st:active{transform:scale(.96)}
+.el-st .eg{width:26px;height:26px;padding:4px;border-radius:9px;background:var(--ec);color:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.el-st span{display:flex;flex-direction:column;line-height:1.15}.el-st b{font-size:.9rem}.el-st small{font-size:.74rem;color:var(--ink3)}
+.el-ar{width:16px;height:2px;background:var(--ink3);position:relative;flex:none;opacity:.7}
+.el-ar::after{content:'';position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:6px solid var(--ink3);border-right:none}
+.el-ar.el-down{width:2px;height:14px}.el-ar.el-down::after{right:-4px;top:auto;bottom:-3px;border:5px solid transparent;border-top:6px solid var(--ink3);border-bottom:none}
+.el-back{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-size:.84rem;color:var(--ink2);margin-top:6px;font-style:italic}
+.eng-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.eng-t{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:transform .15s,border-color .15s}
+.eng-t:hover{border-color:var(--ec)}.eng-t:active{transform:scale(.97)}
+.eng-ic{grid-row:span 2;width:40px;height:40px;border-radius:13px;background:var(--ec);display:grid;place-items:center}
+.eng-ic .eg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eng-t b{font-size:.95rem}.eng-t small{font-size:.76rem;color:var(--ink3);line-height:1.2}
+#engx{position:fixed;inset:0;z-index:90;background:rgba(8,14,18,.55);display:grid;place-items:center;padding:16px;animation:exIn .2s ease}
+#engx.out{opacity:0;transition:opacity .2s}
+@keyframes exIn{from{opacity:0}}
+.ex-box{position:relative;width:min(520px,100%);background:var(--card);border-radius:24px;padding:20px 18px 16px;box-shadow:0 20px 60px -20px rgba(0,0,0,.5);border-top:6px solid var(--ec);animation:exPop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes exPop{from{transform:translateY(24px) scale(.96);opacity:0}}
+.ex-x{position:absolute;right:10px;top:10px}
+.ex-stage{display:flex;align-items:flex-end;gap:12px;min-height:170px}
+.ex-bot{flex:none;width:120px}
+.ex-svg{width:120px;height:130px;overflow:visible}
+.ex-body{animation:exBob 2.4s ease-in-out infinite;transform-origin:60px 120px}
+@keyframes exBob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+.ex-sh{fill:rgba(0,0,0,.18);animation:exSh 2.4s ease-in-out infinite;transform-origin:60px 124px}
+@keyframes exSh{50%{transform:scaleX(.85)}}
+.ex-eyes{animation:exBlink 4s infinite;transform-origin:60px 52px}
+@keyframes exBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.ex-mouth{transform-origin:60px 70px}
+.ex-bot.talk .ex-mouth{animation:exTalk .18s ease-in-out infinite alternate}
+@keyframes exTalk{to{transform:scaleY(2.6)}}
+.ex-bubble{position:relative;flex:1;background:var(--card2);border-radius:18px;padding:12px 14px;margin-bottom:40px;min-height:110px}
+.ex-bubble::before{content:'';position:absolute;left:-9px;bottom:22px;border:9px solid transparent;border-right:11px solid var(--card2);border-left:none}
+.ex-name{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--ec)}.ex-name small{display:block;font-family:var(--font);font-size:.78rem;font-weight:700;color:var(--ink3)}
+.ex-txt{margin:6px 0 0;font-size:1rem;line-height:1.45;min-height:3em;cursor:pointer}
+.ex-dots{display:flex;gap:6px;justify-content:center;margin:2px 0 12px}.ex-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s}.ex-dots i.on{background:var(--ec)}
+.ex-nav{display:flex;justify-content:space-between;gap:8px}
+@media (max-width:480px){.ex-stage{flex-direction:column;align-items:center;min-height:0}.ex-bubble{margin-bottom:0;width:100%}.ex-bubble::before{left:50%;top:-9px;bottom:auto;border:9px solid transparent;border-bottom:11px solid var(--card2);border-top:none;transform:translateX(-50%)}.ex-bot{width:100px}.ex-svg{width:100px;height:108px}}
+@media (prefers-reduced-motion:reduce){.ex-body,.ex-sh,.ex-eyes,.ex-bot.talk .ex-mouth{animation:none}}
+@media (max-width:600px){
+ .el-row{flex-direction:column;gap:6px}
+ .el-row .el-ar:not(.el-down){width:2px;height:12px}
+ .el-row .el-ar:not(.el-down)::after{right:-4px;top:auto;bottom:-3px;border:5px solid transparent;border-top:6px solid var(--ink3);border-bottom:none}
+ .el-st{min-width:210px}
+ .el-back{flex-direction:column}}
+/* ===== v6.4 light mode: crisper surfaces, deeper ink, calmer background ===== */
+:root:not([data-theme="dark"]){--bg:#F3F6F4;--grid:rgba(15,40,30,.028);--card:#FFFFFF;--card2:#EDF2EF;--line:#D3DDD8;
+  --ink:#0E1A20;--ink2:#36464E;--ink3:#5F7079;--shadow:0 1px 2px rgba(14,40,28,.06),0 10px 26px -14px rgba(14,40,28,.22);
+  --ok:#17804A;--okbg:#E3F3E9;--bad:#C8304A;--badbg:#FCE8EB}
+:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .pv-st,:root:not([data-theme="dark"]) .pv-coach,:root:not([data-theme="dark"]) .tv-hero{border-color:#D9E2DD}
+:root:not([data-theme="dark"]) #tabs{background:rgba(255,255,255,.96);box-shadow:0 -6px 20px -16px rgba(14,40,28,.35)}
+:root:not([data-theme="dark"]) .pv-b{background:#EEF3F0;border:1px solid #DCE4E0}
+:root:not([data-theme="dark"]) .pv-search{box-shadow:inset 0 1px 2px rgba(14,40,28,.05)}
+:root:not([data-theme="dark"]) .bart{opacity:.07}
+:root:not([data-theme="dark"]) .au{--ao:.26}
+:root:not([data-theme="dark"]) .muted{color:var(--ink3)}
+/* seven tabs fit on small phones */
+@media (max-width:430px){#tabs{padding-left:2px;padding-right:2px}#tabs button{font-size:.62rem;padding:6px 0;min-width:0}#tabs button .lb{padding:0 1px;letter-spacing:-.01em}}
+:root:not([data-theme="dark"]) .neutral-stats .stat{background:var(--card);border-color:#D9E2DD;box-shadow:var(--shadow)}
 </style></head>
 <body>
 <header id="top"><button id="backBtn" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="logo"><span class="mk is-logo" id="mk"><svg class="mdlogo mk-c" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="md-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2D33"/><stop offset="1" stop-color="#0D191B"/></linearGradient><linearGradient id="md-tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4CC98A"/><stop offset=".5" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><linearGradient id="md-tri2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4CC98A"/><stop offset=".55" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><radialGradient id="md-glow" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#4CC98A" stop-opacity=".28"/><stop offset="1" stop-color="#4CC98A" stop-opacity="0"/></radialGradient><clipPath id="md-front"><rect x="0" y="50" width="100" height="50"/></clipPath></defs><rect width="100" height="100" rx="24" fill="url(#md-t)"/><rect width="100" height="100" rx="24" fill="url(#md-glow)"/><rect x="1.5" y="1.5" width="97" height="97" rx="23" fill="none" stroke="rgba(76,201,138,.55)" stroke-width="2"/><g transform="translate(10.76 65.14) scale(0.058 -0.058)" fill="#E6EFEC" ><path transform="translate(0 0)" d="M40 0V660H283L418 191H420L552 660H782V0H632V497H630L481 0H339L192 497H190V0Z"/><path transform="translate(792 0)" d="M114 0V135H285Q323 135 355.5 151.0Q388 167 408.0 208.5Q428 250 428 328Q428 384 417.0 422.0Q406 460 385.5 482.5Q365 505 335.5 515.0Q306 525 268 525H114V660H261Q378 660 452.0 621.0Q526 582 561.0 509.5Q596 437 596 336Q596 258 578.5 201.0Q561 144 530.0 105.0Q499 66 460.0 43.0Q421 20 377.0 10.0Q333 0 290 0ZM40 0V660H202V0Z"/></g><rect x="21.50" y="70" width="17.00" height="5" rx="2.5" fill="#4CC98A"/><rect x="41.50" y="70" width="17.00" height="5" rx="2.5" fill="#B48CF2"/><rect x="61.50" y="70" width="17.00" height="5" rx="2.5" fill="#7EA8FF"/></svg></span><span class="t" id="ttl">Class 11 Revision</span></div><button class="subjbtn hidden" id="subjBtn" aria-label="Switch subject"></button><span id="syncDot" class="hidden small muted" title="Synced">Synced</span><button class="netpill hidden" id="netPill" aria-live="polite"></button><button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode"></button></header>
@@ -1668,7 +1746,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='6.3'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='6.4'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -1681,7 +1759,8 @@ const LSKEY='bio11-rev-v1';
 const Store={db:null,uid:null,ref:null,timer:null,writing:false,pending:false,
   loadLocal(){try{const j=localStorage.getItem(LSKEY);if(j){S=Object.assign(DEFAULT_STATE(),JSON.parse(j));}}catch(e){}},
   saveLocal(){try{localStorage.setItem(LSKEY,JSON.stringify(S));}catch(e){}},
-  save(){S.ts=Date.now();this.saveLocal();clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),1500);},
+  save(){S.ts=Date.now();clearTimeout(this.lt);this.lt=setTimeout(()=>{this.lt=0;this.saveLocal();},350);clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),1500);},
+  flush(){if(this.lt){clearTimeout(this.lt);this.lt=0;this.saveLocal();}},
   async push(){if(!Net.online){Net.queue();return;}if(!this.ref){Net.flushed();return;}if(this.writing){this.pending=true;return;}this.writing=true;
     try{await this.ref.set({state:JSON.stringify(S),ts:S.ts});Net.flushed();}catch(e){if(e&&e.code==='invalid_argument'){this.ref=null;}else{Net.queue();}}
     this.writing=false;if(this.pending){this.pending=false;this.push();}},
@@ -5100,7 +5179,7 @@ const BgFx={
       phy:`<svg viewBox="-100 -100 200 200">${[30,48,66,84].map(r=>`<circle r="${r}" fill="none" stroke="currentColor" stroke-width="${r===84?1.2:.7}"/>`).join('')}<path d="M-96 60 Q0 -150 96 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 5"/><path d="M-100 0H100M0 -100V100" stroke="currentColor" stroke-width=".5"/><circle r="4" cx="-40" cy="-8" fill="currentColor"/></svg>`};
     let html=`<div class="au a1"></div><div class="au a2"></div><div class="au a3"></div>`;
     ['bio','chem','phy'].forEach(s=>{html+=`<div class="bart bart-${s}">${art[s]}</div>`;});
-    for(let i=0;i<14;i++){const r=n=>((Math.sin((i+1)*n*12.9898)*43758.5453)%1+1)%1;
+    for(let i=0;i<0;i++){const r=n=>((Math.sin((i+1)*n*12.9898)*43758.5453)%1+1)%1;
       html+=`<i class="bk" style="left:${(r(1)*100).toFixed(1)}%;--sz:${(4+r(2)*9).toFixed(1)}px;--t:${(22+r(3)*26).toFixed(1)}s;--dl:${(-r(4)*48).toFixed(1)}s;--sw:${(r(5)*60-30).toFixed(0)}px"></i>`;}
     d.innerHTML=html;document.body.prepend(d);}};
 
@@ -5156,6 +5235,7 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'6.4',items:['New engine, Radar: answer an easy question right and fast for fast-answer points. Answer a long, hard one faster than it can be read and Radar calls it too fast to be true – a guess or outside help – and Sage brings it back.','Radar also checks every test and lists the answers that came too fast.','Meet the engines: About this site now shows how they work together, and each one introduces itself when you tap it.','Faster and smoother: the background no longer moves, so phones redraw far less, and saving is batched.','A cleaner, sharper light mode, and all tabs now fit on small phones.']},
  {v:'6.3',items:['New Tests tab: Make my paper, Paper from my weaknesses, and all your results in one place.','Paper from my weaknesses: the exact questions you got wrong, skipped or were slow and unsure on, plus similar questions on the same topics.','New Practice: your stats at a glance, a practice set built for you, and Smart practice, Any 10, Easy, Medium, Hard and Revise now for every chapter.','Choose your own set: number of questions, level, new or solved ones, and a topics drop-down. Search any chapter or topic.','The site now has named engines – Sage, Echo, Forge, Sentinel and more. See About this site.']},
  {v:'6.2.1',items:['Sound, reminders, theme and your name now stay as you set them after an update, after Reset progress, and if the phone clears the site’s storage.','The reminder question is no longer asked again once you have answered it on this device.','Faster start-up: the site opens about twice as fast, and smoother on older phones.']},
  {v:'6.2',items:['Animal Kingdom: hundreds of new questions from previous NEET papers, page-wise practice, Fingertips and both study modules – including picture, statement, assertion–reason and match-the-column questions.','PYQ years are now shown on Animal Kingdom questions that were asked in NEET.']},
@@ -5253,24 +5333,9 @@ function renderAbout(scr){
     <li><b>Progress</b> – chapter by chapter, saved on your device.</li>
     <li><b>Simulators</b> – launch projectiles, drag vectors and spin circular motion with live numbers.</li>
     <li><b>Subjects</b> – Biology and Physics now; Chemistry is coming, each with its own look.</li></ul></div>
-  <div class="card"><h2>The engines behind it</h2><p class="muted small">Everything runs on your own phone or iPad – nothing about your answers leaves your device.</p><ul class="abl">${ENGINES.map(([n,t])=>`<li><b>${n}</b> – ${t}</li>`).join('')}</ul></div>
+  <div class="card eng-old"><h2>The engines behind it</h2><p class="muted small">Everything runs on your own phone or iPad – nothing about your answers leaves your device.</p><ul class="abl">${ENG.map(e=>`<li><b>${e.n}</b> – ${e.role}</li>`).join('')}</ul></div>
   <p class="foot">© ${new Date().getFullYear()} Mrudul. All rights reserved.</p>`;
 }
-const ENGINES=[
- ['Sage','the coach. Watches every answer – wrong ones, repeated mistakes, skipped questions and answers that take far longer than exam pace – and plans your next practice set and your Paper from my weaknesses.'],
- ['Echo','finds questions similar to the ones you missed – same topic, same key ideas, new ones first – so you build confidence, not just memory.'],
- ['Forge','builds papers: chapters, topics, counts, NEET / JEE Main / MHT-CET marking, timing and seat numbers.'],
- ['Sentinel','runs the exam hall: full screen, anti-cheating warnings, auto hand-in, and resuming a test after a crash.'],
- ['Tempo','times every question against exam pace and writes your time report.'],
- ['Prism','draws the interactive diagrams: tap a part, labels on or off, Quiz me, Focus Mode and 3D layers.'],
- ['Lens','turns diagrams and pictures into identify-the-animal, labelled-diagram and case questions.'],
- ['Sieve','keeps the question bank clean: removes repeats and marks the NEET years a question was asked.'],
- ['Scribe','the notes and flashcards, section by section from NCERT.'],
- ['Arcade','the games.'],
- ['Pulse','sounds, haptics, ripples and motion – and turns effects down on slower phones to keep things smooth.'],
- ['Vault','saves your progress and settings, keeps a backup copy, works through bad internet and syncs when you are back.'],
- ['Herald','reminders and the Wrong Tab count on the app icon.'],
- ['Courier','quiet automatic updates.']];
 function openAbout(){App.push(renderAbout,'About');}
 
 /* ---------- automatic update ----------
@@ -11939,7 +12004,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.bt
   const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,k=document.createElement('i');k.className='rip';k.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
   if(getComputedStyle(b).position==='static')b.style.position='relative';b.appendChild(k);setTimeout(()=>k.remove(),620);},{passive:true});
 /* answer feedback rides on the existing scoring hooks */
-{const _as=addScore;addScore=function(n,why){const r=_as.apply(this,arguments);if(n>0&&!/^(Lesson completed|Paper|Flashcard)/.test(why||'')&&!document.getElementById('cbt'))Feel.ok();return r;};
+{const _as=addScore;addScore=function(n,why){const r=_as.apply(this,arguments);if(n>0&&!/^(Lesson completed|Paper|Flashcard|Radar)/.test(why||'')&&!document.getElementById('cbt'))Feel.ok();return r;};
  const _aw=addWrong;addWrong=function(){if(!document.getElementById('cbt'))Feel.bad();return _aw.apply(this,arguments);};
  const _cf=confetti;confetti=function(n){if((n||40)>=30)Feel.big();return _cf.apply(this,arguments);};}
 
@@ -12082,6 +12147,8 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().ca
 {const _sup=Notify.supported.bind(Notify);Notify.supported=function(){let top=true;try{top=window.top===window.self;}catch(e){top=false;}return top&&_sup();};}
 /* wake the sound engine on the first tap after every load, so the first right/wrong sound is not lost */
 document.addEventListener('pointerdown',function w(){if(S.sound===true){try{Feel.ac();}catch(e){}}document.removeEventListener('pointerdown',w,true);},true);
+/* write any pending save before the page is hidden or closed */
+{const fl=()=>{try{Store.flush();}catch(e){}};addEventListener('pagehide',fl);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')fl();});}
 
 /* =================== v4.18: paper points, shareable boarding pass, back button, notifications =================== */
 
@@ -12335,9 +12402,27 @@ function qaNote(q,ok,secs){
   S.qrec=(S.qrec||[]).concat([ok?(slow?.5:1):0]).slice(-30);
   if(secs!=null){const d=new Date().toISOString().slice(0,10);S.pday=S.pday||{};S.pday[d]=(S.pday[d]||0)+Math.min(secs,300);
     const ks=Object.keys(S.pday).sort();if(ks.length>90)delete S.pday[ks[0]];}}
+
+/* ---------- Radar: reads each question and judges the answer time ----------
+   Reading time ≈ words ÷ 4 a second. A hard or long question answered in under half its
+   reading time is "too fast to be true" – a guess or outside help. Easy and medium questions
+   answered right well inside exam pace earn fast-answer points. */
+const plainWords=t=>String(t||'').replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+function radarJudge(q,secs){if(!q||secs==null)return {};
+  const words=plainWords(q.q)+(q.o?q.o.reduce((a,o)=>a+plainWords(o),0):0)+(q.case?plainWords(q.case)*.5:0);
+  const read=Math.max(3,words/4),pace=paceOf(q),d=q.d||'m',tough=d==='h'||words>=40||!!q.case;
+  const tooFast=tough&&secs<Math.max(2.5,read*.45);
+  return {words,read,pace,d,tooFast,quick:!tooFast&&secs<=Math.max(5,pace*(d==='h'?.6:.4))};}
 /* every practice answer anywhere on the site goes through askMCQ */
 {const _ask=askMCQ;askMCQ=function(el,item){const t0=performance.now();const p=_ask.apply(this,arguments);
-  try{p.then(ok=>{try{qaNote(item,ok,(performance.now()-t0)/1000);save();}catch(e){}});}catch(e){}return p;};}
+  try{p.then(ok=>{try{const secs=(performance.now()-t0)/1000;qaNote(item,ok,secs);radarSay(el,item,ok,secs);save();}catch(e){}});}catch(e){}return p;};}
+function radarSay(el,q,ok,secs){const J=radarJudge(q,secs);let msg='',cls='';
+  if(J.tooFast){const r=S.qa[q.id];if(r)r[6]=(r[6]||0)+1;
+    msg=ok?`<b>Too fast to be true?</b> ${secs.toFixed(1)} s for a question that takes about ${Math.round(J.read)} s just to read. A guess or outside help – Sage will bring this one back.`
+          :`<b>Rushed.</b> ${secs.toFixed(1)} s is less than half the time to read it. Read the whole question and every option.`;cls='rd-warn';}
+  else if(ok&&J.quick){const pts=J.d==='h'?8:5;msg=`<b>Quick and correct!</b> ${secs.toFixed(1)} s – well inside exam pace. +${pts} fast-answer points`;cls='rd-fast';
+    try{addScore(pts,'Radar: fast answer');}catch(e){}}
+  if(!msg)return;const box=el&&el.querySelector('.qz-fb');if(box)box.insertAdjacentHTML('beforeend',`<div class="rd ${cls}"><span class="rd-ic" aria-hidden="true"></span><span>${msg}</span></div>`);}
 /* first run: learn from the quizzes and papers already done */
 function qaBackfill(){if(S.qaV)return;S.qa=S.qa||{};
   (S.quizLog||[]).slice().reverse().forEach(l=>(l.ids||[]).forEach((id,i)=>{const r=S.qa[id]||(S.qa[id]=[l.res[i]?1:0,0,0,0,0,0]);if(l.res[i])r[1]=1;else r[4]++;r[2]++;r[3]=Math.max(r[3],l.date||0);}));
@@ -12346,10 +12431,10 @@ function qaBackfill(){if(S.qaV)return;S.qa=S.qa||{};
 /* paper answers are read straight from the saved papers */
 function paperFacts(subj){const out={};(S.papers||[]).forEach(p=>{if(subj&&p.subj!==subj&&p.subj!=='mix')return;const mk=new Set(p.marked||[]);
   (p.qids||[]).forEach((id,i)=>{const q=qById(id);if(!q)return;const o=out[id]||(out[id]={c:0,w:0,u:0,slow:0,mark:0,last:0});const r=p.res[i];o[r]=(o[r]||0)+1;
-    if(p.perQ&&p.perQ[i]>Math.max(2*paceOf(q),75))o.slow++;if(mk.has(i))o.mark++;o.last=Math.max(o.last,p.date||0);});});return out;}
+    if(p.perQ&&(p.perQ[i]>Math.max(2*paceOf(q),75)||(p.res[i]!=='u'&&radarJudge(q,p.perQ[i]).tooFast)))o.slow++;if(mk.has(i))o.mark++;o.last=Math.max(o.last,p.date||0);});});return out;}
 function knowState(subj){qaBackfill();const P=paperFacts(subj),A=S.qa||{};
   const tried=new Set(),solved=new Set(),doubt=new Set(),repeat=new Set();
-  Object.entries(A).forEach(([id,r])=>{const q=qById(id);if(!q||(subj&&subjOf(q.ch).id!==subj))return;tried.add(id);if(r[1])solved.add(id);if(r[5])doubt.add(id);if(r[4]>=2)repeat.add(id);});
+  Object.entries(A).forEach(([id,r])=>{const q=qById(id);if(!q||(subj&&subjOf(q.ch).id!==subj))return;tried.add(id);if(r[1])solved.add(id);if(r[5]||r[6])doubt.add(id);if(r[4]>=2)repeat.add(id);});
   Object.entries(P).forEach(([id,o])=>{tried.add(id);if(o.c)solved.add(id);if(o.slow||o.mark)doubt.add(id);if(o.w>=2)repeat.add(id);});
   const fix=new Set();Object.values(S.wrong||{}).forEach(w=>{if(!w.fixed&&w.id&&qById(w.id)&&(!subj||subjOf(qById(w.id).ch).id===subj))fix.add(w.id);});
   const un=new Set();Object.values(S.unatt||{}).forEach(w=>{if(!w.fixed&&w.id&&qById(w.id)&&(!subj||subjOf(qById(w.id).ch).id===subj))un.add(w.id);});
@@ -12528,6 +12613,105 @@ function renderTests(el){
   $('#pGiven',w)&&($('#pGiven',w).onclick=()=>openGivenTests(s.id));
   $$('.tv-r',w).forEach(b=>b.onclick=()=>showPaperResult(S.papers.find(p=>p.id===b.dataset.id)));
 }
+
+/* Radar on papers: which answers came too fast to be true */
+{const _spr=showPaperResult;showPaperResult=function(rec,fresh){const r=_spr.apply(this,arguments);try{
+  if(!rec||!rec.perQ)return r;const sus=[];rec.qids.forEach((id,i)=>{const q=qById(id);if(!q||rec.res[i]==='u')return;if(radarJudge(q,rec.perQ[i]).tooFast)sus.push([i,q,rec.res[i]]);});
+  const scr=document.querySelector('#main .screen');if(!scr||!sus.length)return r;
+  const right=sus.filter(x=>x[2]==='c').length;
+  const card=h(`<div class="card rd-card"><h2><span class="rd-ic" aria-hidden="true"></span>Radar: too fast to be true</h2>
+    <p class="muted small">These were answered in less than half the time it takes to read them. ${right?`${right} of them ${right>1?'were':'was'} right – likely a guess or outside help, so they count as doubts and come back in your Paper from my weaknesses.`:'All of them were wrong – slow down and read every option.'}</p>
+    <div class="rd-list">${sus.slice(0,12).map(([i,q,res])=>`<span class="rd-q ${res==='c'?'c':'w'}">Q${i+1} · ${rec.perQ[i]} s</span>`).join('')}${sus.length>12?`<span class="rd-q">+${sus.length-12} more</span>`:''}</div></div>`);
+  const first=scr.querySelector('.card');if(first&&first.nextSibling)first.parentNode.insertBefore(card,first.nextSibling);else scr.appendChild(card);}catch(e){}return r;};}
+
+/* =================== The engines: About-page cards, loop diagram and talking characters =================== */
+const ENG=[
+ {n:'Sage',c:'#2FAE73',role:'The coach',g:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.6v4.2c0 1.4 2.2 2.9 5 2.9s5-1.5 5-2.9v-4.2"/><path d="M21 8v5"/>',
+  say:['Hi, I’m Sage – your coach.','I watch every answer: the wrong ones, the ones you skip, and the ones that take you too long.','Then I plan your next set – easier when it’s been tough, harder when you’re flying.','I also build your Paper from my weaknesses.']},
+ {n:'Radar',c:'#F3B52B',role:'The speed check',g:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="16" cy="9" r="1.2" fill="currentColor"/>',
+  say:['Hey, I’m Radar.','I read every question before you do and work out how long it should take.','Easy one, answered fast and right? Fast-answer points for you.','A long, hard one in two seconds? Too fast to be true – I tell Sage it was probably a guess.']},
+ {n:'Echo',c:'#0F8F8C',role:'Finds similar questions',g:'<circle cx="6" cy="12" r="2"/><path d="M10 8.5a5 5 0 0 1 0 7M13.5 5.5a9 9 0 0 1 0 13M17 3a12.5 12.5 0 0 1 0 18"/>',
+  say:['Echo here… here… here.','When you miss a question, I find its cousins – same topic, same idea, worded differently.','Get those right and the idea really sticks.']},
+ {n:'Forge',c:'#E06A3A',role:'Builds papers',g:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9.5 12h6M12.5 9v6"/>',
+  say:['I’m Forge. I build papers.','Pick chapters, topics and how many questions – NEET, JEE Main or MHT-CET marking.','I set the clock, print your exam ticket and give you a seat number.']},
+ {n:'Sentinel',c:'#D23F55',role:'Guards the exam hall',g:'<path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  say:['Sentinel. I guard the exam hall.','Full screen, no switching apps, no copying.','Three warnings and the paper hands itself in. If your phone crashes, you resume with the clock still running.']},
+ {n:'Tempo',c:'#5A8BEA',role:'Times every question',g:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 3h4M18.5 6.5l1.5-1.5"/>',
+  say:['Tick, tock – I’m Tempo.','I time every question against NEET pace: about 45 seconds for Biology.','After a quiz I show where you were quick and where you slowed down.']},
+ {n:'Prism',c:'#9A6CF0',role:'Draws the diagrams',g:'<path d="M12 3l8 15H4z"/><path d="M1 13h7M16 10l7-3M16.5 13H23M16 16l7 3"/>',
+  say:['Hi, I’m Prism – I draw the diagrams.','Tap any part to learn it, hide the labels to test yourself, or let me quiz you.','Animal Kingdom alone has more than 50 of my drawings.']},
+ {n:'Lens',c:'#2156C4',role:'Turns pictures into questions',g:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/>',
+  say:['Lens here. I look at pictures.','I turn diagrams into questions: name this animal, label this part, read this case.']},
+ {n:'Sieve',c:'#7A8A92',role:'Keeps the bank clean',g:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+  say:['I’m Sieve. I keep the question bank clean.','Same question twice? I remove the copy.','Asked in NEET? I stamp the year on it.']},
+ {n:'Scribe',c:'#1E7B4F',role:'Writes the notes',g:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+  say:['Scribe, at your service.','I write the notes, section by section from NCERT – with traps to avoid and extras marked Beyond NCERT.','I also deal the flashcards.']},
+ {n:'Arcade',c:'#D2457C',role:'Runs the games',g:'<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="17.8" cy="13.8" r=".9" fill="currentColor"/>',
+  say:['Player one, ready? I’m Arcade.','Sorting, matching and speed rounds – 3, 2, 1, Go!','Learning that feels like playing.']},
+ {n:'Pulse',c:'#E2556B',role:'Sound, touch and motion',g:'<path d="M2 12h4l2.5-6 4 12 2.5-6H22"/>',
+  say:['Feel that? That’s me, Pulse.','A soft bell when you’re right, a low tone when you’re not, a tiny buzz on every tap.','On slower phones I turn the effects down so everything stays smooth.']},
+ {n:'Vault',c:'#B7892F',role:'Saves everything',g:'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M12 9v1M12 15v1M8.5 12.5h1M14.5 12.5h1"/>',
+  say:['Vault. Nothing gets lost with me.','I save your progress the moment it changes and keep a backup copy.','Bad internet? I hold everything and sync when you’re back.']},
+ {n:'Herald',c:'#3FAE73',role:'Reminders',g:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  say:['Ding! Herald here.','I send your study reminders and show your Wrong Tab count on the app icon.']},
+ {n:'Courier',c:'#46A0C8',role:'Quiet updates',g:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/>',
+  say:['Courier, delivering.','When there’s a new version I bring it in quietly – no pop-ups, no waiting.']}];
+const engGlyph=(e,cls='eg')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${e.g}</svg>`;
+const engBy=n=>ENG.find(e=>e.n===n);
+
+function enginesHTML(){
+  const step=(n,txt)=>{const e=engBy(n);return `<button class="el-st" data-eng="${n}" style="--ec:${e.c}">${engGlyph(e)}<span><b>${n}</b><small>${txt}</small></span></button>`;};
+  return `<div class="card eng-card"><h2>The engines behind it</h2>
+   <p class="muted small">Fifteen small engines run the site – all on your own phone or iPad, so your answers never leave your device. Tap one to meet it.</p>
+   <div class="eng-loop" aria-label="How the engines work together">
+     <div class="el-row"><div class="el-you">You answer</div><i class="el-ar"></i>${step('Tempo','times it')}<i class="el-ar"></i>${step('Radar','judges the speed')}</div>
+     <i class="el-ar el-down"></i>
+     <div class="el-row">${step('Sage','learns from it')}<i class="el-ar"></i>${step('Echo','finds similar ones')}</div>
+     <i class="el-ar el-down"></i>
+     <div class="el-row">${step('Forge','builds your paper')}<i class="el-ar"></i>${step('Sentinel','runs the exam')}</div>
+     <div class="el-back">… and every result goes back to Sage. ${step('Vault','saves it all')}</div>
+   </div>
+   <div class="eng-grid">${ENG.map(e=>`<button class="eng-t" data-eng="${e.n}" style="--ec:${e.c}"><span class="eng-ic">${engGlyph(e)}</span><b>${e.n}</b><small>${e.role}</small></button>`).join('')}</div></div>`;}
+
+/* a little character that introduces itself */
+function engMeet(name){
+  let i=ENG.findIndex(e=>e.n===name);if(i<0)i=0;
+  const d=document.createElement('div');d.id='engx';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  document.body.appendChild(d);document.body.classList.add('noscroll');
+  let timer=0,alive=true;
+  const close=()=>{alive=false;clearTimeout(timer);d.classList.add('out');setTimeout(()=>{d.remove();document.body.classList.remove('noscroll');},220);};
+  const show=k=>{clearTimeout(timer);i=(k+ENG.length)%ENG.length;const e=ENG[i];
+    d.innerHTML=`<div class="ex-box" style="--ec:${e.c}">
+      <button class="iconbtn ex-x" aria-label="Close">✕</button>
+      <div class="ex-stage"><div class="ex-bot talk">
+        <svg viewBox="0 0 120 130" class="ex-svg" aria-hidden="true">
+          <ellipse cx="60" cy="124" rx="34" ry="5" class="ex-sh"/>
+          <g class="ex-body"><path d="M60 8c28 0 44 18 44 46v34c0 18-14 30-44 30S16 106 16 88V54C16 26 32 8 60 8z" fill="${e.c}"/>
+          <path d="M60 8c28 0 44 18 44 46v6C96 40 80 30 60 30S24 40 16 60v-6C16 26 32 8 60 8z" fill="#fff" opacity=".18"/>
+          <g class="ex-eyes"><ellipse cx="44" cy="52" rx="7" ry="8" fill="#fff"/><ellipse cx="76" cy="52" rx="7" ry="8" fill="#fff"/><circle cx="45.5" cy="54" r="3.6" fill="#142027"/><circle cx="77.5" cy="54" r="3.6" fill="#142027"/></g>
+          <ellipse class="ex-mouth" cx="60" cy="70" rx="7" ry="3" fill="#142027"/>
+          <g transform="translate(42 80) scale(1.5)" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".95">${e.g}</g></g>
+        </svg></div>
+        <div class="ex-bubble"><div class="ex-name">${e.n}<small>${e.role}</small></div><p class="ex-txt"></p></div></div>
+      <div class="ex-dots">${e.say.map((_,k)=>`<i data-k="${k}"></i>`).join('')}</div>
+      <div class="ex-nav"><button class="btn ghost sm ex-prev">‹ ${ENG[(i-1+ENG.length)%ENG.length].n}</button><button class="btn sm ex-next">${ENG[(i+1)%ENG.length].n} ›</button></div></div>`;
+    const txt=$('.ex-txt',d),bot=$('.ex-bot',d),dots=$$('.ex-dots i',d);
+    $('.ex-x',d).onclick=close;$('.ex-prev',d).onclick=()=>show(i-1);$('.ex-next',d).onclick=()=>show(i+1);
+    /* say each line, typed out, then pause; the mouth moves while typing */
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let line=0;const say=()=>{if(!alive||!d.isConnected)return;if(line>=e.say.length){bot.classList.remove('talk');return;}
+      dots.forEach((x,k)=>x.classList.toggle('on',k<=line));const s=e.say[line];bot.classList.add('talk');
+      if(reduce){txt.textContent=s;bot.classList.remove('talk');line++;timer=setTimeout(say,1800);return;}
+      let c=0;txt.textContent='';const tick=()=>{if(!alive)return;c+=2;txt.textContent=s.slice(0,c);if(c<s.length)timer=setTimeout(tick,26);else{bot.classList.remove('talk');line++;timer=setTimeout(say,1300+s.length*12);}};tick();};
+    txt.onclick=()=>{clearTimeout(timer);if(line<e.say.length){txt.textContent=e.say[line];line++;bot.classList.remove('talk');timer=setTimeout(say,700);}};
+    say();};
+  d.onclick=ev=>{if(ev.target===d)close();};
+  document.addEventListener('keydown',function k(ev){if(!d.isConnected){document.removeEventListener('keydown',k);return;}if(ev.key==='Escape')close();if(ev.key==='ArrowRight')show(i+1);if(ev.key==='ArrowLeft')show(i-1);});
+  show(i);}
+
+/* replace the plain list on the About page with the interactive version */
+{const _ra=renderAbout;renderAbout=function(scr){_ra.apply(this,arguments);const old=scr.querySelector('.eng-old');if(!old)return;
+  const n=h(enginesHTML());old.replaceWith(n);n.addEventListener('click',ev=>{const b=ev.target.closest('[data-eng]');if(b)engMeet(b.dataset.eng);});};}
 
 
 Object.keys(LESSONS).forEach(c=>LESSONS[c].sort((a,b)=>a.n-b.n));buildFlash();Store.loadLocal();if(renumberSeats())Store.save();App.init();Store.initRemote();setTimeout(checkDraft,900);
