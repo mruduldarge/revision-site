@@ -1555,6 +1555,16 @@ details[open]>summary .pt-chev{transform:rotate(90deg)}
 .qz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}.qz-nav .btn[disabled]{opacity:.35}
 .qz-dots i.later{background:transparent;box-shadow:inset 0 0 0 2px #F2C14E}
 .latest.old{color:#e5534b;font-weight:700}
+
+/* Ch 2 notes diagrams */
+.nr-b .nfig2 svg{max-width:460px;margin:0 auto}
+.nfl{stroke:var(--ink2);stroke-width:1.5;opacity:.75}.nfd{fill:var(--ink)}
+.nflt{fill:var(--ink);font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;font-family:var(--font)}
+.c2nb g[data-k]{fill:color-mix(in srgb,#4CC98A 30%,transparent);stroke:#4CC98A;stroke-width:2}
+.nct{fill:var(--ink);font-weight:700;font-size:14px;text-anchor:middle;font-family:var(--font)}
+.ncs{fill:var(--ink2);font-size:12.5px;text-anchor:middle;font-family:var(--font)}
+.ncb{fill:#F2C14E;font-size:11px;font-weight:700;font-family:var(--font)}
+.nca{stroke:var(--ink2);stroke-width:2;opacity:.7}.ncah{fill:var(--ink2);opacity:.7}
 </style></head>
 <body>
 <header id="top"><button id="backBtn" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="logo"><span class="mk is-logo" id="mk"><svg class="mdlogo mk-c" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="md-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2D33"/><stop offset="1" stop-color="#0D191B"/></linearGradient><linearGradient id="md-tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4CC98A"/><stop offset=".5" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><linearGradient id="md-tri2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4CC98A"/><stop offset=".55" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><radialGradient id="md-glow" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#4CC98A" stop-opacity=".28"/><stop offset="1" stop-color="#4CC98A" stop-opacity="0"/></radialGradient><clipPath id="md-front"><rect x="0" y="50" width="100" height="50"/></clipPath></defs><rect width="100" height="100" rx="24" fill="url(#md-t)"/><rect width="100" height="100" rx="24" fill="url(#md-glow)"/><rect x="1.5" y="1.5" width="97" height="97" rx="23" fill="none" stroke="rgba(76,201,138,.55)" stroke-width="2"/><g transform="translate(10.76 65.14) scale(0.058 -0.058)" fill="#E6EFEC" ><path transform="translate(0 0)" d="M40 0V660H283L418 191H420L552 660H782V0H632V497H630L481 0H339L192 497H190V0Z"/><path transform="translate(792 0)" d="M114 0V135H285Q323 135 355.5 151.0Q388 167 408.0 208.5Q428 250 428 328Q428 384 417.0 422.0Q406 460 385.5 482.5Q365 505 335.5 515.0Q306 525 268 525H114V660H261Q378 660 452.0 621.0Q526 582 561.0 509.5Q596 437 596 336Q596 258 578.5 201.0Q561 144 530.0 105.0Q499 66 460.0 43.0Q421 20 377.0 10.0Q333 0 290 0ZM40 0V660H202V0Z"/></g><rect x="21.50" y="70" width="17.00" height="5" rx="2.5" fill="#4CC98A"/><rect x="41.50" y="70" width="17.00" height="5" rx="2.5" fill="#B48CF2"/><rect x="61.50" y="70" width="17.00" height="5" rx="2.5" fill="#7EA8FF"/></svg></span><span class="t" id="ttl">Class 11 Revision</span></div><button class="subjbtn hidden" id="subjBtn" aria-label="Switch subject"></button><span id="syncDot" class="hidden small muted" title="Synced">Synced</span><button class="netpill hidden" id="netPill" aria-live="polite"></button><button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode"></button></header>
@@ -1598,7 +1608,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='5.4'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='5.5'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -5082,6 +5092,7 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'5.5',items:['Biological Classification (Biology Ch 2) notes now have diagrams: bacteria shapes, Nostoc, a dividing bacterium, a dinoflagellate, Euglena, a slime mould, Paramoecium, Mucor, Rhizopus, Aspergillus, Agaricus, TMV, a bacteriophage and a lichen, plus picture summaries of the kingdom systems, bacterial nutrition, the fungal sexual cycle and where fungal spores form.','The notes are refined with points from NEET Module 1 and Module 2, and new diagram-based questions are added for Chapter 2.']},
  {v:'5.4',items:['The Living World (Biology Ch 1): every remaining question from its five practice books is now added – NEET PYQs, Fingertips (including NCERT Exemplar, assertion–reason, statement, match and passage questions), NEET Module 1, Module 2 and the page-wise sheet. Repeats are skipped.']},
  {v:'5.3',items:['Biological Classification (Biology Ch 2): every remaining question from the five practice books is now added – NEET PYQs, Fingertips, NEET Module 1, Module 2 and the page-wise sheet – including passage-based and figure-based ones. Repeats of questions already here are skipped automatically.','Existing Chapter 2 questions that NEET has asked now show the year.']},
  {v:'5.2',items:['Extra questions for the new chapter, Biological Classification (Biology Ch 2): NEET PYQs from 1989 to 2026, number-based and numerical questions, statement, assertion–reason and match questions, new case studies, and diagram questions on Euglena, Paramoecium, Rhizopus, Nostoc and TMV – no repeats of questions already here.','Chapter 2 notes: new “Beyond NCERT – PYQ facts” boxes in every topic.']},
@@ -7941,13 +7952,16 @@ NB['c2-intro']=`
 <tr><td><b>Linnaeus</b></td><td>Two Kingdom</td><td><b>Plantae</b> and <b>Animalia</b></td></tr>
 <tr><td><b>R.H. Whittaker (1969)</b></td><td>Five Kingdom</td><td><b>Monera, Protista, Fungi, Plantae, Animalia</b></td></tr>
 <tr><td>Three-domain system</td><td>Six kingdoms</td><td>Monera split into <b>two domains</b>; all eukaryotes in the third</td></tr></table>
+<!--fig:systems-->
 <h3>Why the Two Kingdom system failed</h3>
 <ul class="np"><li>It did not separate <b>eukaryotes and prokaryotes</b>, <b>unicellular and multicellular</b>, or <b>photosynthetic (green algae) and non-photosynthetic (fungi)</b> organisms.</li>
+<li>Linnaeus split living things only by the <b>cell wall</b>: wall present → Plantae, absent → Animalia. So fungi were ‘plants’ though they are <b>heterotrophic</b>, and <i>Paramoecium</i> and <i>Amoeba</i> were ‘animals’ only because they lack a wall.</li>
 <li>A large number of organisms fitted neither plants nor animals.</li>
 <li>Other characters were needed besides gross morphology: <b>cell structure, nature of wall, mode of nutrition, habitat, reproduction, evolutionary relationships</b>.</li>
 <li>Plant and animal kingdoms stayed in every system, but <b>what goes into them</b> kept changing.</li></ul>
 <h3>Whittaker’s criteria</h3>
 <ul class="np"><li><b>Cell structure</b>, <b>body organisation</b>, <b>mode of nutrition</b>, <b>reproduction</b> and <b>phylogenetic relationships</b>.</li></ul>
+<!--fig:tree-->
 <h3>Table 2.1 – the five kingdoms</h3>
 <table class="nt"><tr><th>Character</th><th>Monera</th><th>Protista</th><th>Fungi</th><th>Plantae</th><th>Animalia</th></tr>
 <tr><td>Cell type</td><td>Prokaryotic</td><td>Eukaryotic</td><td>Eukaryotic</td><td>Eukaryotic</td><td>Eukaryotic</td></tr>
@@ -7960,8 +7974,9 @@ NB['c2-intro']=`
 <li>That put prokaryotic bacteria and cyanobacteria with eukaryotes, and unicellular <i>Chlamydomonas</i> with multicellular <i>Spirogyra</i> (both ‘algae’).</li>
 <li>Fungi (heterotrophic, <b>chitin</b> walls) were mixed with green plants (autotrophic, <b>cellulose</b> walls) → fungi got their own kingdom.</li>
 <li>All prokaryotes → <b>Monera</b>. Unicellular eukaryotes → <b>Protista</b>, which brought together <i>Chlamydomonas</i> and <i>Chlorella</i> (walled, once ‘plants’) with <i>Paramoecium</i> and <i>Amoeba</i> (no wall, once ‘animals’).</li>
-<li>The aim now: a system that is also <b>phylogenetic</b> – based on evolutionary relationships.</li></ul>
-<div class="nbox trap"><b>Common trap</b>Plantae and Animalia are dealt with in Chapters 3 and 4. This chapter covers Monera, Protista and Fungi in detail.</div><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Aristotle: animals with red blood = <b>enaima</b>, without = <b>anaima</b>.</li><li><b>Haeckel</b> – three kingdoms (Plantae, Protista, Animalia). <b>Copeland</b> – four kingdoms (adds Monera).</li><li>Eukaryotes are spread over <b>four</b> of Whittaker’s five kingdoms.</li><li>Ecological roles: Plantae – <b>producers</b>; Fungi – <b>decomposers</b>; Animalia – <b>consumers</b>.</li></ul></div>`;
+<li>The aim now: a system that is also <b>phylogenetic</b> – based on evolutionary relationships.</li>
+<li><b>Gap in the five kingdoms:</b> <b>viruses, viroids, prions</b> (acellular) and <b>lichens</b> get no place in it.</li></ul>
+<div class="nbox trap"><b>Common trap</b>Plantae and Animalia are dealt with in Chapters 3 and 4. This chapter covers Monera, Protista and Fungi in detail.</div><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Aristotle: animals with red blood = <b>enaima</b>, without = <b>anaima</b>.</li><li><b>Haeckel</b> – three kingdoms (Plantae, Protista, Animalia). <b>Copeland</b> – four kingdoms (adds Monera). <b>Carl Woese</b> proposed the three-domain system.</li><li>Eukaryotes are spread over <b>four</b> of Whittaker’s five kingdoms.</li><li>Ecological roles: Plantae – <b>producers</b>; Fungi – <b>decomposers</b>; Animalia – <b>consumers</b>.</li></ul></div>`;
 
 NB['c2-monera']=`
 <h3>Bacteria – the sole members of Monera</h3>
@@ -7971,9 +7986,11 @@ NB['c2-monera']=`
 <table class="nt"><tr><th>Shape</th><th>Name</th><th>Plural</th></tr>
 <tr><td>Spherical</td><td>Coccus</td><td>cocci</td></tr><tr><td>Rod</td><td>Bacillus</td><td>bacilli</td></tr>
 <tr><td>Comma</td><td>Vibrium</td><td>vibrio</td></tr><tr><td>Spiral</td><td>Spirillum</td><td>spirilla</td></tr></table>
+<!--fig:bshape-->
 <h3>Nutrition</h3>
 <ul class="np"><li>Simple in structure, <b>complex in behaviour</b>. As a group they show the <b>most extensive metabolic diversity</b>.</li>
-<li><b>Autotrophic</b> – photosynthetic or chemosynthetic. The <b>vast majority are heterotrophs</b>.</li></ul>
+<li><b>Autotrophic</b> – make food from inorganic substrates; photosynthetic or chemosynthetic. The <b>vast majority are heterotrophs</b> – they depend on other organisms or on dead organic matter.</li></ul>
+<!--fig:nutri-->
 <h3>2.1.1 Archaebacteria</h3>
 <table class="nt"><tr><th>Type</th><th>Habitat</th></tr>
 <tr><td><b>Halophiles</b></td><td>Extreme salty areas</td></tr><tr><td><b>Thermoacidophiles</b></td><td>Hot springs</td></tr>
@@ -7982,19 +7999,21 @@ NB['c2-monera']=`
 <li>Methanogens make <b>methane (biogas)</b> from the dung of these animals.</li></ul>
 <h3>2.1.2 Eubacteria – ‘true bacteria’</h3>
 <ul class="np"><li><b>Rigid cell wall</b>; if motile, a <b>flagellum</b>.</li>
-<li><b>Cyanobacteria (blue-green algae)</b>: <b>chlorophyll a</b> like green plants; photosynthetic autotrophs. Unicellular, colonial or filamentous; freshwater, marine or terrestrial. Colonies in a <b>gelatinous sheath</b>. Form <b>blooms in polluted water</b>. Some fix nitrogen in <b>heterocysts</b> – <i>Nostoc</i>, <i>Anabaena</i>.</li>
+<li><b>Cyanobacteria (blue-green algae)</b>: <b>chlorophyll a</b> like green plants; photosynthetic autotrophs. Unicellular, colonial or filamentous; freshwater, marine or terrestrial. Colonies in a <b>gelatinous sheath</b>. Form <b>blooms in polluted water</b>. Some fix atmospheric nitrogen in specialised cells, <b>heterocysts</b> – <i>Nostoc</i>, <i>Anabaena</i>.</li>
 <li><b>Chemosynthetic autotrophs</b>: oxidise <b>nitrates, nitrites, ammonia</b> for ATP; recycle <b>nitrogen, phosphorus, iron and sulphur</b>.</li>
 <li><b>Heterotrophic bacteria</b>: <b>most abundant</b>; mostly <b>decomposers</b>. Useful: curd from milk, antibiotics, nitrogen fixation in legume roots. Harmful: <b>cholera, typhoid, tetanus, citrus canker</b>.</li></ul>
+<!--fig:nostoc-->
 <h3>Reproduction</h3>
-<ul class="np"><li>Mainly <b>fission</b> (Fig. 2.3); <b>spores</b> in unfavourable conditions.</li>
+<ul class="np"><li>Mainly <b>binary fission</b> (Fig. 2.3) in favourable conditions; <b>spores</b> in unfavourable conditions – thick-walled and highly resistant.</li>
 <li>A sort of sexual reproduction – <b>primitive DNA transfer</b> from one bacterium to another.</li></ul>
+<!--fig:fission-->
 <h3>Mycoplasma</h3>
 <ul class="np"><li><b>Completely lack a cell wall</b>; the <b>smallest living cells</b> known; can survive <b>without oxygen</b>; many are pathogenic in animals and plants.</li></ul>
-<div class="nbox neet"><b>NEET tip</b>Heterocyst = nitrogen fixation (<i>Nostoc</i>, <i>Anabaena</i>). Methanogen = biogas. Mycoplasma = no wall, smallest cell.</div><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li><b>Glycocalyx</b> gives the bacterial cell its sticky character.</li><li><b>Gram staining</b> (Christian Gram, 1884): Gram-positive and Gram-negative bacteria differ in their <b>cell wall</b>.</li><li>Archaebacterial walls <b>lack peptidoglycan</b>; their membrane lipids also differ.</li><li>Bacterial DNA (e.g. <i>E. coli</i>) is <b>double-stranded and circular</b>; <b>plasmids</b> are extra-chromosomal DNA.</li><li>Gene transfer: <b>transformation</b> (DNA from surroundings), <b>transduction</b> (through a bacteriophage), <b>conjugation</b> (through sex pili).</li><li>Mycoplasma = <b>PPLO</b>, pleomorphic, <b>insensitive to penicillin</b> (no wall).</li><li><i>Azotobacter</i> – free-living N₂ fixer; <i>Xanthomonas</i> – bacterial leaf blight of rice; butyric acid bacteria – retting of jute.</li></ul></div>`;
+<div class="nbox neet"><b>NEET tip</b>Heterocyst = nitrogen fixation (<i>Nostoc</i>, <i>Anabaena</i>). Methanogen = biogas. Mycoplasma = no wall, smallest cell.</div><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Prokaryotic cell: wall of <b>peptidoglycan</b> (not in archaebacteria; none in mycoplasma); naked DNA (<b>nucleoid</b>) – no histones, nuclear envelope or nucleolus; <b>70S ribosomes</b>; no membrane-bound organelles; respiratory enzymes on the plasma membrane (<b>mesosome</b>).</li><li>Archaebacteria are considered the <b>most primitive</b> living forms.</li><li>Examples: photosynthetic – <b>green sulphur bacteria</b>; chemosynthetic – <i>Nitrosomonas</i>; parasitic – <i>Salmonella</i>; symbiotic – <i>Rhizobium</i>; curd – <i>Lactobacillus</i>; antibiotics – <i>Streptomyces</i>.</li><li>Diseases: tetanus – <i>Clostridium tetani</i>; typhoid – <i>Salmonella typhi</i>; cholera – <i>Vibrio cholerae</i>; TB – <i>Mycobacterium tuberculosis</i>; citrus canker – <i>Xanthomonas citri</i>; crown gall – <i>Agrobacterium tumefaciens</i>.</li><li><b>Glycocalyx</b> gives the bacterial cell its sticky character.</li><li><b>Gram staining</b> (Christian Gram, 1884): Gram-positive and Gram-negative bacteria differ in their <b>cell wall</b>.</li><li>Archaebacterial walls <b>lack peptidoglycan</b>; their membrane lipids also differ.</li><li>Bacterial DNA (e.g. <i>E. coli</i>) is <b>double-stranded and circular</b>; <b>plasmids</b> are extra-chromosomal DNA.</li><li>Gene transfer: <b>transformation</b> (DNA from surroundings), <b>transduction</b> (through a bacteriophage), <b>conjugation</b> (through sex pili).</li><li>Mycoplasma = <b>PPLO</b>, pleomorphic, <b>insensitive to penicillin</b> (no wall).</li><li><i>Azotobacter</i> – free-living N₂ fixer; <i>Xanthomonas</i> – bacterial leaf blight of rice; butyric acid bacteria – retting of jute.</li></ul></div>`;
 
 NB['c2-protista']=`
 <h3>Kingdom Protista</h3>
-<ul class="np"><li>All <b>single-celled eukaryotes</b>; boundaries not well defined.</li>
+<ul class="np"><li>All <b>single-celled eukaryotes</b>; boundaries not well defined – what is ‘a photosynthetic protistan’ to one biologist may be ‘a plant’ to another.</li>
 <li>Includes <b>Chrysophytes, Dinoflagellates, Euglenoids, Slime moulds and Protozoans</b>.</li>
 <li>Primarily <b>aquatic</b>; a link to plants, animals and fungi.</li>
 <li>Well-defined nucleus and membrane-bound organelles; some have <b>flagella or cilia</b>.</li>
@@ -8007,17 +8026,20 @@ NB['c2-protista']=`
 <h3>2.2.2 Dinoflagellates</h3>
 <ul class="np"><li>Mostly <b>marine</b>, photosynthetic; yellow, green, brown, blue or red by pigment.</li>
 <li>Wall: <b>stiff cellulose plates</b>. <b>Two flagella</b> – one longitudinal, one transverse in a furrow.</li>
-<li>Red dinoflagellates (<i>Gonyaulax</i>) multiply fast → <b>red tides</b>; toxins may kill fishes.</li></ul>
+<li>Red dinoflagellates (<i>Gonyaulax</i>) multiply fast → <b>red tides</b>; toxins may kill fishes and other marine animals.</li></ul>
+<!--fig:dino-->
 <h3>2.2.3 Euglenoids</h3>
 <ul class="np"><li>Mostly <b>fresh water</b>, stagnant water.</li>
 <li>No wall – a protein-rich <b>pellicle</b> makes the body flexible.</li>
 <li><b>Two flagella</b>: one short, one long.</li>
 <li>Photosynthetic in sunlight; <b>heterotrophic</b> (predatory) without it.</li>
 <li>Pigments <b>identical to higher plants</b>. e.g. <i>Euglena</i>.</li></ul>
+<!--fig:euglena-->
 <h3>2.2.4 Slime moulds</h3>
 <ul class="np"><li><b>Saprophytic</b> protists moving over decaying twigs and leaves, engulfing organic matter.</li>
 <li>In good conditions: an aggregation called <b>plasmodium</b> – may spread over several feet.</li>
-<li>In bad conditions: <b>fruiting bodies</b> with spores at the tips. Spores have <b>true walls</b>, survive for years, are dispersed by <b>air</b>.</li></ul>
+<li>In bad conditions: <b>fruiting bodies</b> with spores at the tips. Spores have <b>true walls</b>, survive for years, are dispersed by <b>air currents</b>.</li></ul>
+<!--fig:slime-->
 <div class="nbox trap"><b>Common trap</b>The slime mould <b>plasmodium</b> (an aggregation) is not the malarial parasite <i>Plasmodium</i> (a sporozoan).</div><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Dinoflagellates show <b>bioluminescence</b> (“night light”).</li><li><i>Physarum</i> is a slime mould.</li><li>Euglena is called a “plant-animal” – photosynthetic in light, heterotrophic in dark.</li></ul></div>`;
 
 NB['c2-protozoa']=`
@@ -8027,11 +8049,12 @@ NB['c2-protozoa']=`
 <tr><td><b>Amoeboid</b></td><td>Fresh water, sea water, moist soil; <b>pseudopodia</b> (false feet); marine forms have <b>silica shells</b></td><td><i>Amoeba</i>; <i>Entamoeba</i> (parasite)</td></tr>
 <tr><td><b>Flagellated</b></td><td>Free-living or parasitic; <b>flagella</b>; parasites cause <b>sleeping sickness</b></td><td><i>Trypanosoma</i></td></tr>
 <tr><td><b>Ciliated</b></td><td>Aquatic, active; thousands of <b>cilia</b>; <b>gullet</b> receives water with food</td><td><i>Paramoecium</i></td></tr>
-<tr><td><b>Sporozoans</b></td><td>Infectious <b>spore-like stage</b></td><td><i>Plasmodium</i> – malaria</td></tr></table><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Ciliates have <b>two kinds of nuclei</b> – macronucleus (metabolism) and micronucleus (reproduction).</li><li><b>Contractile vacuole</b> does osmoregulation in <i>Amoeba</i> and <i>Paramoecium</i>; in sea water it gets smaller.</li><li><i>Leishmania donovani</i> – kala-azar (sandfly). Sporozoans have <b>no locomotory organs</b>.</li></ul></div>`;
+<tr><td><b>Sporozoans</b></td><td>Infectious <b>spore-like stage</b> in the life cycle</td><td><i>Plasmodium</i> – malaria</td></tr></table>
+<!--fig:paramecium--><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Ciliates have <b>two kinds of nuclei</b> – macronucleus (metabolism) and micronucleus (reproduction).</li><li><b>Contractile vacuole</b> does osmoregulation in <i>Amoeba</i> and <i>Paramoecium</i>; in sea water it gets smaller.</li><li><i>Leishmania donovani</i> – kala-azar (sandfly). Ciliates may be free-living, parasitic or commensal. Sporozoans are all parasites, mostly <b>intracellular</b>, with <b>no locomotory organs</b>.</li></ul></div>`;
 
 NB['c2-fungi']=`
 <h3>Kingdom Fungi</h3>
-<ul class="np"><li>A unique kingdom of <b>heterotrophs</b>, diverse in form and habitat; cosmopolitan; prefer <b>warm and humid</b> places (why food goes into the refrigerator).</li>
+<ul class="np"><li>A unique kingdom of <b>heterotrophs</b>, diverse in form and habitat; cosmopolitan; prefer <b>warm and humid</b> places – that is why food is kept in the <b>refrigerator</b>: the cold slows fungal and bacterial growth.</li>
 <li>Examples: fungi on bread and rotten fruit, mushrooms, toadstools; white spots on mustard (a parasitic fungus); <b>yeast</b> for bread and beer; <b><i>Puccinia</i></b> – wheat rust; <b><i>Penicillium</i></b> – antibiotics.</li></ul>
 <h3>Body</h3>
 <ul class="np"><li>Except unicellular <b>yeasts</b>, fungi are <b>filamentous</b>: <b>hyphae</b> → network = <b>mycelium</b>.</li>
@@ -8049,8 +8072,9 @@ NB['c2-fungi']=`
 <ol class="np"><li><b>Plasmogamy</b> – fusion of protoplasms of two motile or non-motile gametes.</li>
 <li><b>Karyogamy</b> – fusion of two nuclei.</li>
 <li><b>Meiosis</b> in the zygote → haploid spores.</li></ol>
+<!--fig:cycle-->
 <ul class="np"><li>Two haploid hyphae of <b>compatible mating types</b> fuse.</li>
-<li>Some fungi become diploid (2n) at once. In <b>ascomycetes and basidiomycetes</b> an intervening <b>dikaryotic stage (n + n)</b> occurs – a <b>dikaryon</b>; the phase is the <b>dikaryophase</b>. Later the nuclei fuse.</li>
+<li>Some fungi become diploid (2n) at once. In <b>ascomycetes and basidiomycetes</b> an intervening <b>dikaryotic stage (n + n)</b> occurs – a <b>dikaryon</b>; the phase is the <b>dikaryophase</b>. Later the parental nuclei fuse and the cells become diploid; reduction division in the fruiting bodies gives haploid spores.</li>
 <li>Classes are based on <b>morphology of mycelium, mode of spore formation and fruiting bodies</b>.</li></ul>`;
 
 NB['c2-fclass']=`
@@ -8062,8 +8086,12 @@ NB['c2-fclass']=`
 <tr><td>Sexual</td><td><b>Zygospore</b> from gametes – isogamous, anisogamous or oogamous</td><td><b>Ascospores</b> – endogenous, in <b>asci</b>; fruiting body <b>ascocarp</b></td><td>No sex organs; somatic cells of different strains fuse → dikaryon → <b>basidium</b>; karyogamy + meiosis → <b>4 basidiospores</b>, exogenous; <b>basidiocarp</b></td><td>Not known</td></tr>
 <tr><td>Examples</td><td><i>Mucor</i>, <i>Rhizopus</i> (bread mould), <i>Albugo</i> (on mustard)</td><td><i>Penicillium</i>, yeast (<i>Saccharomyces</i>), <i>Aspergillus</i>, <i>Claviceps</i>, <i>Neurospora</i></td><td><i>Agaricus</i> (mushroom), <i>Ustilago</i> (smut), <i>Puccinia</i> (rust)</td><td><i>Alternaria</i>, <i>Colletotrichum</i>, <i>Trichoderma</i></td></tr></table>
 <ul class="np"><li><i>Neurospora</i> is used extensively in <b>biochemical and genetic work</b>. <b>Morels and truffles</b> are edible delicacies (ascomycetes).</li>
-<li>Deuteromycetes: once the sexual (perfect) stage is found, the fungus is moved – often to <b>ascomycetes or basidiomycetes</b>. Sometimes the asexual and sexual stages had been given two different names.</li></ul>
-<div class="nbox rem"><b>Remember</b>Endogenous: sporangiospores (phyco), ascospores (asco). Exogenous: conidia (asco, deutero), basidiospores (basidio).</div><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Phycomycetes = <b>algal fungi</b>; basidiomycetes = <b>club fungi</b>; <i>Agaricus</i> = gill fungus.</li><li><b>Columella</b> – dome in the sporangium of <i>Rhizopus</i>.</li><li><i>Puccinia graminis</i> – black (stem) rust of wheat; <i>Ustilago nuda</i> – loose smut of wheat.</li><li><i>Claviceps purpurea</i> – ergot (source of alkaloids and LSD). <i>Amanita muscaria</i> – hallucinogenic.</li><li><i>Colletotrichum falcatum</i> – red rot of sugarcane; <i>Alternaria solani</i> – early blight of potato (late blight is <i>Phytophthora</i>).</li><li>Mucor grows best warm (~25°C), humid (~95%) and shady.</li></ul></div>`;
+<li>Deuteromycetes: once the sexual (perfect) stage is found, the fungus is moved – often to <b>ascomycetes or basidiomycetes</b>. Sometimes the asexual and sexual stages had been given two different names; once the link was found, the fungus was moved out of deuteromycetes.</li>
+<li>Ascomycetes: plasmogamy is followed by <b>delayed karyogamy</b> (the dikaryotic phase).</li></ul>
+<!--fig:spores-->
+<div class="nbox rem"><b>Remember</b>Endogenous: sporangiospores (phyco), ascospores (asco). Exogenous: conidia (asco, deutero), basidiospores (basidio).<br>Phycomycetes examples – <b>R-A-M</b>: <i>Rhizopus</i>, <i>Albugo</i>, <i>Mucor</i>. Deuteromycetes – “<b>CAT</b> is imperfect”: <i>Colletotrichum</i>, <i>Alternaria</i>, <i>Trichoderma</i>.</div>
+<h3>Fig. 2.5 – fungi</h3>
+<!--fig:mucor--><!--fig:rhizopus--><!--fig:asper--><!--fig:agaricus--><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Phycomycetes = <b>algal fungi</b>; basidiomycetes = <b>club fungi</b>; <i>Agaricus</i> = gill fungus.</li><li><b>Columella</b> – dome in the sporangium of <i>Rhizopus</i>.</li><li><i>Puccinia graminis</i> – black (stem) rust of wheat; <i>Ustilago nuda</i> – loose smut of wheat.</li><li><i>Claviceps purpurea</i> – ergot (source of alkaloids and LSD). <i>Amanita muscaria</i> – hallucinogenic.</li><li><i>Colletotrichum falcatum</i> – red rot of sugarcane; <i>Alternaria solani</i> – early blight of potato (late blight is <i>Phytophthora</i>).</li><li>Mucor grows best warm (~25°C), humid (~95%) and shady.</li></ul></div>`;
 
 NB['c2-pa']=`
 <h3>2.4 Kingdom Plantae</h3>
@@ -8086,9 +8114,10 @@ NB['c2-virus']=`
 <ul class="np"><li>Not considered truly living if living means having a <b>cell structure</b>. <b>Non-cellular</b>; an <b>inert crystalline structure</b> outside the living cell.</li>
 <li>Inside a cell they <b>take over the host machinery</b> to replicate, killing the host.</li>
 <li><b>Virus</b> = venom or poisonous fluid.</li></ul>
+<!--fig:acell-->
 <table class="nt"><tr><th>Year</th><th>Scientist</th><th>Contribution</th></tr>
 <tr><td>1892</td><td><b>Dmitri Ivanowsky</b></td><td>Microbes causing <b>mosaic disease of tobacco</b>; smaller than bacteria (pass bacteria-proof filters)</td></tr>
-<tr><td>1898</td><td><b>M.W. Beijerinck</b></td><td>Infected-plant extract infected healthy plants; named it <b>virus</b>; <i>Contagium vivum fluidum</i></td></tr>
+<tr><td>1898</td><td><b>M.W. Beijerinck</b></td><td>Infected-plant extract infected healthy plants; named it <b>virus</b>; <i>Contagium vivum fluidum</i> (infectious living fluid)</td></tr>
 <tr><td>1935</td><td><b>W.M. Stanley</b></td><td>Viruses can be <b>crystallised</b>; crystals largely <b>proteins</b></td></tr>
 <tr><td>1971</td><td><b>T.O. Diener</b></td><td><b>Viroid</b> – potato spindle tuber disease</td></tr></table>
 <h3>Structure and genetic material</h3>
@@ -8097,6 +8126,7 @@ NB['c2-virus']=`
 <li>Plant viruses: <b>single-stranded RNA</b>. Animal viruses: ss or ds <b>RNA</b>, or ds <b>DNA</b>. Bacteriophages: usually <b>double-stranded DNA</b>.</li>
 <li><b>Capsid</b> (protein coat) of <b>capsomeres</b>, arranged in <b>helical or polyhedral</b> forms, protects the nucleic acid.</li>
 <li>Fig. 2.6: <b>TMV</b> – RNA inside a capsid; <b>bacteriophage</b> – head, collar, sheath, tail fibres.</li></ul>
+<!--fig:tmv--><!--fig:phage-->
 <h3>Viral diseases</h3>
 <ul class="np"><li>Humans: <b>mumps, small pox, herpes, influenza, AIDS</b>.</li>
 <li>Plants: <b>mosaic formation, leaf rolling and curling, yellowing and vein clearing, dwarfing and stunted growth</b>.</li></ul>
@@ -8105,7 +8135,7 @@ NB['c2-virus']=`
 <li><b>Free RNA</b> without a protein coat; RNA of <b>low molecular weight</b>.</li></ul>
 <h3>Prions</h3>
 <ul class="np"><li>Agents of <b>abnormally folded protein</b>, about the size of viruses, transmitting infectious <b>neurological diseases</b>.</li>
-<li><b>Bovine spongiform encephalopathy (BSE)</b> – mad cow disease in cattle; <b>Creutzfeldt–Jacob disease (CJD)</b> in humans.</li></ul><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Viruses that burst the host cell are <b>lytic</b>; ones that do not are <b>lysogenic</b>.</li><li>Influenza and TMV have <b>RNA</b>.</li><li>Prions are not destroyed by proteases, nucleases or UV.</li></ul></div>`;
+<li><b>Bovine spongiform encephalopathy (BSE)</b> – mad cow disease in cattle; <b>Creutzfeldt–Jacob disease (CJD)</b> in humans.</li></ul><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Viruses that burst the host cell are <b>lytic</b>; ones that do not are <b>lysogenic</b>.</li><li>Influenza and TMV have <b>RNA</b>.</li><li>Prions are not destroyed by proteases, nucleases or UV.</li><li>Like non-living things, viruses can be <b>crystallised</b> and show no respiration or growth outside a host; like living things, they have <b>genetic material</b>, <b>mutate</b> and <b>multiply</b> inside a host.</li><li>Other viral diseases: common cold, chicken pox, polio, rabies.</li></ul></div>`;
 
 NB['c2-lichen']=`
 <h3>Lichens</h3>
@@ -8113,7 +8143,10 @@ NB['c2-lichen']=`
 <li><b>Phycobiont</b> – algal partner, <b>autotrophic</b>: makes food for the fungus.</li>
 <li><b>Mycobiont</b> – fungal partner, <b>heterotrophic</b>: gives shelter, absorbs mineral nutrients and water.</li>
 <li>So close that a lichen looks like one organism.</li>
-<li>Very good <b>pollution indicators</b> – they <b>do not grow in polluted areas</b>.</li></ul><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Lichens are sensitive to <b>SO₂</b> – indicators of air pollution.</li><li>Most lichens: <b>green algae + ascomycetes</b>. They grow very slowly; some are eaten by reindeer.</li></ul></div>`;
+<li>Very good <b>pollution indicators</b> – they <b>do not grow in polluted areas</b>.</li></ul>
+<!--fig:lichen-->
+<h3>Mycorrhiza</h3>
+<ul class="np"><li>Symbiotic association of <b>fungi with roots of higher plants</b>.</li><li>The plant gives the fungus food and shelter; the fungus helps the plant <b>absorb nutrients</b> and water from the soil.</li></ul><div class="nbox neet"><b>Beyond NCERT – PYQ facts</b><ul class="np"><li>Lichens are sensitive to <b>SO₂</b> – indicators of air pollution.</li><li>Most lichens: <b>green algae + ascomycetes</b>. They grow very slowly; some are eaten by reindeer.</li></ul></div>`;
 
 NB['c2-summary']=`
 <ul class="np"><li>Aristotle → Linnaeus (two kingdoms) → <b>Whittaker</b> (five kingdoms).</li>
@@ -8525,7 +8558,7 @@ reg({id:'euglena',title:'Fig. 2.4 (b) – Euglena',vb:'0 0 300 330',fs:14,no3d:t
 reg({id:'paramecium',title:'Fig. 2.4 (d) – Paramoecium',vb:'0 0 340 220',fs:14,no3d:true,flat:true,
   parts:[{id:'cil',name:'Cilia',fn:'Thousands of hair-like projections; their coordinated beating moves the cell and steers food.'},{id:'gul',name:'Gullet',fn:'Cavity opening to the outside into which water laden with food is steered.'},{id:'mac',name:'Macronucleus',fn:'Larger nucleus that controls metabolism (beyond NCERT).'},{id:'mic',name:'Micronucleus',fn:'Smaller nucleus that takes part in reproduction (beyond NCERT).'},{id:'cv',name:'Contractile vacuole',fn:'Removes excess water – osmoregulation (beyond NCERT).'}],
   svg:()=>`<path d="M40 110 C40 50 160 40 250 60 C320 75 320 150 250 165 C160 185 40 170 40 110 Z" fill="rgba(76,201,138,.15)" stroke="#4CC98A" stroke-width="3.5"/>${Array.from({length:40},(_,i)=>{const t=i/40*Math.PI*2,x=180+Math.cos(t)*140,y=112+Math.sin(t)*62;return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+Math.cos(t)*10).toFixed(1)}" y2="${(y+Math.sin(t)*10).toFixed(1)}" stroke="#7EA8FF" stroke-width="2"/>`;}).join('')}<path d="M150 150 Q170 120 200 118" fill="none" stroke="#F2C14E" stroke-width="5"/><ellipse cx="170" cy="92" rx="34" ry="20" fill="rgba(180,140,242,.5)" stroke="#B48CF2" stroke-width="2"/><circle cx="214" cy="86" r="7" fill="#B48CF2"/><circle cx="90" cy="100" r="13" fill="none" stroke="#7EA8FF" stroke-width="3"/><circle cx="266" cy="110" r="13" fill="none" stroke="#7EA8FF" stroke-width="3"/>`,
-  labels:[['cil',305,80,322,30,'middle'],['gul',190,124,190,205,'middle'],['mac',160,92,100,30,'middle'],['mic',214,86,250,22,'middle'],['cv',90,100,30,190,'middle']]});
+  labels:[['cil',308,84,326,62,'middle'],['gul',190,124,190,205,'middle'],['mac',160,92,100,30,'middle'],['mic',214,86,250,22,'middle'],['cv',90,100,30,190,'middle']]});
 reg({id:'nostoc',title:'Fig. 2.2 – Nostoc, a filamentous blue-green alga',vb:'0 0 360 140',fs:14,no3d:true,flat:true,
   parts:[{id:'het',name:'Heterocyst',fn:'Specialised cell that fixes atmospheric nitrogen.'},{id:'veg',name:'Vegetative cell',fn:'Ordinary photosynthetic cell of the filament.'},{id:'sh',name:'Mucilaginous sheath',fn:'Gelatinous covering around the colony.'}],
   svg:()=>`<rect x="10" y="40" width="340" height="60" rx="30" fill="rgba(126,168,255,.12)" stroke="#7EA8FF" stroke-width="2" stroke-dasharray="6 5"/>${Array.from({length:11},(_,i)=>i===5?`<circle cx="${40+i*28}" cy="70" r="15" fill="rgba(242,193,78,.45)" stroke="#F2C14E" stroke-width="3"/>`:`<circle cx="${40+i*28}" cy="70" r="12" fill="rgba(76,201,138,.45)" stroke="#4CC98A" stroke-width="2"/>`).join('')}`,
@@ -8704,6 +8737,150 @@ C2X.forEach(([t,d,q,o,a,e],i)=>MCQ.push({id:'c2x-'+String(i+1).padStart(3,'0'),c
    ['m','They are missing near the highway because they:',['Need more sunlight','Do not grow in polluted areas','Are eaten by animals','Need salty water'],1,'Lichens are pollution indicators.'],
    ['h','The partner that makes food in these patches is the:',['Mycobiont','Phycobiont','Bacteria','Host tree'],1,'The algal phycobiont is autotrophic.']]}
 ].forEach((c,ci)=>c.qs.forEach(([d,q,o,a,e],k)=>MCQ.push({id:`cs2x-${ci+1}-${k+1}`,ch:2,t:c.t,d,case:c.case,q,o,a,e})));
+
+/* =================== Chapter 2 notes: diagrams (labelled) =================== */
+/* New labelled diagrams for Biological Classification. They also feed diagram-based questions. */
+reg({id:'fission',title:'Fig. 2.3 – a dividing bacterium',vb:'0 0 360 170',fs:14,no3d:true,flat:true,
+  parts:[{id:'wall',name:'Cell wall',fn:'Rigid outer layer that gives the bacterium its shape.'},{id:'mem',name:'Cell membrane',fn:'Living layer just inside the wall.'},{id:'dna',name:'DNA',fn:'Genetic material; it is copied before the cell divides.'},{id:'sep',name:'New cross wall',fn:'Grows in from the sides and splits the cell into two daughter cells.'}],
+  svg:()=>`<rect x="20" y="50" width="130" height="64" rx="32" fill="rgba(76,201,138,.14)" stroke="#4CC98A" stroke-width="5"/><rect x="28" y="58" width="114" height="48" rx="24" fill="none" stroke="#7EA8FF" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M60 82 q8 -14 16 0 t16 0 t16 0" fill="none" stroke="#B48CF2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M160 82 h28 m-8 -7 l8 7 l-8 7" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/>
+  <rect x="200" y="50" width="76" height="64" rx="30" fill="rgba(76,201,138,.14)" stroke="#4CC98A" stroke-width="5"/><rect x="274" y="50" width="76" height="64" rx="30" fill="rgba(76,201,138,.14)" stroke="#4CC98A" stroke-width="5"/><path d="M275 54 v56" stroke="#F2C14E" stroke-width="5"/><path d="M222 82 q7 -12 14 0 t14 0" fill="none" stroke="#B48CF2" stroke-width="4" stroke-linecap="round"/><path d="M298 82 q7 -12 14 0 t14 0" fill="none" stroke="#B48CF2" stroke-width="4" stroke-linecap="round"/>`,
+  labels:[['wall',85,48,85,20,'middle'],['mem',60,106,50,150,'middle'],['dna',100,82,150,150,'middle'],['sep',275,58,290,20,'middle']]});
+
+reg({id:'dino',title:'Fig. 2.4 (a) – a dinoflagellate',vb:'0 0 300 270',fs:14,no3d:true,flat:true,
+  parts:[{id:'pl',name:'Cellulose plates',fn:'Stiff plates on the outer surface of the cell wall.'},{id:'fur',name:'Transverse furrow',fn:'Groove between the wall plates that runs around the cell.'},{id:'tf',name:'Transverse flagellum',fn:'Flagellum lying in the furrow around the cell.'},{id:'lf',name:'Longitudinal flagellum',fn:'Flagellum lying along the length of the cell and trailing behind.'}],
+  svg:()=>`<path d="M150 30 C215 40 230 100 222 132 C215 180 190 215 150 222 C110 215 85 180 78 132 C70 100 85 40 150 30 Z" fill="rgba(242,193,78,.18)" stroke="#F2C14E" stroke-width="3.5"/>
+  <path d="M110 40 L128 92 L95 110 M190 40 L172 92 L205 110 M128 92 L172 92 M150 30 L150 92 M100 170 L130 160 L150 210 M200 170 L170 160 L150 210 M130 160 L170 160" fill="none" stroke="#F2C14E" stroke-width="2" opacity=".75"/>
+  <path d="M79 122 C120 136 180 136 221 122 L222 142 C180 156 120 156 78 142 Z" fill="rgba(126,168,255,.25)" stroke="#7EA8FF" stroke-width="2"/>
+  <path d="M86 133 q8 -8 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#B48CF2" stroke-width="3"/>
+  <path d="M150 145 C152 175 148 200 150 222 C152 240 170 248 176 262" fill="none" stroke="#e5588a" stroke-width="3"/>`,
+  labels:[['pl',118,70,40,30,'middle'],['fur',218,138,262,186,'middle'],['tf',110,133,40,190,'middle'],['lf',170,254,250,248,'middle']]});
+
+reg({id:'slime',title:'Fig. 2.4 (c) – a slime mould',vb:'0 0 340 250',fs:14,no3d:true,flat:true,
+  parts:[{id:'plas',name:'Plasmodium',fn:'Aggregation formed under suitable conditions; may spread over several feet.'},{id:'fb',name:'Fruiting body',fn:'Formed in unfavourable conditions; carries spores at its tip.'},{id:'stk',name:'Stalk',fn:'Holds the spore-bearing head up into the air.'},{id:'sp',name:'Spores',fn:'Have true walls, survive for many years and are dispersed by air currents.'}],
+  svg:()=>`<path d="M0 214 H340" stroke="#a0631c" stroke-width="3" opacity=".6"/>
+  <path d="M20 210 C30 190 55 196 70 186 C85 176 105 192 120 186 C140 178 160 196 172 206 C150 214 110 216 80 214 C55 214 30 216 20 210 Z" fill="rgba(242,193,78,.45)" stroke="#F2C14E" stroke-width="2.5"/>
+  <path d="M40 206 C60 196 80 204 96 196 M100 200 C120 194 140 200 160 204" fill="none" stroke="#F2C14E" stroke-width="2"/>
+  ${[[215,95,18],[258,78,20],[300,100,17]].map(([x,y,r])=>`<path d="M${x} ${y+r} C${x-3} ${y+60} ${x+3} ${y+90} ${x} 212" fill="none" stroke="#c9a06a" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r}" fill="rgba(180,140,242,.55)" stroke="#B48CF2" stroke-width="2.5"/>${Array.from({length:7},(_,i)=>`<circle cx="${(x+Math.cos(i*.9)*r*.55).toFixed(1)}" cy="${(y+Math.sin(i*.9)*r*.55).toFixed(1)}" r="2.6" fill="#fff" opacity=".8"/>`).join('')}`).join('')}
+  ${[[292,40],[310,28],[326,46],[280,22],[318,62]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#B48CF2"/>`).join('')}`,
+  labels:[['plas',95,200,95,240,'middle'],['fb',215,95,130,62,'middle'],['stk',214,170,150,150,'middle'],['sp',292,40,236,18,'middle']]});
+
+reg({id:'mucor',title:'Fig. 2.5 (a) – Mucor',vb:'0 0 320 260',fs:14,no3d:true,flat:true,
+  parts:[{id:'spg',name:'Sporangium',fn:'Round head in which sporangiospores form endogenously.'},{id:'sph',name:'Sporangiophore',fn:'Erect hypha that bears a sporangium.'},{id:'myc',name:'Mycelium',fn:'Network of aseptate (coenocytic) hyphae.'},{id:'nuc',name:'Nuclei',fn:'Many nuclei in one continuous cytoplasm – no cross walls.'}],
+  svg:()=>`<path d="M10 222 C80 214 140 232 200 222 C250 214 290 226 315 220 M60 224 C60 240 40 246 30 254 M240 220 C245 238 270 244 285 252" fill="none" stroke="#4CC98A" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  ${Array.from({length:16},(_,i)=>`<circle cx="${22+i*18}" cy="${222+(i%3-1)*2}" r="2.6" fill="#B48CF2"/>`).join('')}
+  ${[[90,92,22],[170,64,25],[250,100,21]].map(([x,y,r])=>`<path d="M${x} 220 C${x-4} 180 ${x+4} ${y+60} ${x} ${y+r}" fill="none" stroke="#4CC98A" stroke-width="6" stroke-linecap="round" opacity=".7"/><circle cx="${x}" cy="${y}" r="${r}" fill="rgba(70,70,90,.75)" stroke="#9aa3b5" stroke-width="2"/>${Array.from({length:9},(_,i)=>`<circle cx="${(x+Math.cos(i*.7)*r*.6).toFixed(1)}" cy="${(y+Math.sin(i*.7)*r*.6).toFixed(1)}" r="2.4" fill="#cfd6e6"/>`).join('')}`).join('')}`,
+  labels:[['spg',170,64,170,22,'middle'],['sph',250,160,290,150,'middle'],['myc',120,224,110,250,'middle'],['nuc',40,222,40,190,'middle']]});
+
+reg({id:'asper',title:'Fig. 2.5 (b) – Aspergillus',vb:'0 0 300 290',fs:14,no3d:true,flat:true,
+  parts:[{id:'con',name:'Conidia',fn:'Asexual spores produced exogenously, in chains.'},{id:'cph',name:'Conidiophore',fn:'Special hypha on which the conidia are produced.'},{id:'ves',name:'Vesicle',fn:'Swollen tip of the conidiophore (name beyond NCERT).'},{id:'hy',name:'Septate hypha',fn:'Branched hypha with cross walls (septa).'}],
+  svg:()=>`<path d="M10 260 H290" stroke="#4CC98A" stroke-width="9" stroke-linecap="round" opacity=".55"/>${[50,100,200,250].map(x=>`<path d="M${x} 254 v12" stroke="#F2C14E" stroke-width="3"/>`).join('')}
+  <path d="M150 256 C146 210 154 170 150 132" fill="none" stroke="#4CC98A" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+  <circle cx="150" cy="112" r="24" fill="rgba(76,201,138,.35)" stroke="#4CC98A" stroke-width="2.5"/>
+  ${Array.from({length:9},(_,i)=>{const a=Math.PI*(1.05+i*0.1125);return Array.from({length:5},(_,k)=>{const d=32+k*13;return `<circle cx="${(150+Math.cos(a)*d).toFixed(1)}" cy="${(112+Math.sin(a)*d).toFixed(1)}" r="5.2" fill="rgba(126,168,255,.6)" stroke="#7EA8FF" stroke-width="1.2"/>`;}).join('');}).join('')}`,
+  labels:[['con',96,62,40,30,'middle'],['cph',151,200,220,200,'middle'],['ves',150,112,250,128,'middle'],['hy',230,260,240,282,'middle']]});
+
+reg({id:'agaricus',title:'Fig. 2.5 (c) – Agaricus (mushroom)',vb:'0 0 300 300',fs:14,no3d:true,flat:true,
+  parts:[{id:'pil',name:'Pileus (cap)',fn:'Umbrella-like top of the basidiocarp (name beyond NCERT).'},{id:'gil',name:'Gills',fn:'Thin plates under the cap that carry basidia with basidiospores (beyond NCERT).'},{id:'stp',name:'Stipe (stalk)',fn:'Stalk that holds up the cap (name beyond NCERT).'},{id:'ann',name:'Annulus',fn:'Ring of tissue around the stalk (beyond NCERT).'},{id:'myc',name:'Mycelium',fn:'Underground network of branched, septate hyphae.'}],
+  svg:()=>`<path d="M0 236 H300" stroke="#a0631c" stroke-width="3" opacity=".6"/>
+  <path d="M60 110 C60 40 240 40 240 110 Z" fill="rgba(201,160,106,.55)" stroke="#c9a06a" stroke-width="3"/>
+  ${Array.from({length:17},(_,i)=>`<path d="M${68+i*10} 112 L${150+(68+i*10-150)*.25} 132" stroke="#e5a3b5" stroke-width="2"/>`).join('')}
+  <path d="M136 128 C132 170 132 205 128 236 H172 C168 205 168 170 164 128 Z" fill="rgba(240,230,210,.75)" stroke="#c9a06a" stroke-width="2.5"/>
+  <path d="M132 150 C140 160 160 160 168 150 L170 160 C160 170 140 170 130 160 Z" fill="rgba(201,160,106,.8)"/>
+  <path d="M140 238 C120 260 90 262 60 280 M150 238 C150 262 140 278 150 296 M160 238 C185 255 220 262 250 282 M100 262 C90 275 80 280 70 292 M210 268 C215 280 225 286 240 296" fill="none" stroke="#e8e0cc" stroke-width="2" opacity=".75"/>`,
+  labels:[['pil',150,70,150,20,'middle'],['gil',90,118,40,150,'middle'],['stp',150,200,240,200,'middle'],['ann',168,156,250,150,'middle'],['myc',100,264,60,250,'middle']]});
+
+reg({id:'lichen',title:'A lichen in section',vb:'0 0 340 230',fs:14,no3d:true,flat:true,
+  parts:[{id:'uc',name:'Upper cortex',fn:'Tightly packed fungal hyphae forming the top layer (beyond NCERT).'},{id:'alg',name:'Algal layer',fn:'Phycobiont – autotrophic algae that make food for the fungus.'},{id:'med',name:'Medulla',fn:'Loose fungal hyphae – the mycobiont, which absorbs water and minerals.'},{id:'lc',name:'Lower cortex',fn:'Packed hyphae forming the underside (beyond NCERT).'},{id:'rh',name:'Rhizines',fn:'Root-like strands of hyphae that attach the lichen (beyond NCERT).'}],
+  svg:()=>`<rect x="10" y="26" width="220" height="30" rx="8" fill="rgba(201,160,106,.55)" stroke="#c9a06a" stroke-width="2"/>
+  ${Array.from({length:26},(_,i)=>`<circle cx="${18+(i%13)*16.5+(i>12?8:0)}" cy="${i>12?82:68}" r="6.2" fill="#2e9e5b" stroke="#4CC98A" stroke-width="1.5"/>`).join('')}
+  ${Array.from({length:12},(_,i)=>`<path d="M${14+i*18} 96 C${24+i*18} 116 ${4+i*18} 132 ${16+i*18} 154" fill="none" stroke="#e8e0cc" stroke-width="2" opacity=".7"/>`).join('')}
+  <rect x="10" y="156" width="220" height="20" rx="6" fill="rgba(201,160,106,.45)" stroke="#c9a06a" stroke-width="2"/>
+  ${[40,95,150,200].map(x=>`<path d="M${x} 176 C${x-4} 196 ${x+5} 206 ${x} 222" fill="none" stroke="#c9a06a" stroke-width="3"/>`).join('')}`,
+  labels:[['uc',228,40,290,30,'middle'],['alg',220,82,290,76,'middle'],['med',214,125,290,122,'middle'],['lc',228,166,290,166,'middle'],['rh',200,214,290,212,'middle']]});
+
+Object.assign(FIGQ_HOME,{fission:'c2-monera',dino:'c2-protista',slime:'c2-protista',mucor:'c2-fclass',asper:'c2-fclass',agaricus:'c2-fclass',lichen:'c2-lichen'});
+buildFigQs(['fission','dino','slime','mucor','asper','agaricus','lichen']);
+
+/* ---------- labelled figure for the notes reader ---------- */
+function NF(did,cap){const d=DIAGRAMS[did];if(!d)return '';const vb=d.vb.split(/[ ,]+/).map(Number);
+  let body='';try{body=typeof d.svg==='function'?d.svg():d.svg;}catch(e){}
+  const names=(d.labels||[]).map(L=>{const p=d.parts.find(q=>q.id===L[0]);return (L[6]||(p?p.name:L[0])).replace(/<[^>]+>/g,'');});
+  let fs=Math.max(13,vb[2]/22);
+  let x0=vb[0],x1=vb[0]+vb[2],y0=vb[1],y1=vb[1]+vb[3];
+  (d.labels||[]).forEach((L,i)=>{const w=names[i].length*fs*.56/2;x0=Math.min(x0,L[3]-w-6);x1=Math.max(x1,L[3]+w+6);y0=Math.min(y0,L[4]-fs);y1=Math.max(y1,L[4]+fs*.6);});
+  const W=x1-x0;fs=Math.max(fs,W/24);
+  const lab=(d.labels||[]).map((L,i)=>{const [,x,y,tx,ty]=L;return `<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}" class="nfl"/><circle cx="${x}" cy="${y}" r="${fs*.2}" class="nfd"/><text x="${tx}" y="${ty+fs*.35}" class="nflt" style="font-size:${fs.toFixed(1)}px">${names[i]}</text>`;}).join('');
+  const c=cap||d.title;
+  return `<figure class="nfig nfig2"><svg viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${W.toFixed(0)} ${(y1-y0).toFixed(0)}" role="img" aria-label="${esc(c)}"><g class="c2nb">${body}</g>${lab}</svg><figcaption>${c}</figcaption></figure>`;}
+
+/* ---------- concept pictures (not labelled-part diagrams) ---------- */
+const C2N={
+  box(x,y,w,h,t,col,sub,dash){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="color-mix(in srgb,${col} 22%,transparent)" stroke="${col}" stroke-width="2.5"${dash?' stroke-dasharray="6 5"':''}/><text x="${x+w/2}" y="${y+(sub?h/2-3:h/2+6)}" class="nct">${t}</text>${sub?`<text x="${x+w/2}" y="${y+h/2+17}" class="ncs">${sub}</text>`:''}`;},
+  arr(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="nca"/><path d="M${x2} ${y2} L${(x2-h*Math.cos(a-.45)).toFixed(1)} ${(y2-h*Math.sin(a-.45)).toFixed(1)} L${(x2-h*Math.cos(a+.45)).toFixed(1)} ${(y2-h*Math.sin(a+.45)).toFixed(1)} Z" class="ncah"/>`;},
+  fig(vb,svg,cap){return `<figure class="nfig nfig2"><svg viewBox="${vb}" role="img" aria-label="${cap}">${svg}</svg><figcaption>${cap}</figcaption></figure>`;},
+  /* systems of classification, top to bottom */
+  systems(){const rows=[['Aristotle','trees, shrubs, herbs · red blood or not','#c9a06a',0],['Linnaeus – 2 kingdoms','Plantae and Animalia – by cell wall','#7EA8FF',0],['Haeckel – 3 kingdoms','adds Protista','#9aa3b5',1],['Copeland – 4 kingdoms','adds Monera','#9aa3b5',1],['Whittaker (1969) – 5 kingdoms','Monera, Protista, Fungi, Plantae, Animalia','#4CC98A',0],['Carl Woese – 3 domains','Monera split in two · six kingdoms','#B48CF2',2]];
+    let s=`<line x1="22" y1="30" x2="22" y2="${30+(rows.length-1)*64}" stroke="currentColor" stroke-width="3" opacity=".3"/>`;
+    rows.forEach(([t,sub,col,b],i)=>{const y=30+i*64;s+=`<circle cx="22" cy="${y}" r="9" fill="${col}"${b===1?' opacity=".6"':''}/><text x="42" y="${y-3}" class="nct" style="text-anchor:start">${t}</text><text x="42" y="${y+18}" class="ncs" style="text-anchor:start">${sub}</text>`+(b?`<text x="356" y="${y-3}" class="ncb" style="text-anchor:end">${b===1?'Beyond NCERT':'Name beyond NCERT'}</text>`:'');});
+    return this.fig('0 0 360 372',s,'How classification systems changed');},
+  /* how Whittaker's five kingdoms split */
+  tree(){let s='';const B=(x,y,w,t,col,sub)=>this.box(x,y,w,sub?50:40,t,col,sub);
+    s+=B(110,6,140,'All organisms','#9aa3b5');
+    s+=this.arr(150,46,75,82)+this.arr(210,46,285,82);
+    s+=B(10,84,130,'Prokaryotic','#7EA8FF')+B(220,84,130,'Eukaryotic','#4CC98A');
+    s+=this.arr(75,124,75,158)+B(10,160,130,'Monera','#7EA8FF','all bacteria');
+    s+=this.arr(260,124,200,158)+this.arr(310,124,310,158);
+    s+=B(150,160,100,'Unicellular','#F2C14E')+B(256,160,100,'Multicellular','#4CC98A');
+    s+=this.arr(200,200,200,226)+B(150,228,100,'Protista','#F2C14E','one-celled');
+    s+=`<line x1="306" y1="200" x2="306" y2="300" class="nca"/><line x1="60" y1="300" x2="306" y2="300" class="nca"/>`+this.arr(60,300,60,320)+this.arr(180,300,180,320)+this.arr(300,300,300,320);
+    s+=B(4,322,112,'Fungi','#c9a06a','absorb food')+B(124,322,112,'Plantae','#2e9e5b','photosynthesis')+B(244,322,112,'Animalia','#e5588a','ingest food');
+    return this.fig('0 0 360 380',s,'Whittaker’s five kingdoms at a glance');},
+  /* bacterial nutrition */
+  nutri(){let s='';const B=(x,y,w,t,col,sub)=>this.box(x,y,w,sub?50:40,t,col,sub);
+    s+=B(120,6,120,'Bacteria','#9aa3b5');s+=this.arr(160,46,95,74)+this.arr(200,46,265,74);
+    s+=B(14,76,162,'Autotrophs','#4CC98A','make their own food')+B(186,76,162,'Heterotrophs','#e5588a','the vast majority');
+    s+=`<line x1="24" y1="126" x2="24" y2="241" class="nca"/><line x1="196" y1="126" x2="196" y2="306" class="nca"/>`;
+    s+=this.arr(24,166,36,166)+this.arr(24,231,36,231)+this.arr(196,166,208,166)+this.arr(196,231,208,231)+this.arr(196,296,208,296);
+    s+=B(38,141,138,'Photosynthetic','#4CC98A','cyanobacteria')+B(38,206,138,'Chemosynthetic','#F2C14E','oxidise NH₃, NO₂⁻');
+    s+=B(210,141,140,'Saprophytic','#c9a06a','decomposers')+B(210,206,140,'Parasitic','#e5588a','cholera, typhoid…')+B(210,271,140,'Symbiotic','#7EA8FF','N₂ fixing in legumes');
+    return this.fig('0 0 360 330',s,'How bacteria get food');},
+  /* fungal sexual cycle */
+  cycle(){let s='';const B=(y,t,col,sub,w=220)=>this.box(180-w/2,y,w,sub?50:40,t,col,sub);
+    s+=B(6,'Two haploid hyphae (n) + (n)','#7EA8FF','compatible mating types',280);
+    s+=this.arr(180,56,180,82)+B(84,'Plasmogamy','#F2C14E','protoplasms fuse');
+    s+=this.arr(180,134,180,160)+`<rect x="70" y="162" width="220" height="50" rx="12" fill="none" stroke="#B48CF2" stroke-width="2.5" stroke-dasharray="7 5"/><text x="180" y="183" class="nct">Dikaryon (n + n)</text><text x="180" y="202" class="ncs">only in asco- and basidiomycetes</text>`;
+    s+=this.arr(180,212,180,238)+B(240,'Karyogamy','#F2C14E','nuclei fuse → zygote (2n)');
+    s+=this.arr(180,290,180,316)+B(318,'Meiosis','#e5588a','in the zygote');
+    s+=this.arr(180,368,180,394)+B(396,'Haploid spores (n)','#4CC98A','germinate into new hyphae');
+    s+=`<path d="M290 421 C350 421 350 31 322 31" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35" stroke-dasharray="4 6"/>`;
+    return this.fig('0 0 360 456',s,'Sexual cycle of fungi');},
+  /* where the spores form */
+  spores(){let s='';
+    const sporg=`<path d="M45 150 V96" stroke="#4CC98A" stroke-width="5"/><circle cx="45" cy="72" r="26" fill="rgba(70,70,90,.6)" stroke="#9aa3b5" stroke-width="2"/>${Array.from({length:8},(_,i)=>`<circle cx="${(45+Math.cos(i*.8)*14).toFixed(1)}" cy="${(72+Math.sin(i*.8)*14).toFixed(1)}" r="3" fill="#cfd6e6"/>`).join('')}`;
+    const ascus=`<rect x="117" y="40" width="26" height="110" rx="13" fill="rgba(126,168,255,.2)" stroke="#7EA8FF" stroke-width="2.5"/>${Array.from({length:8},(_,i)=>`<ellipse cx="130" cy="${52+i*12}" rx="7" ry="5" fill="#7EA8FF"/>`).join('')}`;
+    const conid=`<path d="M220 150 V86" stroke="#4CC98A" stroke-width="5"/>${[-1,0,1].map(k=>Array.from({length:4},(_,i)=>`<circle cx="${220+k*(10+i*6)}" cy="${76-i*13}" r="5" fill="rgba(126,168,255,.6)" stroke="#7EA8FF" stroke-width="1.2"/>`).join('')).join('')}`;
+    const basid=`<path d="M300 150 V96 C300 74 322 74 322 96 V150" fill="rgba(229,88,138,.18)" stroke="#e5588a" stroke-width="2.5"/>${[[296,70],[306,60],[318,60],[328,70]].map(([x,y])=>`<line x1="${(x+311)/2}" y1="${y+16}" x2="${x}" y2="${y+4}" stroke="#e5588a" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="5" ry="7" fill="#e5588a"/>`).join('')}`;
+    s+=sporg+ascus+conid+basid;
+    s+=`<line x1="175" y1="20" x2="175" y2="210" stroke="currentColor" opacity=".25" stroke-width="2"/><text x="88" y="22" class="nct">Endogenous (inside)</text><text x="268" y="22" class="nct">Exogenous (outside)</text>`;
+    s+=`<text x="45" y="176" class="nct">Sporangium</text><text x="45" y="196" class="ncs">phycomycetes</text><text x="130" y="176" class="nct">Ascus</text><text x="130" y="196" class="ncs">ascomycetes</text><text x="220" y="176" class="nct">Conidia</text><text x="220" y="196" class="ncs">asco, deutero</text><text x="311" y="176" class="nct">Basidium</text><text x="311" y="196" class="ncs">basidiomycetes</text>`;
+    return this.fig('0 0 360 210',s,'Where fungal spores form');},
+  /* virus, viroid, prion */
+  acell(){let s='';
+    s+=`<polygon points="60,40 92,58 92,98 60,116 28,98 28,58" fill="rgba(76,201,138,.22)" stroke="#4CC98A" stroke-width="2.5"/><path d="M48 62 q12 16 0 32 q12 -5 24 0 q-12 -16 0 -32" fill="none" stroke="#B48CF2" stroke-width="3"/>`;
+    s+=`<path d="M150 78 C150 50 210 50 210 78 C210 106 150 106 150 78" fill="none" stroke="#B48CF2" stroke-width="3" stroke-dasharray="1 0"/><path d="M158 78 q6 -10 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#B48CF2" stroke-width="3"/>`;
+    s+=`<path d="M272 60 C300 40 330 70 310 84 C290 98 330 108 300 116 C276 122 262 96 280 88 C296 80 256 76 272 60 Z" fill="rgba(229,88,138,.3)" stroke="#e5588a" stroke-width="2.5"/>`;
+    s+=`<text x="60" y="146" class="nct">Virus</text><text x="60" y="166" class="ncs">DNA/RNA + capsid</text><text x="180" y="146" class="nct">Viroid</text><text x="180" y="166" class="ncs">free RNA, no coat</text><text x="298" y="146" class="nct">Prion</text><text x="298" y="166" class="ncs">misfolded protein</text>`;
+    return this.fig('0 0 360 180',s,'Acellular agents compared');}
+};
+
+/* put the figures into the Chapter 2 notes */
+{const FIG={'bshape':()=>NF('bshape','Fig. 2.1 – bacteria of different shapes'),'nostoc':()=>NF('nostoc'),'fission':()=>NF('fission'),
+  'dino':()=>NF('dino'),'euglena':()=>NF('euglena'),'slime':()=>NF('slime'),'paramecium':()=>NF('paramecium'),
+  'mucor':()=>NF('mucor'),'rhizopus':()=>NF('rhizopus','Rhizopus (bread mould) – a sporangium up close'),'asper':()=>NF('asper'),'agaricus':()=>NF('agaricus'),
+  'tmv':()=>NF('tmv'),'phage':()=>NF('phage'),'lichen':()=>NF('lichen','A lichen in section (layer names beyond NCERT)'),
+  'systems':()=>C2N.systems(),'tree':()=>C2N.tree(),'nutri':()=>C2N.nutri(),'cycle':()=>C2N.cycle(),'spores':()=>C2N.spores(),'acell':()=>C2N.acell()};
+ Object.keys(NB).filter(k=>/^c2-/.test(k)).forEach(k=>{NB[k]=NB[k].replace(/<!--fig:(\w+)-->/g,(m,id)=>{try{return FIG[id]?FIG[id]():'';}catch(e){return '';}});});}
 
 /* =================== Chapter 2 – every remaining question from the five PDFs (deduplicated at load) =================== */
 /* format: [lesson, difficulty, question, options, answer index, explanation, source] */
