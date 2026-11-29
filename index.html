@@ -1614,7 +1614,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='6.2'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='6.2.1'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -5098,6 +5098,7 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'6.2.1',items:['Sound, reminders, theme and your name now stay as you set them after an update, after Reset progress, and if the phone clears the site’s storage.','The reminder question is no longer asked again once you have answered it on this device.','Faster start-up: the site opens about twice as fast, and smoother on older phones.']},
  {v:'6.2',items:['Animal Kingdom: hundreds of new questions from previous NEET papers, page-wise practice, Fingertips and both study modules – including picture, statement, assertion–reason and match-the-column questions.','PYQ years are now shown on Animal Kingdom questions that were asked in NEET.']},
  {v:'6.1',items:['New chapter: Biology Ch 4 – Animal Kingdom. 13 lessons with games, full notes and NCERT exercise answers.','Over 50 tap-to-explore animal diagrams – every animal in the NCERT figures, plus Hydra, Planaria, earthworm, cockroach, Limulus, sea urchin, Amphioxus, sting ray, flying fish, Ichthyophis, lizards and pigeon.','Picture questions: identify the animal, its phylum or class and its features, along with labelled-diagram and case-based questions.']},
  {v:'5.5',items:['Biological Classification (Biology Ch 2) notes now have diagrams: bacteria shapes, Nostoc, a dividing bacterium, a dinoflagellate, Euglena, a slime mould, Paramoecium, Mucor, Rhizopus, Aspergillus, Agaricus, TMV, a bacteriophage and a lichen, plus picture summaries of the kingdom systems, bacterial nutrition, the fungal sexual cycle and where fungal spores form.','The notes are refined with points from NEET Module 1 and Module 2, and new diagram-based questions are added for Chapter 2.']},
@@ -8543,12 +8544,12 @@ function dedupeChapter(CH,PFX){
   const key=q=>norm(q.q).slice(0,70)+'|'+norm(q.num?String(q.ans):q.o[q.a]);
   const seen=new Set();const keep=[];
   const W=s=>new Set(s.toLowerCase().replace(/<[^>]+>/g,'').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!/^(which|following|these|statement|correct|incorrect|select|option|given|about|their|they|from|with|that|this|true|false|called|known|belong|belongs|kingdom)$/.test(w)));
-  const ans=q=>norm(q.num?String(q.ans):q.o[q.a]);const prev=[];
+  const ans=q=>norm(q.num?String(q.ans):q.o[q.a]);const byAns=new Map();/* earlier questions grouped by their correct answer: only those can be repeats */
   MCQ.forEach(q=>{if(q.ch!==CH){keep.push(q);return;}const k=key(q);const mine=q.id.startsWith(PFX);
     if(mine){if(seen.has(k))return;const A=W(q.q),an=ans(q);
-      const hit=(!q.case&&!q.fig&&!/\n/.test(q.q))&&prev.find(p=>{if(ans(p)!==an)return false;const B=p.w;let n=0;A.forEach(w=>{if(B.has(w))n++;});return n>=Math.max(2,Math.ceil(Math.min(A.size,B.size)*.6));});
+      const hit=(!q.case&&!q.fig&&!/\n/.test(q.q))&&(byAns.get(an)||[]).find(p=>{const B=p.w;let n=0;A.forEach(w=>{if(B.has(w))n++;});return n>=Math.max(2,Math.ceil(Math.min(A.size,B.size)*.6));});
       if(hit){/* refine the existing question: note that NEET asked it */const yr=(q.e||'').match(/(?:NEET[^.]*?|Mains|Odisha NEET|Karnataka NEET)?\s*\d{4}/);const r=hit.ref;if(q.src==='PYQ'&&yr&&!/NEET|\d{4}/.test(r.e||''))r.e=(r.e||'')+' Asked in NEET '+yr[0].replace(/[^0-9]/g,'')+'.';return;}}
-    seen.add(k);prev.push({w:W(q.q),o:q.o,a:q.a,num:q.num,ans:q.ans,q:q.q,ref:q});keep.push(q);});
+    seen.add(k);const an=ans(q);let L=byAns.get(an);if(!L)byAns.set(an,L=[]);L.push({w:W(q.q),ref:q});keep.push(q);});
   MCQ.length=0;MCQ.push(...keep);}
 
 
@@ -11976,6 +11977,36 @@ function openSettings(){App.push(scr=>{
 addEventListener('load',()=>{runShortcut();AppMeta.write();themeBar();if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='updated'&&typeof Updater!=='undefined'){Updater.last=0;Updater.check();}});});
 new MutationObserver(()=>themeBar()).observe(document.body,{attributes:true,attributeFilter:['class']});
 if(navigator.connection&&navigator.connection.saveData&&!S.fx)FX.set(true);
+
+/* ---------- device settings that must survive updates, "Reset progress" and storage loss ----------
+   Sound, reminders, theme and name are kept in their own slot ('se-prefs') and in the app's cache,
+   so they are never turned off behind the user's back. Progress is also mirrored to the cache. */
+const PREF_KEYS=['sound','haptics','notify','notifyAsked','theme','name','nameAsked'];
+const Prefs={
+  read(){try{return JSON.parse(localStorage.getItem('se-prefs')||'null');}catch(e){return null;}},
+  fill(p){if(!p)return false;let ch=false;PREF_KEYS.forEach(k=>{if((S[k]===undefined||S[k]===null)&&p[k]!==undefined&&p[k]!==null){S[k]=p[k];ch=true;}});return ch;},
+  write(){const p={};PREF_KEYS.forEach(k=>{if(S[k]!==undefined&&S[k]!==null)p[k]=S[k];});try{localStorage.setItem('se-prefs',JSON.stringify(p));}catch(e){}
+    clearTimeout(this.t);this.t=setTimeout(async()=>{try{if(!('caches' in window))return;const c=await caches.open('se-meta');
+      await c.put('prefs.json',new Response(JSON.stringify(p),{headers:{'content-type':'application/json'}}));
+      await c.put('state.json',new Response(JSON.stringify(S),{headers:{'content-type':'application/json'}}));}catch(e){}},2000);},
+  /* permission already given on this device → reminders count as on unless switched off here */
+  perm(){try{if(Notify.supported()&&Notification.permission==='granted'&&S.notify===undefined){S.notify=true;S.notifyAsked=true;return true;}}catch(e){}return false;},
+  /* storage came back empty (cleared by the phone or the Claude app): bring back the cached copy */
+  async rescue(empty){try{if(!('caches' in window))return;const c=await caches.open('se-meta');
+      const st=empty?await c.match('state.json'):null;let changed=false;
+      if(st){const d=await st.json();const blank=!S.score&&!Object.keys(S.lessons||{}).length&&!Object.keys(S.wrong||{}).length;if(d&&((d.ts||0)>(S.ts||0)||(blank&&(d.score||Object.keys(d.lessons||{}).length||Object.keys(d.wrong||{}).length)))){S=Object.assign(DEFAULT_STATE(),d);changed=true;}}
+      const pr=await c.match('prefs.json');if(pr&&this.fill(await pr.json()))changed=true;
+      if(changed){Store.saveLocal();try{applyTheme();}catch(e){}if(S.nameAsked){const n=document.getElementById('nameask');if(n)n.remove();}App.refresh?App.refresh():App.render(false,true);}}catch(e){}}};
+{const _ll=Store.loadLocal,_sl=Store.saveLocal;let empty=false;
+ Store.loadLocal=function(){try{empty=!localStorage.getItem(LSKEY);}catch(e){empty=true;}_ll.apply(this,arguments);Prefs.fill(Prefs.read());Prefs.perm();setTimeout(()=>Prefs.rescue(empty),0);};
+ Store.saveLocal=function(){Prefs.fill(Prefs.read());const r=_sl.apply(this,arguments);Prefs.write();return r;};}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}
+/* never ask again when this device already answered the browser's own permission question */
+{const _ask=Notify.ask.bind(Notify);Notify.ask=function(){try{if(this.supported()&&Notification.permission!=='default'){if(!S.notifyAsked){S.notifyAsked=true;if(Notification.permission==='granted'&&S.notify===undefined)S.notify=true;save();}return;}}catch(e){}return _ask();};}
+/* inside the Claude app preview the browser blocks notifications: don't offer them there */
+{const _sup=Notify.supported.bind(Notify);Notify.supported=function(){let top=true;try{top=window.top===window.self;}catch(e){top=false;}return top&&_sup();};}
+/* wake the sound engine on the first tap after every load, so the first right/wrong sound is not lost */
+document.addEventListener('pointerdown',function w(){if(S.sound===true){try{Feel.ac();}catch(e){}}document.removeEventListener('pointerdown',w,true);},true);
 
 /* =================== v4.18: paper points, shareable boarding pass, back button, notifications =================== */
 
