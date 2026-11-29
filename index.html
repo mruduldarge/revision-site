@@ -1571,7 +1571,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='4.19.1'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='4.19.2'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -1653,10 +1653,11 @@ function wrongSubj(it){if(it.subj)return it.subj;let ch=null;
 function bySubj(v,all){return (all||!App.subj)?v:v.filter(i=>wrongSubj(i)===App.subj);}
 function wrongItems(all){return bySubj(Object.values(S.wrong||{}).filter(i=>!i.fixed),all);}
 function fixedItems(all){return bySubj(Object.values(S.wrong||{}).filter(i=>i.fixed),all);}
-function unattItems(all){return bySubj(Object.values(S.unatt||{}),all);}
+function unattItems(all){return bySubj(Object.values(S.unatt||{}).filter(i=>!i.fixed),all);}
+function unattFixedItems(all){return bySubj(Object.values(S.unatt||{}).filter(i=>i.fixed),all);}
 function wrongCount(all){return wrongItems(all).length+unattItems(all).length;}
-function addWrong(item){if(!item||!item.key)return;const isNew=!S.wrong[item.key];if(!item.subj)item.subj=(item.ch&&subjOf(item.ch)?subjOf(item.ch).id:null)||(wrongSubj(item)!=='bio'?wrongSubj(item):(App.subj||'bio'));if(S.unatt&&S.unatt[item.key])delete S.unatt[item.key];S.wrong[item.key]=Object.assign({},item,{t:Date.now(),fixed:false});save();updateBadge(isNew);}
-function removeWrong(key){/* answered right later: move to Fixed */let it=S.wrong[key];if(!it&&S.unatt&&S.unatt[key]){it=S.wrong[key]=Object.assign({},S.unatt[key],{src:'Unattempted'});delete S.unatt[key];}if(it){it.fixed=true;it.fixedAt=Date.now();save();updateBadge();}}
+function addWrong(item){if(!item||!item.key)return;const isNew=!S.wrong[item.key];if(!item.subj)item.subj=(item.ch&&subjOf(item.ch)?subjOf(item.ch).id:null)||(wrongSubj(item)!=='bio'?wrongSubj(item):(App.subj||'bio'));if(S.unatt&&S.unatt[item.key]){/* left blank in a paper: it stays in Unattempted, just not fixed */S.unatt[item.key].fixed=false;delete S.unatt[item.key].fixedAt;save();updateBadge();return;}S.wrong[item.key]=Object.assign({},item,{t:Date.now(),fixed:false});save();updateBadge(isNew);}
+function removeWrong(key){/* answered right later: move to Fixed (Unattempted ones stay in Unattempted) */if(S.unatt&&S.unatt[key]){S.unatt[key].fixed=true;S.unatt[key].fixedAt=Date.now();save();updateBadge();return;}let it=S.wrong[key];if(it){it.fixed=true;it.fixedAt=Date.now();save();updateBadge();}}
 function updateBadge(pop){const b=$('#wrongBadge');const n=wrongCount();b.textContent=n;b.classList.toggle('hidden',n===0);if(pop){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}}
 
 /* ---------- icons ---------- */
@@ -1724,7 +1725,7 @@ const App={tab:'home',stack:[],subj:null,learnCh:5,
     Net.init();
     $('#themeBtn').onclick=()=>{S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme();save();};
     $('#backBtn').onclick=()=>this.back();$('#subjBtn').onclick=clearSubject;
-    window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)&&t!==this.tab)this.go(t,true);});
+    window.addEventListener('hashchange',()=>{if(typeof BackNav!=='undefined'&&BackNav.hushUntil>Date.now())return;const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)&&t!==this.tab)this.go(t,true);});
     applyTheme();updateBadge();FX.init();BgFx.init();Updater.init();
     const t=location.hash.slice(1);this.go(TABS.some(x=>x[0]===t)?t:'home',true);if(/[?&]v=/.test(location.search)||WhatsNew.justUpdated()){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}WhatsNew.maybe();}else{Splash.show();WhatsNew.maybe();}
   },
@@ -2232,10 +2233,10 @@ function timeReport(times,subj,correct){
 /* ---------- Wrong tab ---------- */
 function renderWrong(el){
   const sj=SUBJECTS.find(x=>x.id===App.subj);
-  const W=wrongItems().sort((a,b)=>b.t-a.t),F=fixedItems().sort((a,b)=>(b.fixedAt||0)-(a.fixedAt||0)),U=unattItems().sort((a,b)=>b.t-a.t);
+  const W=wrongItems().sort((a,b)=>b.t-a.t),F=fixedItems().sort((a,b)=>(b.fixedAt||0)-(a.fixedAt||0)),U=unattItems().sort((a,b)=>b.t-a.t),UF=unattFixedItems().sort((a,b)=>(b.fixedAt||0)-(a.fixedAt||0));
   const tab=App.wrongTab||'wrong',sub=App.wrongSub||'nf';
   el.innerHTML=`<div class="ph"><h1>Wrong Tab${sj?' · '+sj.name:''}</h1><p>${sj?`Only ${sj.name} questions here. Choose no subject on the main screen to see everything.`:'Everything you missed, from every subject.'} Answer one correctly later and it moves to <b>Fixed</b>.</p></div>
-   <div class="wt-tabs"><button class="${tab==='wrong'?'on':''}" data-t="wrong">❌ Wrong <b>${W.length+F.length}</b></button><button class="${tab==='un'?'on':''}" data-t="un">⭕ Unattempted <b>${U.length}</b></button></div>
+   <div class="wt-tabs"><button class="${tab==='wrong'?'on':''}" data-t="wrong">❌ Wrong <b>${W.length+F.length}</b></button><button class="${tab==='un'?'on':''}" data-t="un">⭕ Unattempted <b>${U.length+UF.length}</b></button></div>
    <div class="wt-body"></div>`;
   $$('.wt-tabs button',el).forEach(b=>b.onclick=()=>{App.wrongTab=b.dataset.t;App.render(false,true);});
   const body=$('.wt-body',el);
@@ -2258,10 +2259,21 @@ function renderWrong(el){
       $('#wClr',L).onclick=async()=>{if(await confirmBox('Clear the Fixed list?','This removes '+F.length+' fixed questions from the list.','Clear')){F.forEach(i=>delete S.wrong[i.key]);save();App.render(false,true);}};
     }
   }else{
-    if(!U.length){body.innerHTML=`<div class="empty"><div class="big-emoji">⭕</div><h3>No unattempted questions</h3><p>Questions you leave blank in a paper appear here.</p><button class="btn" id="goP">Make a paper</button></div>`;$('#goP',body).onclick=()=>{App.go('practice');};return;}
-    body.innerHTML=`<div class="wt-act"><button class="btn" id="uTry">Attempt these ${U.length}</button><button class="btn ghost sm" id="uPaper">Make a paper of them</button></div>`+U.map(i=>card(i,'un')).join('');
-    $('#uTry',body).onclick=()=>retryWrong(U);
-    $('#uPaper',body).onclick=()=>mistakePaper(U.map(i=>i.id),'Unattempted paper');
+    const us=App.unattSub||'nf';
+    body.innerHTML=`<div class="wt-sub"><button class="${us==='nf'?'on':''}" data-s="nf">Not fixed · ${U.length}</button><button class="${us==='fx'?'on':''}" data-s="fx">Fixed · ${UF.length}</button></div><div class="wt-list"></div>`;
+    $$('.wt-sub button',body).forEach(b=>b.onclick=()=>{App.unattSub=b.dataset.s;App.render(false,true);});
+    const L=$('.wt-list',body);
+    if(us==='nf'){
+      if(!U.length){L.innerHTML=`<div class="empty"><div class="big-emoji">⭕</div><h3>${UF.length?'All unattempted questions fixed':'No unattempted questions'}</h3><p>${UF.length?UF.length+' fixed so far – great work.':'Questions you leave blank in a paper appear here.'}</p><button class="btn" id="goP">Make a paper</button></div>`;$('#goP',L).onclick=()=>{App.go('practice');};return;}
+      L.innerHTML=`<div class="wt-act"><button class="btn" id="uTry">Attempt these ${U.length}</button><button class="btn ghost sm" id="uPaper">Make a paper of them</button></div>`+U.map(i=>card(i,'un')).join('');
+      $('#uTry',L).onclick=()=>retryWrong(U);
+      $('#uPaper',L).onclick=()=>mistakePaper(U.map(i=>i.id),'Unattempted paper');
+    }else{
+      if(!UF.length){L.innerHTML=`<div class="empty"><h3>No fixed questions yet</h3><p>Answer an unattempted question correctly and it moves here.</p></div>`;return;}
+      L.innerHTML=`<div class="wt-act"><button class="btn ghost" id="uAgain">Practise fixed ones again</button><button class="btn ghost sm" id="uClr">Clear fixed</button></div>`+UF.map(i=>card(i,'fx')).join('');
+      $('#uAgain',L).onclick=()=>retryWrong(UF,true);
+      $('#uClr',L).onclick=async()=>{if(await confirmBox('Clear the Fixed list?','This removes '+UF.length+' fixed questions from the list.','Clear')){UF.forEach(i=>delete S.unatt[i.key]);save();App.render(false,true);}};
+    }
   }
 }
 function mistakePaper(ids,title){ids=ids.filter(id=>MCQ.find(q=>q.id===id));if(!ids.length){toast('No MCQs to put in a paper');return;}
@@ -5020,6 +5032,7 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'4.19.2',items:['Unattempted questions now stay in Unattempted, with their own Not fixed and Fixed lists. Ones that had moved to Wrong are back where they belong.','The back arrow and the Home tab work again everywhere.','New, softer sounds – a bell for right answers and a low tone for wrong ones. No more clicks on every tap.']},
  {v:'4.19.1',items:['Sounds are much louder now – clicks, right and wrong tones are easy to hear on phone speakers.']},
  {v:'4.19',items:['Tap “lessons done” on the home screen to see every lesson you have finished, by subject and chapter.','Points track record: each paper shows as “My paper” – tap it to see the paper, subject, chapters, questions, time and score, and open the full result from there.','Sounds are louder and clearer, play on iPhone and iPad too, and you hear a sample when you switch them on.']},
  {v:'4.18.2',items:['The phone’s back button now steps back one page at a time – from notes, flashcards, games or Progress, all the way to the subject screen – and only closes the app from there.']},
@@ -7874,26 +7887,29 @@ const Feel={ctx:null,
   buzz(p){if(this.hapt())try{navigator.vibrate(p);}catch(e){}},
   /* one shared audio engine, woken on the first tap (phones only allow sound after a tap) */
   ac(){try{if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ctx=new A();
-        this.out=this.ctx.createGain();this.out.gain.value=1;const cp=this.ctx.createDynamicsCompressor();cp.threshold.value=-20;cp.knee.value=6;cp.ratio.value=8;cp.attack.value=.002;cp.release.value=.12;const mk=this.ctx.createGain();mk.gain.value=1.9;this.out.connect(cp);cp.connect(mk);mk.connect(this.ctx.destination);}
+        this.out=this.ctx.createGain();this.out.gain.value=1;const cp=this.ctx.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=10;cp.ratio.value=4;cp.attack.value=.002;cp.release.value=.12;const mk=this.ctx.createGain();mk.gain.value=1.7;this.out.connect(cp);cp.connect(mk);mk.connect(this.ctx.destination);}
       if(navigator.audioSession&&navigator.audioSession.type!=='playback')try{navigator.audioSession.type='playback';}catch(e){}
       if(this.ctx.state!=='running')this.ctx.resume();return this.ctx;}catch(e){return null;}},
   tone(f,d=.07,type='sine',g=.2,f2,at=0){if(S.sound!==true)return;const c=this.ac();if(!c)return;try{
     const t=c.currentTime+.005+at,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
     v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+d);
     o.connect(v);v.connect(this.out);o.start(t);o.stop(t+d+.03);}catch(e){}},
-  tap(){this.buzz(6);this.tone(1500,.04,'triangle',.3,1000);},
-  ok(){this.buzz([12,40,18]);this.tone(880,.14,'triangle',.7);this.tone(1320,.24,'triangle',.7,null,.1);},
-  bad(){this.buzz([40,50,40]);this.tone(330,.16,'square',.35,300);this.tone(247,.28,'square',.35,220,.15);},
-  big(){this.buzz([20,40,20,40,60]);[523,659,784,1047].forEach((f,i)=>this.tone(f,.18,'triangle',.6,null,i*.09));},
-  sample(){this.tap();setTimeout(()=>this.ok(),250);setTimeout(()=>this.bad(),750);}};
+  /* soft bell: a pure note with a quiet overtone and a long, smooth fade */
+  bell(f,at,g=.55,d=.42){this.tone(f,d,'sine',g,null,at);this.tone(f*2,d*.6,'sine',g*.22,null,at);this.tone(f*3.01,d*.35,'sine',g*.08,null,at);},
+  last:0,gap(){const n=Date.now();if(n-this.last<180)return false;this.last=n;return true;},
+  tap(){this.buzz(6);},
+  ok(){this.buzz([12,40,18]);if(this.gap()){this.bell(1046.5,0);this.bell(1568,.11,.5,.55);}},
+  bad(){this.buzz([40,50,40]);if(this.gap()){this.tone(392,.22,'triangle',.5,330,0);this.tone(294,.34,'triangle',.5,247,.14);}},
+  big(){this.buzz([20,40,20,40,60]);},
+  sample(){this.ok();setTimeout(()=>{this.last=0;this.bad();},700);}};
 /* every button press: a tiny tick and a ripple */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn,[role=button],label.tk-pledge');if(!b||b.disabled)return;Feel.tap();
   if(FX.lite||!b.matches('.btn,.nbtn,.gt,.gd,.tile,.lcard,.chr,.pk,.qx-sheet,.cb-opt,.qz-opt,.gv-entry,.inst,.pp-hero'))return;
   const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,k=document.createElement('i');k.className='rip';k.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
   if(getComputedStyle(b).position==='static')b.style.position='relative';b.appendChild(k);setTimeout(()=>k.remove(),620);},{passive:true});
 /* answer feedback rides on the existing scoring hooks */
-{const _as=addScore;addScore=function(n,why){const r=_as.apply(this,arguments);if(n>0)Feel.ok();return r;};
- const _aw=addWrong;addWrong=function(){Feel.bad();return _aw.apply(this,arguments);};
+{const _as=addScore;addScore=function(n,why){const r=_as.apply(this,arguments);if(n>0&&!/^(Lesson completed|Paper|Flashcard)/.test(why||'')&&!document.getElementById('cbt'))Feel.ok();return r;};
+ const _aw=addWrong;addWrong=function(){if(!document.getElementById('cbt'))Feel.bad();return _aw.apply(this,arguments);};
  const _cf=confetti;confetti=function(n){if((n||40)>=30)Feel.big();return _cf.apply(this,arguments);};}
 
 /* ---------- app icon: badge with Wrong Tab count, colour of the status bar ---------- */
@@ -7967,7 +7983,7 @@ function appSettingsHTML(){const st=Notify.state();const on=!!S.notify&&st==='gr
    <div class="as-row"><div><b>Study reminders</b><small>${st==='unsupported'?'Not supported on this browser':Notify.iosNeedsInstall()?'Install the app from Safari first (Share → Add to Home Screen)':st==='denied'?'Blocked – allow notifications for this app in your phone’s settings':on?'On – a daily nudge and the Wrong Tab count on the icon':'Off'}</small></div><button class="sw ${on?'on':''}" id="asNotify" role="switch" aria-checked="${on}" ${st==='unsupported'?'disabled':''}><i></i></button></div>
    ${on?'<div class="as-row"><div><b>Send a test reminder</b><small>Check that notifications arrive</small></div><button class="btn ghost sm" id="asTest">Send</button></div>':''}
    <div class="as-row"><div><b>Vibration feedback</b><small>${'vibrate' in navigator?'Little taps on buttons, answers and wins':'This device does not support vibration'}</small></div><button class="sw ${S.haptics!==false&&'vibrate' in navigator?'on':''}" id="asHapt" role="switch" ${'vibrate' in navigator?'':'disabled'}><i></i></button></div>
-   <div class="as-row"><div><b>Sounds</b><small>A soft tick when you tap, a chime when you are right and a low tone when you are wrong. Turn your volume up. On iPhone and iPad it plays even in silent mode while this is on.</small></div><button class="sw ${S.sound===true?'on':''}" id="asSound" role="switch"><i></i></button></div>
+   <div class="as-row"><div><b>Sounds</b><small>A soft bell when you answer right and a low tone when you answer wrong – in lessons, practice, games and the Wrong Tab. On iPhone and iPad it plays even in silent mode while this is on.</small></div><button class="sw ${S.sound===true?'on':''}" id="asSound" role="switch"><i></i></button></div>
    <div class="as-row"><div><b>Installed app</b><small>${IS_APP()?'You are using the installed app':PWA.can()?'Not installed yet':'Install from your browser menu (or Safari → Share → Add to Home Screen)'}</small></div>${!IS_APP()&&PWA.can()?'<button class="btn sm" id="asInstall">Install</button>':''}</div></div>`;}
 function bindAppSettings(el){
   const n=$('#asNotify',el);if(n)n.onclick=async()=>{if(S.notify&&Notify.state()==='granted')Notify.disable();else await Notify.enable();App.render(false,true);};
@@ -8151,23 +8167,25 @@ const BackNav={cur:0,skip:null,
     window.addEventListener('popstate',e=>this.pop(e));
     ['pointerup','keyup'].forEach(t=>document.addEventListener(t,()=>setTimeout(()=>this.sync(),0),true));},
   canPush(){const u=navigator.userActivation;return !u||u.isActive;},
+  quiet(){this.hushUntil=Date.now()+700;},
+  fixHash(){try{const st=history.state;history.replaceState(st,'',location.href.split('#')[0]+'#'+(App.tab||'home'));}catch(e){}},
   sync(){if(this.busy)return;const d=this.depth();
     if(d>this.cur&&!this.canPush())return;/* wait for the next tap, so the phone never skips these entries */
     if(d>this.cur){for(let k=this.cur+1;k<=d;k++){try{history.pushState({se:k},'',location.href);}catch(e){}}this.cur=d;}
-    else if(d<this.cur){this.skip=d;const n=d-this.cur;this.cur=d;try{history.go(n);}catch(e){}}},
+    else if(d<this.cur){this.skip=d;const n=d-this.cur;this.cur=d;this.quiet();try{history.go(n);}catch(e){}}},
   stepBack(){
     if(App.stack.length){App.stack.pop();App.render(true);return;}
     if(App.tab&&App.tab!=='home'){App.go('home');return;}
     if(App.subj){clearSubject();return;}},
-  pop(e){const i=(e.state&&typeof e.state.se==='number')?e.state.se:0;
-    if(this.skip!=null){if(i===this.skip){this.skip=null;}return;}
+  pop(e){const i=(e.state&&typeof e.state.se==='number')?e.state.se:0;this.quiet();
+    if(this.skip!=null){if(i===this.skip){this.skip=null;}this.fixHash();return;}
     this.cur=i;
     /* overlays close first, without leaving the page */
     const gm=document.querySelector('.gv-modal');if(gm){gm.remove();return;}
     const m=$('#modal');if(m&&m.classList.contains('on')){m.classList.remove('on');m.innerHTML='';return;}
     const fo=$('#focus');if(fo&&fo.classList.contains('on')){Focus.close();return;}
     if(document.getElementById('cbt')){toast('Hand in the paper to leave the test');this.cur=i;try{history.pushState({se:i+1},'',location.href);}catch(x){}this.cur=i+1;return;}
-    this.busy=true;try{let guard=10;while(this.depth()>i&&guard--){const before=this.depth();this.stepBack();if(this.depth()>=before)break;}}finally{this.busy=false;}
+    setTimeout(()=>this.fixHash(),0);this.busy=true;try{let guard=10;while(this.depth()>i&&guard--){const before=this.depth();this.stepBack();if(this.depth()>=before)break;}}finally{this.busy=false;}
     if(this.depth()<i){this.busy=false;this.sync();}}};
 /* ---------- notifications ---------- */
 const NOTES_POOL=[
@@ -8229,6 +8247,9 @@ const Moments={
 
 /* hook points + moments into handing in a paper */
 {const _a=addScore;addScore=function(n,why){const r=_a.apply(this,arguments);try{Moments.points();}catch(e){}return r;};}
+function migrateUnatt(){let moved=0;S.unatt=S.unatt||{};Object.values(S.wrong||{}).forEach(i=>{if(i.src==='Unattempted'){const it=Object.assign({},i);delete it.src;S.unatt[i.key]=it;delete S.wrong[i.key];moved++;}});
+  if(moved){save();updateBadge();if(App.tab==='wrong')App.render(false,true);}}
+setTimeout(migrateUnatt,0);
 BackNav.init();Moments.init();
 
 
