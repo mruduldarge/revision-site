@@ -1513,6 +1513,21 @@ html.standalone :is(#top,#tabs,.tabbar,.dk-h,.dk-dock,.lnav,.nr-toc){-webkit-use
 .pr-ptcard .pr-pth{display:flex;align-items:baseline;justify-content:space-between}.pr-ptcard .pr-pth b{font-family:var(--head);font-size:1.5rem;color:var(--good,#4CC98A)}
 .pr-ptl{display:grid;gap:6px;margin:8px 0}.pr-ptl div{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;padding:6px 0;border-bottom:1px dashed var(--line)}
 .pr-ptl b{font-variant-numeric:tabular-nums;color:var(--good,#4CC98A)}.pr-ptl b.neg{color:var(--bad,#e5534b)}
+.pt-pap{border-bottom:1px solid var(--line)}.pt-pap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+.pt-pap>summary::-webkit-details-marker,.ld-sub>summary::-webkit-details-marker,.ld-ch>summary::-webkit-details-marker{display:none}
+.pt-chev{display:inline-flex;transition:transform .2s;opacity:.6;margin-left:auto}.pt-chev svg{width:16px;height:16px}
+details[open]>summary .pt-chev{transform:rotate(90deg)}
+.pt-pap>summary .pt-w{flex:1;font-weight:700}.pt-pap>summary .pt-chev{margin-left:4px}
+.pt-pd{padding:4px 4px 14px}.pt-pd .kv{margin-bottom:12px}
+.ld-sub>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px}.ld-sub h3{margin:0}
+.ld-ch{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.ld-ch>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}.ld-ch>summary b{flex:1;min-width:0}
+.ld-list{display:grid;gap:6px;margin-top:10px}
+.ld-l{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer}
+.ld-l i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:.8rem;flex:none}
+.ld-l.done i{background:var(--good,#4CC98A);border-color:transparent;color:#0D191B;font-weight:800}.ld-l:not(.done){opacity:.6}
+.pt-kv{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:4px 0 14px;font-size:.92rem}
+.pt-kv b{color:var(--muted,#9aa);font-weight:600;white-space:nowrap}.pt-kv span{text-align:right;min-width:0;overflow-wrap:anywhere}
 </style></head>
 <body>
 <header id="top"><button id="backBtn" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="logo"><span class="mk is-logo" id="mk"><svg class="mdlogo mk-c" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="md-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2D33"/><stop offset="1" stop-color="#0D191B"/></linearGradient><linearGradient id="md-tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4CC98A"/><stop offset=".5" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><linearGradient id="md-tri2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4CC98A"/><stop offset=".55" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><radialGradient id="md-glow" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#4CC98A" stop-opacity=".28"/><stop offset="1" stop-color="#4CC98A" stop-opacity="0"/></radialGradient><clipPath id="md-front"><rect x="0" y="50" width="100" height="50"/></clipPath></defs><rect width="100" height="100" rx="24" fill="url(#md-t)"/><rect width="100" height="100" rx="24" fill="url(#md-glow)"/><rect x="1.5" y="1.5" width="97" height="97" rx="23" fill="none" stroke="rgba(76,201,138,.55)" stroke-width="2"/><g transform="translate(10.76 65.14) scale(0.058 -0.058)" fill="#E6EFEC" ><path transform="translate(0 0)" d="M40 0V660H283L418 191H420L552 660H782V0H632V497H630L481 0H339L192 497H190V0Z"/><path transform="translate(792 0)" d="M114 0V135H285Q323 135 355.5 151.0Q388 167 408.0 208.5Q428 250 428 328Q428 384 417.0 422.0Q406 460 385.5 482.5Q365 505 335.5 515.0Q306 525 268 525H114V660H261Q378 660 452.0 621.0Q526 582 561.0 509.5Q596 437 596 336Q596 258 578.5 201.0Q561 144 530.0 105.0Q499 66 460.0 43.0Q421 20 377.0 10.0Q333 0 290 0ZM40 0V660H202V0Z"/></g><rect x="21.50" y="70" width="17.00" height="5" rx="2.5" fill="#4CC98A"/><rect x="41.50" y="70" width="17.00" height="5" rx="2.5" fill="#B48CF2"/><rect x="61.50" y="70" width="17.00" height="5" rx="2.5" fill="#7EA8FF"/></svg></span><span class="t" id="ttl">Class 11 Revision</span></div><button class="subjbtn hidden" id="subjBtn" aria-label="Switch subject"></button><span id="syncDot" class="hidden small muted" title="Synced">Synced</span><button class="netpill hidden" id="netPill" aria-live="polite"></button><button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode"></button></header>
@@ -1556,7 +1571,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='4.18'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='4.19'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -4845,18 +4860,13 @@ const Splash={
     d.innerHTML=`<div class="sp-pts" aria-hidden="true">${parts}</div>
       <div class="sp-in">
       <div class="sp-orbit">${['bio','chem','phy'].map((s,i)=>`<div class="sp-o s-${s}" style="--i:${i}">${motif(s,'live')}</div>`).join('')}<div class="sp-core is-logo">${MD_LOGO_BIG}</div></div>
-      <h1 class="sp-h">${'Welcome'.split('').map((c,i)=>`<span style="--k:${i}">${c}</span>`).join('')}</h1>
-      <p class="sp-p">${S.name?`Let’s revise, ${esc(S.name)}.`:'Let’s revise.'}</p>
-      <div class="sp-chips">${SUBJECTS.map((s,i)=>`<span class="s-${s.id}" style="--k:${i}">${s.name}</span>`).join('')}</div>
-      <button class="sp-go" id="spGo"><span>Let’s get started</span>${icon('next')}</button></div>
-      <div class="sp-lane" aria-hidden="true">${['bio','chem','phy'].map((s,i)=>`<div class="mc s-${s}" style="--i:${i}"><div class="mc-b">${mascot(s)}</div><i class="mc-sh"></i></div>`).join('')}</div>`;
+</div>`;
     document.body.appendChild(d);document.body.classList.add('splashing');
     let gone=false;const end=()=>{if(gone)return;gone=true;setTimeout(()=>NameAsk.maybe(),700);document.removeEventListener('keydown',key);document.body.classList.remove('splashing');
-      const btn=$('#spGo',d);btn.animate([{transform:'scale(1)'},{transform:'scale(.92)'},{transform:'scale(1.08)'}],{duration:260,easing:'ease-out'});
       d.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(1.08)'}],{duration:480,delay:150,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=()=>d.remove();
       const m=$('#main');m&&m.animate([{opacity:0,transform:'translateY(24px) scale(.97)'},{opacity:1,transform:'none'}],{duration:560,delay:250,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});};
     const key=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();end();}};
-    $('#spGo',d).onclick=end;document.addEventListener('keydown',key);
+    d.onclick=end;document.addEventListener('keydown',key);setTimeout(end,1700);
   }};
 
 /* ---------- choosing a subject re-themes everything ---------- */
@@ -4905,9 +4915,9 @@ function renderHome(el){
   if(!s){
     el.innerHTML=`<div class="ph"><h1>${greet}</h1><p>What are we revising today?</p></div>`;
     el.appendChild(subjChooser());
-    el.insertAdjacentHTML('beforeend',`<div class="neutral-stats"><button class="stat ptbtn" id="hPts"><b>${S.score||0}</b><span>points ›</span></button><div class="stat"><b>${Object.keys(S.lessons).length}</b><span>lessons done</span></div><button class="stat" id="hWrong"><b>${n}</b><span>in Wrong Tab</span></button></div>`);
+    el.insertAdjacentHTML('beforeend',`<div class="neutral-stats"><button class="stat ptbtn" id="hPts"><b>${S.score||0}</b><span>points ›</span></button><button class="stat ptbtn" id="hLes"><b>${Object.keys(S.lessons).length}</b><span>lessons done ›</span></button><button class="stat" id="hWrong"><b>${n}</b><span>in Wrong Tab</span></button></div>`);
     el.insertAdjacentHTML('beforeend','<div id="instSlot"></div>');if(typeof PWA!=='undefined')PWA.paint();
-    $('#hWrong',el).onclick=()=>App.go('wrong');$('#hPts',el).onclick=openPoints;return;
+    $('#hWrong',el).onclick=()=>App.go('wrong');$('#hPts',el).onclick=openPoints;$('#hLes',el)&&($('#hLes',el).onclick=openLessonsDone);return;
   }
   const look=SUBJ_LOOK[s.id];const has=s.chapters.length;
   el.innerHTML=`<div class="hero"><div class="hero-tx"><div class="hero-k">${greet}</div><h1>${s.name}</h1><p>${look.tag}</p>
@@ -4959,6 +4969,30 @@ const BgFx={
     d.innerHTML=html;document.body.prepend(d);}};
 
 /* ---------- points history ---------- */
+function paperForLog(x){if(!/^Paper: /.test(x.why))return null;const P=S.papers||[];
+  return (x.pid&&P.find(p=>p.id===x.pid))||P.find(p=>p.title.replace(/ \(.*\)$/,'')===x.why.slice(7)&&Math.abs((p.date||0)-x.t)<15*60000)||null;}
+function ptRowHTML(x){const tm=new Date(x.t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});const rec=paperForLog(x);
+  if(!/^Paper: /.test(x.why))return `<div class="pt-row"><span class="pt-n">+${x.n}</span><span class="pt-w">${esc(x.why)}${x.k>1?` <small>× ${x.k}</small>`:''}</span><span class="small muted">${tm}</span></div>`;
+  const sj=rec?SUBJECTS.find(z=>z.id===rec.subj):null;const used=rec?(rec.used||0):0;
+  const chs=rec&&typeof paperChapters==='function'?paperChapters(rec):[];
+  return `<details class="pt-pap"><summary class="pt-row"><span class="pt-n">+${x.n}</span><span class="pt-w">My paper</span><span class="small muted">${tm}</span><span class="pt-chev" aria-hidden="true">${icon('next')}</span></summary>
+    <div class="pt-pd">${rec?`<div class="pt-kv"><b>Paper</b><span>${esc(rec.title.replace(/ \(.*\)$/,'').replace(/^My paper: /,''))}</span>
+      <b>Subject</b><span>${rec.subj==='mix'?'Physics, Chemistry, Biology':esc(sj?sj.name:'')}</span>
+      ${chs.length?`<b>Chapter${chs.length>1?'s':''}</b><span>${chs.map(c=>esc(c.replace(/^\w+ /,''))).join('<br>')}</span>`:''}
+      <b>Questions</b><span>${rec.qids.length}</span>
+      <b>Time taken</b><span>${Math.floor(used/60)} min ${used%60} s</span>
+      <b>Score</b><span>${rec.score} / ${rec.max}</span></div>
+      <button class="btn ghost sm w100 pt-more" data-pid="${rec.id}">Click here to see additional data ›</button>`
+      :`<p class="small muted">${esc(x.why.slice(7))}. The details for this paper are no longer saved on this device.</p>`}</div></details>`;}
+function openLessonsDone(){
+  App.push(scr=>{const total=Object.keys(S.lessons).length;
+    scr.innerHTML=`<div class="pt-hero"><div class="pt-star">✓</div><div><h1>${total}</h1><span>lessons done</span></div></div>
+    ${SUBJECTS.filter(sj=>sj.chapters.length).map(sj=>{const chs=sj.chapters.map(c=>{const ls=LESSONS[c.key]||[];const d=ls.filter(l=>S.lessons[l.id]);return {c,ls,d};});const n=chs.reduce((a,x)=>a+x.d.length,0),t=chs.reduce((a,x)=>a+x.ls.length,0);
+      return `<details class="card ld-sub s-${sj.id}" ${n?'open':''}><summary class="ld-h"><div class="ct">${sj.sym}</div><div style="flex:1;min-width:0"><h3>${sj.name}</h3><div class="small muted">${n} of ${t} lessons done</div></div><span class="pt-chev" aria-hidden="true">${icon('next')}</span></summary>
+        ${chs.map(({c,ls,d})=>`<details class="ld-ch"><summary><b>Ch ${c.num}: ${c.title}</b><span class="small muted">${d.length}/${ls.length}</span><span class="pt-chev" aria-hidden="true">${icon('next')}</span></summary>
+          <div class="ld-list">${ls.map(l=>`<button class="ld-l ${S.lessons[l.id]?'done':''}" data-id="${l.id}"><i>${S.lessons[l.id]?'✓':''}</i><span>${esc(lessonName(l))}</span></button>`).join('')}</div></details>`).join('')}</details>`;}).join('')}
+    <p class="small muted center">Tap a lesson to open it.</p>`;
+    $$('.ld-l',scr).forEach(b=>b.onclick=()=>openLesson(b.dataset.id));},'Lessons done');}
 function openPoints(){
   App.push(scr=>{const L=S.pointLog||[];const logged=L.reduce((a,x)=>a+x.n,0);const earlier=Math.max(0,(S.score||0)-logged);
     const day=t=>new Date(t).toDateString();const today=day(Date.now());const wk=Date.now()-7*86400000;
@@ -4970,8 +5004,9 @@ function openPoints(){
     <div class="card"><h3>How points are earned</h3><ul class="small pt-how"><li>Correct quiz answer <b>+10</b> (streak of 3+ gives <b>+15</b>)</li><li>Finishing a lesson <b>+20</b></li><li>Diagram quiz and games <b>+1 to +5</b> per correct answer</li><li>Flashcard mastered <b>+2</b></li><li>Handing in a paper: <b>10 / 15 / 25</b> per correct easy / medium / hard answer, <b>+5</b> fast and <b>+2</b> quick answers, <b>+3</b> streaks, <b>−3</b> per wrong answer, plus bonuses for accuracy, attempting every question and a clean test</li></ul></div>
     ${Object.keys(src).length?`<div class="card"><h3>Where your points came from</h3><div class="pr-topics">${Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="pr-t"><span>${esc(k)}</span><div class="pr-bar"><i class="c" style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('')}</div></div>`:''}
     <h2 class="sech">Track record</h2>
-    ${L.length?Object.entries(groups).map(([d,xs])=>`<div class="pt-day"><div class="pt-dh"><b>${d===today?'Today':new Date(xs[0].t).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</b><span>+${xs.reduce((a,x)=>a+x.n,0)}</span></div>${xs.map(x=>`<div class="pt-row"><span class="pt-n">+${x.n}</span><span class="pt-w">${esc(x.why)}${x.k>1?` <small>× ${x.k}</small>`:''}</span><span class="small muted">${new Date(x.t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</span></div>`).join('')}</div>`).join(''):'<div class="empty"><p>Your points history will appear here as you learn.</p></div>'}
+    ${L.length?Object.entries(groups).map(([d,xs])=>`<div class="pt-day"><div class="pt-dh"><b>${d===today?'Today':new Date(xs[0].t).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</b><span>+${xs.reduce((a,x)=>a+x.n,0)}</span></div>${xs.map(x=>ptRowHTML(x)).join('')}</div>`).join(''):'<div class="empty"><p>Your points history will appear here as you learn.</p></div>'}
     ${earlier?`<p class="small muted center">${earlier} points were earned before the history was added.</p>`:''}`;
+    $$('.pt-more',scr).forEach(b=>b.onclick=()=>{const r=(S.papers||[]).find(p=>p.id===b.dataset.pid);if(r)showPaperResult(r,false);});
   },'Points',{});
 }
 
@@ -4985,6 +5020,8 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'4.19',items:['Tap “lessons done” on the home screen to see every lesson you have finished, by subject and chapter.','Points track record: each paper shows as “My paper” – tap it to see the paper, subject, chapters, questions, time and score, and open the full result from there.','Sounds are louder and clearer, play on iPhone and iPad too, and you hear a sample when you switch them on.']},
+ {v:'4.18.2',items:['The phone’s back button now steps back one page at a time – from notes, flashcards, games or Progress, all the way to the subject screen – and only closes the app from there.']},
  {v:'4.18',items:['Share your boarding pass: the result page now shares a picture of your clean, stamped boarding pass with a formatted message and the site link.','Points for every paper you hand in – based on difficulty, speed, streaks, accuracy, attempting everything and a clean test. See the breakdown on the result page.','The phone’s back button now goes back inside the app instead of closing it.','New notifications: celebrations for papers, full marks and points milestones, a welcome back, and alerts for new updates, new chapters, new questions and updated notes (with subject and chapter) – plus fresh daily reminders.','The shared boarding pass and message now name each chapter with its subject.','Chemistry no longer shows games until its first chapter arrives.']},
  {v:'4.17.5',items:['Two-statement questions: Statement I and Statement II now sit in their own boxes, in the same style as Assertion and Reason.']},
  {v:'4.17.4',items:['Assertion–Reason questions: the Assertion and Reason boxes now have a faint light background so they stand out clearly.']},
@@ -5507,7 +5544,7 @@ const CBT={
     const rec={id:p.id,title:p.title,subj:p.subj,pat:p.pat,diff:p.diff,date:Date.now(),qids:p.items.map(x=>x.id),pats:p.items.map(x=>x.pat),ans:st.qs.map((q,i)=>st.ans[i]==null?null:st.ans[i]),
       res,score,max:p.max,name:S.name||'',seat:p.seat,seatN:p.seatN,issued:p.issued,start:st.t0,cor,wr,un,used:Math.round((Date.now()-st.t0)/1000),dur:p.dur,perQ:st.perQ.map(x=>Math.round(x/1000)),flags:st.flags,warn:st.warn,auto,wl:WARN_LIMIT,mal:!!st.mal};
     rec.pts=paperPoints(rec);S.papers=S.papers||[];S.papers.unshift(rec);S.papers=S.papers.slice(0,60);save();updateBadge();if(!Net.online){Net.queue();setTimeout(()=>toast('Offline – your paper is saved on the portal and will sync when you are back online'),900);}
-    if(rec.pts&&rec.pts.total)addScore(rec.pts.total,'Paper: '+rec.title.replace(/ \(.*\)$/,''));try{Moments.afterPaper(rec);}catch(e){}this.el.remove();document.body.classList.remove('noscroll');this.st=null;
+    if(rec.pts&&rec.pts.total){addScore(rec.pts.total,'Paper: '+rec.title.replace(/ \(.*\)$/,''));if(S.pointLog[0]){S.pointLog[0].pid=rec.id;S.pointLog[0].k=1;save();}}try{Moments.afterPaper(rec);}catch(e){}this.el.remove();document.body.classList.remove('noscroll');this.st=null;
     showPaperResult(rec,true);}};
 
 /* ---------- anti-cheating (test only) ----------
@@ -7834,11 +7871,20 @@ document.documentElement.classList.toggle('standalone',IS_APP());
 const Feel={ctx:null,
   hapt(){return S.haptics!==false&&'vibrate' in navigator;},
   buzz(p){if(this.hapt())try{navigator.vibrate(p);}catch(e){}},
-  tone(f,d=.07,type='sine',g=.05,f2){if(S.sound!==true)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();const c=this.ctx,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+d);v.gain.setValueAtTime(g,c.currentTime);v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(v);v.connect(c.destination);o.start();o.stop(c.currentTime+d+.02);}catch(e){}},
-  tap(){this.buzz(6);this.tone(520,.035,'triangle',.025);},
-  ok(){this.buzz([12,40,18]);this.tone(660,.09,'sine',.05,990);},
-  bad(){this.buzz([40,50,40]);this.tone(220,.16,'sawtooth',.03,150);},
-  big(){this.buzz([20,40,20,40,60]);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>this.tone(f,.12,'sine',.05),i*90));}};
+  /* one shared audio engine, woken on the first tap (phones only allow sound after a tap) */
+  ac(){try{if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ctx=new A();
+        this.out=this.ctx.createGain();this.out.gain.value=.9;this.out.connect(this.ctx.destination);}
+      if(navigator.audioSession&&navigator.audioSession.type!=='playback')try{navigator.audioSession.type='playback';}catch(e){}
+      if(this.ctx.state!=='running')this.ctx.resume();return this.ctx;}catch(e){return null;}},
+  tone(f,d=.07,type='sine',g=.2,f2,at=0){if(S.sound!==true)return;const c=this.ac();if(!c)return;try{
+    const t=c.currentTime+.005+at,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(v);v.connect(this.out);o.start(t);o.stop(t+d+.03);}catch(e){}},
+  tap(){this.buzz(6);this.tone(1500,.03,'triangle',.07,1100);},
+  ok(){this.buzz([12,40,18]);this.tone(880,.12,'sine',.22);this.tone(1320,.2,'sine',.2,null,.09);},
+  bad(){this.buzz([40,50,40]);this.tone(330,.14,'triangle',.22,300);this.tone(247,.24,'triangle',.22,220,.13);},
+  big(){this.buzz([20,40,20,40,60]);[523,659,784,1047].forEach((f,i)=>this.tone(f,.16,'sine',.2,null,i*.09));},
+  sample(){this.tap();setTimeout(()=>this.ok(),250);setTimeout(()=>this.bad(),750);}};
 /* every button press: a tiny tick and a ripple */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn,[role=button],label.tk-pledge');if(!b||b.disabled)return;Feel.tap();
   if(FX.lite||!b.matches('.btn,.nbtn,.gt,.gd,.tile,.lcard,.chr,.pk,.qx-sheet,.cb-opt,.qz-opt,.gv-entry,.inst,.pp-hero'))return;
@@ -7908,7 +7954,7 @@ function shareText(title,text){if(navigator.share){navigator.share({title,text:t
 
 /* ---------- home-screen shortcuts (long-press the app icon) ---------- */
 function runShortcut(){const q=new URLSearchParams(location.search);const go=q.get('go');if(!go)return;try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
-  setTimeout(()=>{const sp=document.getElementById('splash');if(sp){const b=$('#spGo');b&&b.click();}
+  setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.click();
     setTimeout(()=>{if(go==='continue'){const b=document.getElementById('contBtn');if(S.last&&S.last.lesson)openLesson(S.last.lesson);else if(b)b.click();else App.go('learn');}
       else if(go==='paper'){App.subj=App.subj||'bio';App.go('practice');openPaperBuilder();}
       else if(go==='flash'){App.subj=App.subj||'bio';App.go('practice');openFlash();}
@@ -7920,13 +7966,13 @@ function appSettingsHTML(){const st=Notify.state();const on=!!S.notify&&st==='gr
    <div class="as-row"><div><b>Study reminders</b><small>${st==='unsupported'?'Not supported on this browser':Notify.iosNeedsInstall()?'Install the app from Safari first (Share → Add to Home Screen)':st==='denied'?'Blocked – allow notifications for this app in your phone’s settings':on?'On – a daily nudge and the Wrong Tab count on the icon':'Off'}</small></div><button class="sw ${on?'on':''}" id="asNotify" role="switch" aria-checked="${on}" ${st==='unsupported'?'disabled':''}><i></i></button></div>
    ${on?'<div class="as-row"><div><b>Send a test reminder</b><small>Check that notifications arrive</small></div><button class="btn ghost sm" id="asTest">Send</button></div>':''}
    <div class="as-row"><div><b>Vibration feedback</b><small>${'vibrate' in navigator?'Little taps on buttons, answers and wins':'This device does not support vibration'}</small></div><button class="sw ${S.haptics!==false&&'vibrate' in navigator?'on':''}" id="asHapt" role="switch" ${'vibrate' in navigator?'':'disabled'}><i></i></button></div>
-   <div class="as-row"><div><b>Sounds</b><small>Soft clicks and right / wrong tones</small></div><button class="sw ${S.sound===true?'on':''}" id="asSound" role="switch"><i></i></button></div>
+   <div class="as-row"><div><b>Sounds</b><small>A soft tick when you tap, a chime when you are right and a low tone when you are wrong. Turn your volume up. On iPhone and iPad it plays even in silent mode while this is on.</small></div><button class="sw ${S.sound===true?'on':''}" id="asSound" role="switch"><i></i></button></div>
    <div class="as-row"><div><b>Installed app</b><small>${IS_APP()?'You are using the installed app':PWA.can()?'Not installed yet':'Install from your browser menu (or Safari → Share → Add to Home Screen)'}</small></div>${!IS_APP()&&PWA.can()?'<button class="btn sm" id="asInstall">Install</button>':''}</div></div>`;}
 function bindAppSettings(el){
   const n=$('#asNotify',el);if(n)n.onclick=async()=>{if(S.notify&&Notify.state()==='granted')Notify.disable();else await Notify.enable();App.render(false,true);};
   const t=$('#asTest',el);if(t)t.onclick=()=>Notify.show('Time to revise'+(S.name?', '+S.name:''),wrongCount()?`${wrongCount()} questions are waiting in your Wrong Tab.`:'Pick up where you left off – one lesson is enough.','test');
   $('#asHapt',el).onclick=()=>{S.haptics=S.haptics===false;save();Feel.buzz(20);App.render(false,true);};
-  $('#asSound',el).onclick=()=>{S.sound=S.sound!==true;save();Feel.tap();App.render(false,true);};
+  $('#asSound',el).onclick=()=>{S.sound=S.sound!==true;save();if(S.sound)Feel.sample();else Feel.buzz(6);App.render(false,true);};
   const i=$('#asInstall',el);if(i)i.onclick=()=>PWA.go();}
 /* ---------- Settings screen (gear in the top bar) ---------- */
 function openSettings(){App.push(scr=>{
@@ -8091,21 +8137,37 @@ async function shareResult(rec){
   if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
   toast('Boarding pass saved and message copied – paste it anywhere');}
 
-/* ---------- phone back button: go back inside the app ---------- */
-const BackNav={
-  init(){if(!history.pushState)return;this.arm();window.addEventListener('popstate',()=>this.pop());},
-  arm(){try{history.pushState({se:1},'',location.href);}catch(e){}},
-  pop(){
-    if(document.getElementById('cbt')){this.arm();toast('Hand in the paper to leave the test');return;}
-    const gm=document.querySelector('.gv-modal');if(gm){gm.remove();this.arm();return;}
-    const m=$('#modal');if(m&&m.classList.contains('on')){m.classList.remove('on');m.innerHTML='';this.arm();return;}
-    const na=document.getElementById('nameask');if(na){this.arm();return;}
-    const fo=$('#focus');if(fo&&fo.classList.contains('on')){Focus.close();this.arm();return;}
-    const x3=$('#x3d');if(x3&&x3.classList.contains('on')){App.refresh();this.arm();return;}
-    if(App.stack.length||App.subj){App.back();this.arm();return;}
-    if(App.tab!=='home'){App.go('home');this.arm();return;}
-    history.back();/* already on the very first screen: leave the app */}};
-
+/* ---------- phone back button: step back inside the app, all the way to the subject picker ----------
+   One history entry per level of depth (subject → tab → each page opened). Entries are added while the
+   user taps, so the phone's back button never skips them; each back press goes up exactly one level. */
+const BackNav={cur:0,skip:null,
+  depth(){return (App.subj?1:0)+(App.tab&&App.tab!=='home'?1:0)+App.stack.length+(document.getElementById('cbt')?1:0);},
+  init(){if(!history.pushState)return;
+    /* other code replaces the URL hash with a null state – keep our depth marker on the entry */
+    const _rs=history.replaceState.bind(history);history.replaceState=(st,t,u)=>{const cur=history.state;if(st==null&&cur&&typeof cur.se==='number')st={se:cur.se};return _rs(st,t,u);};
+    try{history.replaceState({se:0},'',location.href);}catch(e){}
+    const _r=App.render.bind(App);App.render=(...a)=>{const r=_r(...a);this.sync();return r;};
+    window.addEventListener('popstate',e=>this.pop(e));
+    ['pointerup','keyup'].forEach(t=>document.addEventListener(t,()=>setTimeout(()=>this.sync(),0),true));},
+  canPush(){const u=navigator.userActivation;return !u||u.isActive;},
+  sync(){if(this.busy)return;const d=this.depth();
+    if(d>this.cur&&!this.canPush())return;/* wait for the next tap, so the phone never skips these entries */
+    if(d>this.cur){for(let k=this.cur+1;k<=d;k++){try{history.pushState({se:k},'',location.href);}catch(e){}}this.cur=d;}
+    else if(d<this.cur){this.skip=d;const n=d-this.cur;this.cur=d;try{history.go(n);}catch(e){}}},
+  stepBack(){
+    if(App.stack.length){App.stack.pop();App.render(true);return;}
+    if(App.tab&&App.tab!=='home'){App.go('home');return;}
+    if(App.subj){clearSubject();return;}},
+  pop(e){const i=(e.state&&typeof e.state.se==='number')?e.state.se:0;
+    if(this.skip!=null){if(i===this.skip){this.skip=null;}return;}
+    this.cur=i;
+    /* overlays close first, without leaving the page */
+    const gm=document.querySelector('.gv-modal');if(gm){gm.remove();return;}
+    const m=$('#modal');if(m&&m.classList.contains('on')){m.classList.remove('on');m.innerHTML='';return;}
+    const fo=$('#focus');if(fo&&fo.classList.contains('on')){Focus.close();return;}
+    if(document.getElementById('cbt')){toast('Hand in the paper to leave the test');this.cur=i;try{history.pushState({se:i+1},'',location.href);}catch(x){}this.cur=i+1;return;}
+    this.busy=true;try{let guard=10;while(this.depth()>i&&guard--){const before=this.depth();this.stepBack();if(this.depth()>=before)break;}}finally{this.busy=false;}
+    if(this.depth()<i){this.busy=false;this.sync();}}};
 /* ---------- notifications ---------- */
 const NOTES_POOL=[
   ['🔥 Keep the streak alive','Ten minutes of revision today keeps your progress growing.'],
@@ -8156,7 +8218,7 @@ const Moments={
       if(S.knownQ[k]!=null&&add>0)this.fire(`q-${k}-${qn[k]}`,`➕ ${add} new question${add>1?'s':''} · ${sn} Ch ${num} – ${title}`,'Fresh practice is ready in Practice and in your papers. 🎯');});}
     if(S.knownN){all.forEach(([k,sn,num,title])=>{if(S.knownN[k]!=null&&nn[k]>S.knownN[k]+200)this.fire(`n-${k}-${nn[k]}`,`📝 Notes updated · ${sn} Ch ${num} – ${title}`,'New sections to read before your next paper. 📚');});}
     S.knownQ=qn;S.knownN=nn;
-    if(S.lastVer&&S.lastVer!==APP_VERSION){const c=CHANGELOG.find(x=>x.v===APP_VERSION);this.fire('v'+APP_VERSION,`✨ Updated to version ${APP_VERSION}`,c?c.items[0]:'New improvements are here.');}
+    if(S.lastVer&&S.lastVer!==APP_VERSION&&CHANGELOG.some(x=>x.v===APP_VERSION)){const c=CHANGELOG.find(x=>x.v===APP_VERSION);this.fire('v'+APP_VERSION,`✨ Updated to version ${APP_VERSION}`,c?c.items[0]:'New improvements are here.');}
     S.lastVer=APP_VERSION;save();},
   init(){setTimeout(()=>{this.updates();this.welcomeBack();this.points();},4000);}};
 
