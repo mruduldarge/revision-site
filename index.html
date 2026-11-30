@@ -1703,6 +1703,95 @@ svg .akln{stroke:var(--d-lead);stroke-width:1.8}
 /* seven tabs fit on small phones */
 @media (max-width:430px){#tabs{padding-left:2px;padding-right:2px}#tabs button{font-size:.62rem;padding:6px 0;min-width:0}#tabs button .lb{padding:0 1px;letter-spacing:-.01em}}
 :root:not([data-theme="dark"]) .neutral-stats .stat{background:var(--card);border-color:#D9E2DD;box-shadow:var(--shadow)}
+/* choose, then check */
+.qz-opt.sel{border-color:var(--ink);background:var(--card2);box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 22%,transparent)}
+.qz-opt.sel .l{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.qz-acts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.qz-acts .qz-check{min-width:170px}
+.qz-acts .qz-check:disabled{opacity:.45;box-shadow:none;cursor:default}
+.qz-fb.show{border-color:var(--yel);background:color-mix(in srgb,var(--yel) 14%,var(--card))}
+@media (max-width:480px){.qz-acts .qz-check{flex:1}}
+/* engines: snake diagram on wide screens, vertical chain on phones */
+.eng-snake{display:none}
+@media (min-width:601px){
+ .eng-loop{display:none}
+ .eng-snake{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);grid-template-rows:auto 26px auto 26px auto;align-items:center;justify-items:stretch;
+   margin:14px 0 18px;padding:18px;border-radius:16px;background:var(--card2);row-gap:2px}
+ .eng-snake .el-st{min-width:0;height:100%}
+ .eng-snake .el-ar{justify-self:center}
+ .es-you{grid-area:1/1;justify-self:stretch;text-align:center;font-weight:800;padding:12px;border-radius:999px;background:var(--ink);color:var(--card)}
+ .es-a1{grid-area:1/2}.es-t{grid-area:1/3}.es-a2{grid-area:1/4}.es-r{grid-area:1/5}
+ .es-d1{grid-area:2/5}
+ .es-s{grid-area:3/5}.es-a3{grid-area:3/4}.es-e{grid-area:3/3}.es-a4{grid-area:3/2}.es-f{grid-area:3/1}
+ .es-d2{grid-area:4/1}
+ .es-x{grid-area:5/1}.es-a5{grid-area:5/2}.es-back{grid-area:5/3;font-style:italic;color:var(--ink2);font-size:.88rem;text-align:center;line-height:1.3}.es-v{grid-area:5/5}
+ .el-ar.el-left{transform:rotate(180deg)}}
+/* ===== small phones and big system text (e.g. Android with larger font / display size) ===== */
+.pv2,.pv-list,.pv-rows,.pv-row,.pv-top,.pv-info,.pv-acts{min-width:0;max-width:100%}
+@media (max-width:700px){.pv-info{flex-basis:100%}}
+@media (max-width:400px){
+ #tabs button{font-size:.58rem;gap:1px}
+ #tabs button .lb{white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
+ #tabs button[data-tab="wrong"] .lb{font-size:0}#tabs button[data-tab="wrong"] .lb::after{content:'Wrong';font-size:.58rem}
+ #tabs button .ic{width:21px;height:21px}
+ #tabs .badge,#tabs button .bdg{transform:scale(.85);transform-origin:top right}
+ #backBtn.home span{display:none}#backBtn.home{padding:0;width:40px;justify-content:center}
+ #top{gap:6px;padding-left:10px;padding-right:10px}
+ #top .logo{gap:6px;font-size:1rem}
+ .pv-st b{font-size:1.25rem}.pv-st{padding:10px 11px}
+ .ph h1{font-size:1.75rem}}
+@media (max-width:340px){
+ #tabs button .lb{display:none}#tabs button.on .lb{display:block}
+ #top .subj-btn,#top #subjBtn{padding-left:8px;padding-right:8px}
+ .pv-stats{gap:8px}.tv-chips span{font-size:.74rem}}
+/* ===== v6.5 colourful light mode ===== */
+:root:not([data-theme="dark"]) body{--bg:#E9EFF5}
+:root:not([data-theme="dark"]) body.s-bio{--bg:#DFEFE5;--line:#C6DECF;--card2:#EAF5EE}
+:root:not([data-theme="dark"]) body.s-phy{--bg:#DFE8F8;--line:#C5D3EE;--card2:#EAF0FB}
+:root:not([data-theme="dark"]) body.s-chem{--bg:#ECE3F8;--line:#D8C8EE;--card2:#F3EDFB}
+:root:not([data-theme="dark"]) #top{background:color-mix(in srgb,var(--acc) 9%,#fff);border-bottom:1px solid color-mix(in srgb,var(--acc) 22%,transparent)}
+:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .pv-coach,:root:not([data-theme="dark"]) .tv-hero,:root:not([data-theme="dark"]) .lcard,:root:not([data-theme="dark"]) .pv-search{
+  border-color:color-mix(in srgb,var(--acc) 18%,#dfe6e2);box-shadow:0 1px 2px color-mix(in srgb,var(--acc) 12%,transparent),0 12px 28px -18px color-mix(in srgb,var(--acc) 45%,transparent)}
+:root:not([data-theme="dark"]) .ph h1{color:color-mix(in srgb,var(--acc) 82%,#0b1a14)}
+:root:not([data-theme="dark"]) .pv-sh,:root:not([data-theme="dark"]) .card h2{color:color-mix(in srgb,var(--acc) 60%,#0e1a20)}
+/* tab bar: coloured active tab */
+:root:not([data-theme="dark"]) #tabs{background:#fff;border-top:1px solid color-mix(in srgb,var(--acc) 20%,#dfe6e2)}
+:root:not([data-theme="dark"]) #tabs button{color:#5E6E77}
+:root:not([data-theme="dark"]) #tabs button.on{color:var(--acc);background:var(--acc3)}
+/* stat tiles in four colours */
+:root:not([data-theme="dark"]) .pv-st{border:none;box-shadow:0 8px 20px -16px rgba(20,40,60,.5)}
+:root:not([data-theme="dark"]) .pv-stats .pv-st:nth-child(1){background:#E3ECFD}:root:not([data-theme="dark"]) .pv-stats .pv-st:nth-child(1) b{color:#1F4FB8}
+:root:not([data-theme="dark"]) .pv-stats .pv-st:nth-child(2){background:#DDF3E5}:root:not([data-theme="dark"]) .pv-stats .pv-st:nth-child(2) b{color:#14774A}
+:root:not([data-theme="dark"]) .pv-stats .pv-st:nth-child(3){background:#FCE2E6}:root:not([data-theme="dark"]) .pv-stats .pv-st:nth-child(3) b{color:#C22D47}
+:root:not([data-theme="dark"]) .pv-stats .pv-st:nth-child(4){background:#FFF0CF}:root:not([data-theme="dark"]) .pv-stats .pv-st:nth-child(4) b{color:#9A6608}
+:root:not([data-theme="dark"]) .pv-st span{color:#4C5C65}
+/* coach card and heroes */
+:root:not([data-theme="dark"]) .pv-coach{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 13%,#fff),#fff 65%)}
+:root:not([data-theme="dark"]) .tv-hero{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 10%,#fff),#fff 70%)}
+:root:not([data-theme="dark"]) .tv-hero.tv-weak{background:linear-gradient(160deg,#FDE7EA,#fff 70%)}
+/* chapter buttons */
+:root:not([data-theme="dark"]) .pv-b{background:var(--acc3);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);color:color-mix(in srgb,var(--acc) 75%,#0b1a14)}
+:root:not([data-theme="dark"]) .pv-rev{background:#fff;border:1.5px solid color-mix(in srgb,var(--acc) 55%,#333);color:var(--ink)}
+:root:not([data-theme="dark"]) .pv-bar{background:color-mix(in srgb,var(--acc) 12%,#eef2f0)}
+/* home stats, quiz bits */
+:root:not([data-theme="dark"]) .neutral-stats .stat{background:#fff;border-color:color-mix(in srgb,var(--acc) 18%,#dfe6e2)}
+:root:not([data-theme="dark"]) .qz-stat{background:#fff;border-color:color-mix(in srgb,var(--acc) 18%,#dfe6e2)}
+:root:not([data-theme="dark"]) .qz-opt{background:#fff}
+:root:not([data-theme="dark"]) .eng-loop,:root:not([data-theme="dark"]) .eng-snake{background:color-mix(in srgb,var(--acc) 8%,#f4f7f5)}
+/* battery saver prompt */
+#svp{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:85;display:flex;justify-content:center;padding:0 12px;pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s}
+#svp.on{opacity:1;transform:none}
+.svp-in{pointer-events:auto;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:18px;padding:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.svp-t{display:flex;flex-direction:column;gap:2px}.svp-t span{font-size:.88rem;color:var(--ink2)}
+.svp-b{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+.svp-ic{width:34px;height:18px;border:2px solid var(--ink2);border-radius:4px;position:relative}
+.svp-ic::after{content:'';position:absolute;right:-6px;top:4px;width:3px;height:6px;background:var(--ink2);border-radius:0 2px 2px 0}
+.svp-ic i{position:absolute;left:2px;top:2px;bottom:2px;width:25%;background:var(--yel);border-radius:2px}
+@media (min-width:821px){#svp{bottom:20px;left:var(--rail)}}
+/* Easter eggs */
+.egg-frog{position:fixed;left:0;bottom:calc(80px + env(safe-area-inset-bottom));z-index:95;pointer-events:none}
+.egg-row{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line)}
+.egg-ic{font-size:1.6rem}.egg-row div{display:flex;flex-direction:column}.egg-row small{color:var(--ink3)}
 </style></head>
 <body>
 <header id="top"><button id="backBtn" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="logo"><span class="mk is-logo" id="mk"><svg class="mdlogo mk-c" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="md-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2D33"/><stop offset="1" stop-color="#0D191B"/></linearGradient><linearGradient id="md-tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4CC98A"/><stop offset=".5" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><linearGradient id="md-tri2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4CC98A"/><stop offset=".55" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><radialGradient id="md-glow" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#4CC98A" stop-opacity=".28"/><stop offset="1" stop-color="#4CC98A" stop-opacity="0"/></radialGradient><clipPath id="md-front"><rect x="0" y="50" width="100" height="50"/></clipPath></defs><rect width="100" height="100" rx="24" fill="url(#md-t)"/><rect width="100" height="100" rx="24" fill="url(#md-glow)"/><rect x="1.5" y="1.5" width="97" height="97" rx="23" fill="none" stroke="rgba(76,201,138,.55)" stroke-width="2"/><g transform="translate(10.76 65.14) scale(0.058 -0.058)" fill="#E6EFEC" ><path transform="translate(0 0)" d="M40 0V660H283L418 191H420L552 660H782V0H632V497H630L481 0H339L192 497H190V0Z"/><path transform="translate(792 0)" d="M114 0V135H285Q323 135 355.5 151.0Q388 167 408.0 208.5Q428 250 428 328Q428 384 417.0 422.0Q406 460 385.5 482.5Q365 505 335.5 515.0Q306 525 268 525H114V660H261Q378 660 452.0 621.0Q526 582 561.0 509.5Q596 437 596 336Q596 258 578.5 201.0Q561 144 530.0 105.0Q499 66 460.0 43.0Q421 20 377.0 10.0Q333 0 290 0ZM40 0V660H202V0Z"/></g><rect x="21.50" y="70" width="17.00" height="5" rx="2.5" fill="#4CC98A"/><rect x="41.50" y="70" width="17.00" height="5" rx="2.5" fill="#B48CF2"/><rect x="61.50" y="70" width="17.00" height="5" rx="2.5" fill="#7EA8FF"/></svg></span><span class="t" id="ttl">Class 11 Revision</span></div><button class="subjbtn hidden" id="subjBtn" aria-label="Switch subject"></button><span id="syncDot" class="hidden small muted" title="Synced">Synced</span><button class="netpill hidden" id="netPill" aria-live="polite"></button><button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode"></button></header>
@@ -1746,7 +1835,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='6.4'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='6.5'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -2285,26 +2374,37 @@ function askMCQ(el,item,{head='',onWrongSave=true,src='Quiz'}={}){
     const order=shuffle(item.o.map((t,i)=>i));
     el.innerHTML=`${head}<div class="qz-chips"><span class="cb-chip">${qType(item)}</span>${item.d?`<span class="dchip d${item.d}">${DIFF[item.d]}</span>`:''}${item.t?`<span class="small muted">${topicName(item.t)}</span>`:''}</div>
       <div class="qz-q">${qHTML(item)}</div><div class="qz-opts">${order.map((oi,k)=>`<button class="qz-opt" data-i="${oi}" style="--k:${k}"><span class="l">${KEYS[k]}</span><span class="t">${item.o[oi]}</span><span class="r"></span></button>`).join('')}</div><div class="fbx"></div>`;
-    $$('.qz-opt',el).forEach(b=>b.onclick=()=>{
-      const i=+b.dataset.i,ok=i===item.a;
-      $$('.qz-opt',el).forEach(x=>{x.disabled=true;const xi=+x.dataset.i;if(xi===item.a){x.classList.add('right');$('.r',x).textContent='✓';}else if(x===b){x.classList.add('wrong');$('.r',x).textContent='✗';}else x.classList.add('dim');});
-      try{navigator.vibrate&&navigator.vibrate(ok?18:[40,40,40]);}catch(e){}
+    /* tap an option to choose it, then Check answer – so a stray tap never counts. Show answer if stuck. */
+    const fbx=$('.fbx',el);
+    fbx.insertAdjacentHTML('beforebegin',`<div class="qz-acts"><button class="btn ghost sm qz-show">Show answer</button><button class="btn qz-check" disabled>Check answer</button></div>`);
+    const opts=$$('.qz-opt',el),bCheck=$('.qz-check',el),bShow=$('.qz-show',el);let sel=null,done=false;
+    opts.forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{if(done)return;sel=b;opts.forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on?'true':'false');});
+      bCheck.disabled=false;try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}};});
+    const finish=(b,shown)=>{done=true;const i=b?+b.dataset.i:-1,ok=!shown&&i===item.a;el.dataset.pick=b?i:'';if(shown)el.dataset.shown='1';
+      $('.qz-acts',el).remove();
+      opts.forEach(x=>{x.disabled=true;x.classList.remove('sel');const xi=+x.dataset.i;if(xi===item.a){x.classList.add('right');$('.r',x).textContent='✓';}else if(x===b){x.classList.add('wrong');$('.r',x).textContent='✗';}else x.classList.add('dim');});
+      try{navigator.vibrate&&navigator.vibrate(ok?18:shown?10:[40,40,40]);}catch(e){}
       if(ok){const r=b.getBoundingClientRect();confetti(14,r.left+r.width/2,r.top);}
-      else{b.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:360});
+      else{if(b&&!shown)b.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:360});
         if(onWrongSave)addWrong({key:'q:'+item.id,type:'mcq',id:item.id,q:item.q,o:item.o,a:item.a,e:item.e||'',src,ch:item.ch});}
-      $('.fbx',el).innerHTML=`<div class="qz-fb ${ok?'ok':'bad'}"><div class="qz-fbh">${ok?pick(['Correct! 🎉','Nailed it! 🌟','Spot on! ✅','Yes! 🌱'],1)[0]:'Not quite 💭'}${!ok&&onWrongSave?'<small>saved to Wrong Tab</small>':''}</div>${item.e?`<div><b>Why: </b>${item.e}</div>`:''}</div>`;
-      res(ok);
-    });
+      const head=ok?pick(['Correct! 🎉','Nailed it! 🌟','Spot on! ✅','Yes! 🌱'],1)[0]:shown?'Here’s the answer 👀':'Not quite 💭';
+      fbx.innerHTML=`<div class="qz-fb ${ok?'ok':shown?'show':'bad'}"><div class="qz-fbh">${head}${!ok&&onWrongSave?`<small>${shown?'saved to Wrong Tab – try it again there':'saved to Wrong Tab'}</small>`:''}</div>${item.e?`<div><b>Why: </b>${item.e}</div>`:''}</div>`;
+      res(ok);};
+    bCheck.onclick=()=>{if(sel&&!done)finish(sel,false);};
+    bShow.onclick=()=>{if(!done)finish(null,true);};
   });
 }
 function numOk(q,v){if(v===''||v==null||isNaN(+v))return false;return Math.abs(+v-q.ans)<=(q.tol||0.01)+1e-9;}
 function askNum(el,item,{head='',onWrongSave=true,src='Quiz'}={}){
   return new Promise(res=>{
     el.innerHTML=`${head}<div class="qz-chips"><span class="cb-chip">${qType(item)}</span>${item.d?`<span class="dchip d${item.d}">${DIFF[item.d]}</span>`:''}${item.t?`<span class="small muted">${topicName(item.t)}</span>`:''}</div>
-      <div class="qz-q">${qHTML(item)}</div><div class="qz-num"><input type="text" inputmode="decimal" placeholder="Type your answer" aria-label="Your answer"><span class="u">${item.unit||''}</span><button class="btn">Check</button></div><div class="fbx"></div>`;
+      <div class="qz-q">${qHTML(item)}</div><div class="qz-num"><input type="text" inputmode="decimal" placeholder="Type your answer" aria-label="Your answer"><span class="u">${item.unit||''}</span><button class="btn">Check</button></div><div class="qz-acts"><button class="btn ghost sm qz-show">Show answer</button></div><div class="fbx"></div>`;
     const inp=$('input',el),btn=$('.qz-num .btn',el);
+    $('.qz-show',el).onclick=()=>{if(btn.disabled)return;el.dataset.shown='1';inp.disabled=btn.disabled=true;$('.qz-acts',el).remove();$('.qz-num',el).classList.add('wrong');
+      if(onWrongSave)addWrong({key:'q:'+item.id,type:'mcq',id:item.id,q:item.q,num:true,ans:item.ans,tol:item.tol,unit:item.unit,e:item.e||'',src,ch:item.ch});
+      $('.fbx',el).innerHTML=`<div class="qz-fb show"><div class="qz-fbh">Here’s the answer 👀${onWrongSave?'<small>saved to Wrong Tab – try it again there</small>':''}</div><div><b>Answer: </b>${item.ans} ${item.unit||''}</div>${item.e?`<div><b>Why: </b>${item.e}</div>`:''}</div>`;res(false);};
     const go=()=>{const v=inp.value.trim().replace(',','.');if(v===''){inp.focus();inp.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:240});return;}
-      const ok=numOk(item,v);inp.disabled=btn.disabled=true;$('.qz-num',el).classList.add(ok?'right':'wrong');
+      const ok=numOk(item,v);inp.disabled=btn.disabled=true;const qa=$('.qz-acts',el);qa&&qa.remove();$('.qz-num',el).classList.add(ok?'right':'wrong');
       try{navigator.vibrate&&navigator.vibrate(ok?18:[40,40,40]);}catch(e){}
       if(ok){const r=inp.getBoundingClientRect();confetti(14,r.left+r.width/2,r.top);}
       else if(onWrongSave)addWrong({key:'q:'+item.id,type:'mcq',id:item.id,q:item.q,num:true,ans:item.ans,tol:item.tol,unit:item.unit,e:item.e||'',src,ch:item.ch});
@@ -2359,13 +2459,12 @@ function runQuiz(qs,mode,n,df,opt={}){
       <div class="qz-dots">${qs.map((q,i)=>`<i data-i="${i}"></i>`).join('')}</div><div class="qz-card card"></div></div>`;
     const dots=$$('.qz-dots i',scr),card=$('.qz-card',scr);
     /* move freely: Back to the previous question, Do later to skip and come back at the end, or tap a dot */
-    const st=new Array(qs.length),pick=new Array(qs.length);let i=0,navR=null;
+    const st=new Array(qs.length),pick=new Array(qs.length),shownQ=new Array(qs.length);let i=0,navR=null;
     scr.querySelector('.qz').insertAdjacentHTML('beforeend',`<div class="qz-nav"><button class="btn ghost sm" id="qzBack">‹ Back</button><button class="btn ghost sm" id="qzLater">Do later ›</button></div>`);
     const bBack=$('#qzBack',scr),bLater=$('#qzLater',scr);
     const nav=a=>{if(navR){const r=navR;navR=null;r({nav:a});}};
     bBack.onclick=()=>nav('back');bLater.onclick=()=>nav('later');
     dots.forEach((d,k)=>{d.style.cursor='pointer';d.onclick=()=>nav({to:k});});
-    card.addEventListener('click',e=>{const o=e.target.closest('.qz-opt');if(o&&pick[i]==null&&st[i]==null)pick[i]=+o.dataset.i;},true);
     const left=()=>st.findIndex(x=>x==null);
     const after=k=>{for(let j=k+1;j<qs.length;j++)if(st[j]==null)return j;return left();};
     while(left()>=0){
@@ -2375,7 +2474,7 @@ function runQuiz(qs,mode,n,df,opt={}){
       const head=`<div class="qz-n">Question <b>${i+1}</b> / ${qs.length}</div>`;
       if(st[i]!=null){/* already answered: show it read-only */
         const q=qs[i];bLater.textContent='Next ›';
-        card.innerHTML=`${head}<div class="qz-q">${qHTML(q)}</div><div class="qz-opts">${q.o?q.o.map((o,k)=>`<button class="qz-opt ${k===q.a?'right':k===pick[i]?'wrong':''}" disabled><span class="l">${'ABCD'[k]||''}</span><span>${o}</span></button>`).join(''):`<p>Answer: <b>${q.ans} ${q.unit||''}</b></p>`}</div><p class="small muted">${st[i]?'✓ You got this right.':'✗ You got this wrong.'} ${q.e||''}</p>`;
+        card.innerHTML=`${head}<div class="qz-q">${qHTML(q)}</div><div class="qz-opts">${q.o?q.o.map((o,k)=>`<button class="qz-opt ${k===q.a?'right':k===pick[i]?'wrong':''}" disabled><span class="l">${'ABCD'[k]||''}</span><span>${o}</span></button>`).join(''):`<p>Answer: <b>${q.ans} ${q.unit||''}</b></p>`}</div><p class="small muted">${st[i]?'✓ You got this right.':shownQ[i]?'👀 You looked at the answer – it is in your Wrong Tab.':'✗ You got this wrong.'} ${q.e||''}</p>`;
         const r=await new Promise(res=>navR=res);bLater.textContent='Do later ›';
         i=r.nav==='back'?Math.max(0,i-1):r.nav&&r.nav.to!=null?r.nav.to:(i+1<qs.length?i+1:after(i));continue;}
       qStart=performance.now();running=true;bLater.style.visibility='visible';
@@ -2383,7 +2482,7 @@ function runQuiz(qs,mode,n,df,opt={}){
       const t=performance.now()-qStart;running=false;spent+=t;times[i]=(times[i]||0)+t;
       if(r.nav){if(r.nav==='later'){dots[i].classList.add('later');toast('Saved for later – it will come back at the end');}
         i=r.nav==='back'?Math.max(0,i-1):r.nav.to!=null?r.nav.to:after(i);continue;}
-      const ok=r.ok;st[i]=ok;res[i]=ok;dots[i].classList.remove('later');
+      const ok=r.ok;st[i]=ok;res[i]=ok;pick[i]=card.dataset.pick!==''&&card.dataset.pick!=null?+card.dataset.pick:null;shownQ[i]=card.dataset.shown==='1';delete card.dataset.pick;delete card.dataset.shown;dots[i].classList.remove('later');
       dots[i].classList.add(ok?'c':'w');
       if(ok){score++;streak++;best=Math.max(best,streak);const gain=10+(streak>=3?5:0);pts+=gain;addScore(gain,title+(streak>=3?' (streak bonus)':''));floatPts($('.qz-opt.right',card),'+'+gain);
         if([3,5,10,15,20].includes(streak))toast(`🔥 ${streak} in a row!${streak>=3?' Bonus +5 per answer':''}`);}
@@ -5235,6 +5334,8 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'6.5',items:['Battery saver: the site now notices when your phone or iPad is saving battery. On Auto it switches to Lite by itself; on Full it asks you first. Full comes back when saver is off.','A brighter, more colourful light mode – every subject has its own colours.','Fixed the engines diagram on iPad, and fixed crowded text on phones with larger system fonts.','There are Easter eggs hidden around the site now. Happy hunting.']},
+ {v:'6.4.1',items:['Tapping an option now only selects it – press Check answer to lock it in, so an accidental tap never counts.','Stuck? Show answer reveals it with the explanation and puts the question in your Wrong Tab to try again later.']},
  {v:'6.4',items:['New engine, Radar: answer an easy question right and fast for fast-answer points. Answer a long, hard one faster than it can be read and Radar calls it too fast to be true – a guess or outside help – and Sage brings it back.','Radar also checks every test and lists the answers that came too fast.','Meet the engines: About this site now shows how they work together, and each one introduces itself when you tap it.','Faster and smoother: the background no longer moves, so phones redraw far less, and saving is batched.','A cleaner, sharper light mode, and all tabs now fit on small phones.']},
  {v:'6.3',items:['New Tests tab: Make my paper, Paper from my weaknesses, and all your results in one place.','Paper from my weaknesses: the exact questions you got wrong, skipped or were slow and unsure on, plus similar questions on the same topics.','New Practice: your stats at a glance, a practice set built for you, and Smart practice, Any 10, Easy, Medium, Hard and Revise now for every chapter.','Choose your own set: number of questions, level, new or solved ones, and a topics drop-down. Search any chapter or topic.','The site now has named engines – Sage, Echo, Forge, Sentinel and more. See About this site.']},
  {v:'6.2.1',items:['Sound, reminders, theme and your name now stay as you set them after an update, after Reset progress, and if the phone clears the site’s storage.','The reminder question is no longer asked again once you have answered it on this device.','Faster start-up: the site opens about twice as fast, and smoother on older phones.']},
@@ -12095,7 +12196,7 @@ function openSettings(){App.push(scr=>{
     <div class="as-row"><div><b>Your name</b><small>${S.name?`Greetings say “${greeting()}”. Shown on your tickets and passport.`:'Add your name for greetings, tickets and your passport.'}</small></div><button class="btn ghost sm" id="stName">${S.name?'Change':'Add'}</button></div></div>
   <div class="card stg"><h3><i>🎨</i>Appearance</h3>
     <div class="as-row col"><div><b>Theme</b><small>Dark is easier on the eyes at night.</small></div><div class="stTheme"></div></div>
-    <div class="as-row col"><div><b>Visual effects</b><small>Full adds the moving background and 3D lighting. Lite keeps older or slower phones smooth. Auto picks for you${FX.lite?' – this device is using Lite':''}.</small></div><div class="stFx"></div></div></div>
+    <div class="as-row col"><div><b>Visual effects</b><small>Full adds the moving background and 3D lighting. Lite keeps older or slower phones smooth. Auto picks for you and switches to Lite when battery saver is on${FX.lite?' – this device is using Lite':''}.</small></div><div class="stFx"></div></div></div>
   ${appSettingsHTML().replace('<h3>App</h3>','<h3><i>🔔</i>Reminders &amp; feel</h3>')}
   <div class="card stg"><h3><i>📱</i>About this app</h3>
     <div class="as-row"><div><b>Version ${ver} <span class="latest">(latest version)</span></b><small>Updates install by themselves in the background.</small></div><button class="btn ghost sm" id="stVer">What’s new</button></div>
@@ -12416,7 +12517,7 @@ function radarJudge(q,secs){if(!q||secs==null)return {};
 /* every practice answer anywhere on the site goes through askMCQ */
 {const _ask=askMCQ;askMCQ=function(el,item){const t0=performance.now();const p=_ask.apply(this,arguments);
   try{p.then(ok=>{try{const secs=(performance.now()-t0)/1000;qaNote(item,ok,secs);radarSay(el,item,ok,secs);save();}catch(e){}});}catch(e){}return p;};}
-function radarSay(el,q,ok,secs){const J=radarJudge(q,secs);let msg='',cls='';
+function radarSay(el,q,ok,secs){if(el&&el.dataset&&el.dataset.shown==='1')return;const J=radarJudge(q,secs);let msg='',cls='';
   if(J.tooFast){const r=S.qa[q.id];if(r)r[6]=(r[6]||0)+1;
     msg=ok?`<b>Too fast to be true?</b> ${secs.toFixed(1)} s for a question that takes about ${Math.round(J.read)} s just to read. A guess or outside help – Sage will bring this one back.`
           :`<b>Rushed.</b> ${secs.toFixed(1)} s is less than half the time to read it. Read the whole question and every option.`;cls='rd-warn';}
@@ -12649,7 +12750,7 @@ const ENG=[
  {n:'Arcade',c:'#D2457C',role:'Runs the games',g:'<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="17.8" cy="13.8" r=".9" fill="currentColor"/>',
   say:['Player one, ready? I’m Arcade.','Sorting, matching and speed rounds – 3, 2, 1, Go!','Learning that feels like playing.']},
  {n:'Pulse',c:'#E2556B',role:'Sound, touch and motion',g:'<path d="M2 12h4l2.5-6 4 12 2.5-6H22"/>',
-  say:['Feel that? That’s me, Pulse.','A soft bell when you’re right, a low tone when you’re not, a tiny buzz on every tap.','On slower phones I turn the effects down so everything stays smooth.']},
+  say:['Feel that? That’s me, Pulse.','A soft bell when you’re right, a low tone when you’re not, a tiny buzz on every tap.','On slower phones I turn the effects down so everything stays smooth.','And when battery saver is on, I switch to Lite – or ask you first if you chose Full.']},
  {n:'Vault',c:'#B7892F',role:'Saves everything',g:'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M12 9v1M12 15v1M8.5 12.5h1M14.5 12.5h1"/>',
   say:['Vault. Nothing gets lost with me.','I save your progress the moment it changes and keep a backup copy.','Bad internet? I hold everything and sync when you’re back.']},
  {n:'Herald',c:'#3FAE73',role:'Reminders',g:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
@@ -12663,6 +12764,13 @@ function enginesHTML(){
   const step=(n,txt)=>{const e=engBy(n);return `<button class="el-st" data-eng="${n}" style="--ec:${e.c}">${engGlyph(e)}<span><b>${n}</b><small>${txt}</small></span></button>`;};
   return `<div class="card eng-card"><h2>The engines behind it</h2>
    <p class="muted small">Fifteen small engines run the site – all on your own phone or iPad, so your answers never leave your device. Tap one to meet it.</p>
+   <div class="eng-snake" aria-label="How the engines work together">
+     <div class="es-you">You answer</div><i class="el-ar es-a1"></i>${step('Tempo','times it').replace('el-st','el-st es-t')}<i class="el-ar es-a2"></i>${step('Radar','judges the speed').replace('el-st','el-st es-r')}
+     <i class="el-ar el-down es-d1"></i>
+     ${step('Forge','builds your paper').replace('el-st','el-st es-f')}<i class="el-ar el-left es-a4"></i>${step('Echo','finds similar ones').replace('el-st','el-st es-e')}<i class="el-ar el-left es-a3"></i>${step('Sage','learns from it').replace('el-st','el-st es-s')}
+     <i class="el-ar el-down es-d2"></i>
+     ${step('Sentinel','runs the exam').replace('el-st','el-st es-x')}<i class="el-ar es-a5"></i><div class="es-back">every result goes back to Sage</div>${step('Vault','saves it all').replace('el-st','el-st es-v')}
+   </div>
    <div class="eng-loop" aria-label="How the engines work together">
      <div class="el-row"><div class="el-you">You answer</div><i class="el-ar"></i>${step('Tempo','times it')}<i class="el-ar"></i>${step('Radar','judges the speed')}</div>
      <i class="el-ar el-down"></i>
@@ -12705,6 +12813,7 @@ function engMeet(name){
       let c=0;txt.textContent='';const tick=()=>{if(!alive)return;c+=2;txt.textContent=s.slice(0,c);if(c<s.length)timer=setTimeout(tick,26);else{bot.classList.remove('talk');line++;timer=setTimeout(say,1300+s.length*12);}};tick();};
     txt.onclick=()=>{clearTimeout(timer);if(line<e.say.length){txt.textContent=e.say[line];line++;bot.classList.remove('talk');timer=setTimeout(say,700);}};
     say();};
+  d._hush=()=>{clearTimeout(timer);const b=$('.ex-bot',d);b&&b.classList.remove('talk');};
   d.onclick=ev=>{if(ev.target===d)close();};
   document.addEventListener('keydown',function k(ev){if(!d.isConnected){document.removeEventListener('keydown',k);return;}if(ev.key==='Escape')close();if(ev.key==='ArrowRight')show(i+1);if(ev.key==='ArrowLeft')show(i-1);});
   show(i);}
@@ -12712,6 +12821,73 @@ function engMeet(name){
 /* replace the plain list on the About page with the interactive version */
 {const _ra=renderAbout;renderAbout=function(scr){_ra.apply(this,arguments);const old=scr.querySelector('.eng-old');if(!old)return;
   const n=h(enginesHTML());old.replaceWith(n);n.addEventListener('click',ev=>{const b=ev.target.closest('[data-eng]');if(b)engMeet(b.dataset.eng);});};}
+
+/* =================== v6.5: battery saver → Lite, and Easter eggs =================== */
+
+/* ---------- battery saver ----------
+   No browser tells a website "battery saver is on", so the site watches for its signs, quietly,
+   every 8 seconds while the screen is visible:
+   - iPhone/iPad Low Power Mode and many Android saver modes cap animation to 30 frames a second;
+   - on Android Chrome, battery at or below 20% and not charging (when saver usually starts).
+   Two readings in a row are needed, so one busy moment never flips it. */
+const Saver={on:false,hist:[],asked:false,busy:false,
+  fps(){return new Promise(r=>{let n=0,t0=0;const ds=[];const f=t=>{if(t0)ds.push(t-t0);t0=t;if(++n<28)requestAnimationFrame(f);else{ds.sort((a,b)=>a-b);r(ds[Math.floor(ds.length/2)]||16);}};requestAnimationFrame(f);});},
+  async low(){try{if(navigator.getBattery){const b=await navigator.getBattery();if(!this.bHook){this.bHook=1;b.addEventListener('chargingchange',()=>this.check());b.addEventListener('levelchange',()=>this.check());}return !b.charging&&b.level<=.2;}}catch(e){}return false;},
+  async check(){if(this.busy||document.visibilityState!=='visible')return;this.busy=true;
+    try{const [ms,low]=await Promise.all([this.fps(),this.low()]);
+      this.hist.push(ms>=26);this.hist=this.hist.slice(-3);const two=this.hist.slice(-2);
+      let on=this.on;if(low||(two.length===2&&two.every(Boolean)))on=true;else if(!low&&two.length===2&&two.every(x=>!x))on=false;
+      if(on!==this.on){this.on=on;this.changed();}}finally{this.busy=false;}},
+  changed(){const pref=S.fx||'auto';
+    if(this.on){
+      if(pref==='auto'){if(!FX.lite){FX.set(true);toast('Battery saver is on – effects switched to Lite');}}
+      else if(pref==='full'&&!this.asked)this.ask();}
+    else{
+      if(S.fxBySaver){S.fx=S.fxPrev||'full';delete S.fxBySaver;delete S.fxPrev;save();FX.init();toast('Battery saver is off – Full effects are back');}
+      else if(pref==='auto'){const was=FX.lite;FX.init();if(was&&!FX.lite)toast('Battery saver is off – Full effects are back');}
+      this.asked=false;}},
+  ask(){if(document.getElementById('cbt')||document.getElementById('svp'))return;/* never during an exam */
+    this.asked=true;const d=h(`<div id="svp" role="dialog" aria-label="Battery saver"><div class="svp-in">
+      <div class="svp-ic" aria-hidden="true"><i></i></div>
+      <div class="svp-t"><b>Battery saver is on</b><span>Switch to Lite effects? It saves battery and keeps everything smooth. Full comes back when saver is off.</span></div>
+      <div class="svp-b"><button class="btn ghost sm" data-a="no">Not now</button><button class="btn sm" data-a="yes">Switch to Lite</button></div></div></div>`);
+    document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
+    const close=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),250);};
+    d.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='yes'){S.fxPrev=S.fx||'full';S.fx='lite';S.fxBySaver=1;save();FX.init();toast('Lite effects on');}close();};
+    setTimeout(()=>{if(d.isConnected)close();},20000);}};
+/* Auto also respects battery saver */
+{const _i=FX.init.bind(FX);FX.init=function(){_i();if((S.fx||'auto')==='auto'&&Saver.on)this.set(true);};}
+setTimeout(()=>Saver.check(),2500);setInterval(()=>Saver.check(),8000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(()=>Saver.check(),900);});
+
+/* ---------- Easter eggs ---------- */
+const EGGS=[['logo','Tap the logo seven times'],['night','Open the site after midnight'],['hide','Search for an engine by name'],['poke','Poke an engine five times'],['frog','Get ten right in a row'],['42','Ask the search box the big question']];
+function eggFound(id,msg){S.eggs=S.eggs||{};const first=!S.eggs[id];S.eggs[id]=Date.now();save();
+  const n=Object.keys(S.eggs).length;if(first){toast(`🥚 ${msg} – Easter egg ${n} of ${EGGS.length} found`);try{confetti(30);}catch(e){}}else if(msg)toast(msg);}
+/* 1. the logo */
+{let taps=[];document.addEventListener('click',e=>{if(!e.target.closest('#mk'))return;const t=Date.now();taps=taps.filter(x=>t-x<3500);taps.push(t);
+  if(taps.length>=7){taps=[];const mk=document.getElementById('mk');mk&&mk.animate([{transform:'rotate(0)'},{transform:'rotate(720deg) scale(1.3)'},{transform:'rotate(720deg)'}],{duration:1100,easing:'cubic-bezier(.3,.9,.3,1)'});eggFound('logo','Secret lab unlocked 🔬');}},true);}
+/* 2. the night owl */
+{const _r=App.render.bind(App);App.render=function(){const r=_r.apply(this,arguments);try{const hr=new Date().getHours();
+  if(this.tab==='home'&&hr<4){const p=[...document.querySelectorAll('#main .ph p')].find(x=>x.textContent==='What are we revising today?');
+    if(p){p.innerHTML='Night owl 🦉 Sage says sleep is revision too – but one quick set won’t hurt.';if(!(S.eggs||{}).night)setTimeout(()=>eggFound('night','You found the night owl'),600);}}}catch(e){}return r;};}
+/* 3 and 6. the search box */
+document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('pv-search'))return;const v=t.value.trim().toLowerCase();
+  if(v==='42'){eggFound('42','42 – the answer to life, the universe and everything. NEET still has 180 questions.');return;}
+  const en=typeof ENG!=='undefined'&&ENG.find(x=>x.n.toLowerCase()===v);if(en){t.blur();eggFound('hide',`You found ${en.n} hiding in the search box`);setTimeout(()=>engMeet(en.n),500);}});
+/* 4. poking an engine */
+{let pokes=0,last=0;document.addEventListener('click',e=>{const bot=e.target.closest('.ex-bot');if(!bot)return;const t=Date.now();pokes=t-last<1500?pokes+1:1;last=t;
+  bot.animate([{transform:'scale(1)'},{transform:'scale(1.12,.88)'},{transform:'scale(1)'}],{duration:220});
+  if(pokes>=5){pokes=0;bot.animate([{transform:'rotate(0)'},{transform:'rotate(-20deg)'},{transform:'rotate(380deg)'},{transform:'rotate(360deg)'}],{duration:900});
+    const ex=document.getElementById('engx');ex&&ex._hush&&ex._hush();const tx=document.querySelector('#engx .ex-txt');if(tx)tx.textContent='Okay, okay – I’m awake! 😵‍💫 Stop poking me and go practise.';eggFound('poke','Dizzy engine');}});}
+/* 5. ten right in a row: a frog hops across */
+{let run=0;const _ask=askMCQ;askMCQ=function(el){const p=_ask.apply(this,arguments);p.then(ok=>{if(el&&el.dataset&&el.dataset.shown==='1')ok=false;run=ok?run+1:0;if(run===10){frogHop();eggFound('frog','Ten in a row – Rana tigrina approves');}}).catch(()=>{});return p;};}
+function frogHop(){if(FX.lite)return;const f=h(`<div class="egg-frog" aria-hidden="true"><svg viewBox="0 0 64 48" width="64" height="48"><ellipse cx="32" cy="32" rx="22" ry="13" fill="#3FAE73"/><circle cx="21" cy="17" r="7" fill="#3FAE73"/><circle cx="43" cy="17" r="7" fill="#3FAE73"/><circle cx="21" cy="16" r="3.6" fill="#fff"/><circle cx="43" cy="16" r="3.6" fill="#fff"/><circle cx="22" cy="16.5" r="1.8" fill="#142027"/><circle cx="44" cy="16.5" r="1.8" fill="#142027"/><path d="M24 34q8 6 16 0" stroke="#142027" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M10 40q-6 6 2 6M54 40q6 6-2 6" stroke="#1E7B4F" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>`);
+  document.body.appendChild(f);const W=innerWidth+80,hops=6,ks=[];for(let i=0;i<=hops*2;i++){const x=-80+W*i/(hops*2);ks.push({transform:`translate(${x}px,${i%2?-70:0}px)`});}
+  f.animate(ks,{duration:2600,easing:'linear'}).onfinish=()=>f.remove();}
+/* the About page shows how many have been found */
+{const _ra=renderAbout;renderAbout=function(scr){_ra.apply(this,arguments);try{const card=scr.querySelector('.eng-card');if(!card)return;const got=EGGS.filter(([id])=>(S.eggs||{})[id]);
+  card.insertAdjacentHTML('beforeend',`<div class="egg-row"><span class="egg-ic" aria-hidden="true">🥚</span><div><b>Easter eggs found: ${got.length} of ${EGGS.length}</b><small>${got.length?got.map(([id,t])=>t).join(' · ')+' – ':''}${got.length<EGGS.length?'the rest are hiding somewhere. Keep exploring.':'You found them all. Legend.'}</small></div></div>`);}catch(e){}};}
 
 
 Object.keys(LESSONS).forEach(c=>LESSONS[c].sort((a,b)=>a.n-b.n));buildFlash();Store.loadLocal();if(renumberSeats())Store.save();App.init();Store.initRemote();setTimeout(checkDraft,900);
