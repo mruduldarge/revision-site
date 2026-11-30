@@ -1792,6 +1792,88 @@ svg .akln{stroke:var(--d-lead);stroke-width:1.8}
 .egg-frog{position:fixed;left:0;bottom:calc(80px + env(safe-area-inset-bottom));z-index:95;pointer-events:none}
 .egg-row{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line)}
 .egg-ic{font-size:1.6rem}.egg-row div{display:flex;flex-direction:column}.egg-row small{color:var(--ink3)}
+/* ===== v6.6 flashcards ===== */
+.fc-mix{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.fc-mix span{font-size:.8rem;padding:3px 9px;border-radius:999px;background:var(--card2);color:var(--ink2)}
+.fc-due{color:var(--yel);font-weight:700}
+.fc-found{margin:-6px 0 14px}
+.fcard3 .fc-lab{opacity:.85;font-weight:700;letter-spacing:.01em}
+.fcard3 h2.fq{font-size:1.08rem;line-height:1.4;font-weight:700;text-align:center;padding:0 6px}
+.fcard3 .fk-part{background:linear-gradient(150deg,#2156C4,#5A8BEA)!important}
+.fcard3 .fk-qa{background:linear-gradient(150deg,#7B3FC6,#B48CF2)!important}
+.fq-e{font-size:.9rem;opacity:.85}
+/* ===== v6.6 Viva ===== */
+.vv-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.vv-mode{position:relative;border-radius:20px;padding:18px;color:#fff;overflow:hidden;display:flex;flex-direction:column;gap:6px;min-height:190px}
+.vv-mode h2{margin:4px 0 0;font-size:1.35rem;color:#fff}.vv-mode p{margin:0;opacity:.92;font-size:.92rem;flex:1}
+.vv-mode .btn{align-self:flex-start;background:#fff;color:#1b1030;box-shadow:none}
+.vv-p{background:linear-gradient(140deg,#5B2BA6,#9A6CF0)}.vv-t{background:linear-gradient(140deg,#B5223F,#E06A3A)}
+.vv-mode::after{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.vv-badge{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.vv-badge .eg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vv-clock{border-radius:50%;border:3px solid #fff;font-weight:800}
+.vv-voice{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:14px;cursor:pointer}
+.vv-voice input{position:absolute;opacity:0;width:1px;height:1px}
+.vv-sw{width:44px;height:26px;border-radius:999px;background:var(--card2);border:1px solid var(--line);position:relative;flex:none;transition:background .2s}
+.vv-sw::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ink3);transition:transform .2s,background .2s}
+.vv-voice input:checked+.vv-sw{background:#7B3FC6}.vv-voice input:checked+.vv-sw::after{transform:translateX(18px);background:#fff}
+.vv-voice input:focus-visible+.vv-sw{outline:2px solid var(--acc);outline-offset:2px}
+.vv-voice span:last-child{display:flex;flex-direction:column}.vv-voice small{color:var(--ink3)}
+.vr{max-width:760px;margin:0 auto}
+.vr-top{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.vr-dots{flex:1;display:flex;gap:5px}.vr-dots i{flex:1;height:6px;border-radius:6px;background:var(--card2)}
+.vr-dots i.cur{background:#9A6CF0}.vr-dots i.g{background:var(--ok)}.vr-dots i.m{background:var(--yel)}.vr-dots i.b{background:var(--bad)}
+.vr-sc{font-weight:800;font-size:1.2rem}.vr-sc small{color:var(--ink3);font-weight:600;font-size:.85rem}
+.vr-stage{position:relative;display:flex;align-items:flex-end;gap:12px;padding:16px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,#7B3FC6 22%,var(--card)),var(--card) 70%);border:1px solid var(--line);margin-bottom:14px}
+.vr-test .vr-stage{background:linear-gradient(160deg,color-mix(in srgb,#D23F55 20%,var(--card)),var(--card) 70%)}
+.vr-bot{flex:none;width:96px}.vr-bot .ex-svg{width:96px;height:104px}
+.vr-bot.talk .ex-mouth{animation:exTalk .18s ease-in-out infinite alternate}
+.vr-bot[data-mood="happy"] .ex-mouth{transform:scale(1.6,1.4)}.vr-bot[data-mood="sad"] .vr-brow{transform:rotate(8deg);transform-origin:60px 38px}
+.vr-bot[data-mood="happy"] .ex-body{animation:exHop .5s ease 2}
+@keyframes exHop{50%{transform:translateY(-10px)}}
+.vr-bubble{position:relative;flex:1;background:var(--card);border-radius:18px;padding:12px 44px 14px 14px;margin-bottom:26px;border:1px solid var(--line);min-height:96px}
+.vr-bubble::before{content:'';position:absolute;left:-10px;bottom:20px;border:9px solid transparent;border-right:11px solid var(--card);border-left:none}
+.vr-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem;color:var(--ink3);font-weight:700;margin-bottom:4px}
+.vr-tp{padding:1px 8px;border-radius:999px;background:var(--card2)}.vr-tough{padding:1px 8px;border-radius:999px;background:var(--badbg);color:var(--bad)}
+.vr-q{margin:0;font-family:var(--head);font-size:1.18rem;font-weight:700;line-height:1.4}
+.vr-spk{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--ink2)}
+.vr-spk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vr-timer{position:absolute;right:14px;bottom:10px;width:44px;height:44px}
+.vr-timer svg{width:44px;height:44px;transform:rotate(-90deg)}
+.vr-timer circle{fill:none;stroke-width:4}.vr-timer .t0{stroke:var(--card2)}.vr-timer .t1{stroke:#9A6CF0;stroke-dasharray:119.4;stroke-dashoffset:0;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.vr-test .vr-timer .t1{stroke:var(--bad)}.vr-timer.low{animation:vrPulse 1s infinite}
+@keyframes vrPulse{50%{transform:scale(1.08)}}
+.vr-timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:.85rem}
+.vr-end .vr-bubble{min-height:0}
+.vr-ans,.vr-model,.vr-mine,.vr-kp,.vr-fu,.vr-res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.vr-tip{margin:0 0 10px;color:var(--ink2)}
+.vr-write summary{cursor:pointer;color:var(--acc);font-weight:700;font-size:.9rem}
+.vr-write textarea{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;padding:10px;resize:vertical}
+.vr-hint{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--yel) 16%,var(--card))}
+.vr-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+.vr-up{text-align:center;font-weight:800;color:var(--bad);margin-bottom:10px}
+.vr-mh{font-size:.76rem;font-weight:800;letter-spacing:.03em;color:var(--ink3);margin-bottom:6px}
+.vr-model{border-left:4px solid var(--ok)}.vr-model p{margin:0;line-height:1.55}
+.vr-mine p{margin:0;color:var(--ink2);white-space:pre-wrap}
+.vr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.vr-chip{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);text-align:left;font-weight:600;font-size:.92rem;transition:background .15s,border-color .15s,transform .1s}
+.vr-chip:active{transform:scale(.97)}
+.vr-ck{width:18px;height:18px;border-radius:6px;border:2px solid var(--ink3);flex:none;position:relative}
+.vr-chip.on{background:var(--okbg);border-color:var(--ok)}.vr-chip.on .vr-ck{background:var(--ok);border-color:var(--ok)}
+.vr-chip.on .vr-ck::after{content:'';position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.vr-quick{display:flex;gap:8px;margin-top:10px}
+.vr-fu{border-left:4px solid #9A6CF0}.vr-fq{margin:0 0 8px;font-weight:700}.vr-fa{margin:0;color:var(--ink2)}
+.vr-res{text-align:center}
+.vr-grade{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:150px;height:150px;border-radius:50%;border:6px double currentColor;transform:rotate(-8deg);margin:6px auto 14px;color:#9A6CF0}
+.vr-grade b{font-size:2.6rem;line-height:1}.vr-grade small{font-size:1rem}.vr-grade span{font-weight:800;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em}
+.vr-grade.g-distinction{color:var(--ok)}.vr-grade.g-first{color:#2156C4}.vr-grade.g-pass{color:var(--yel)}.vr-grade.g-another{color:var(--bad)}
+.vr-list{text-align:left;display:flex;flex-direction:column;gap:8px}
+.vr-li{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center;font-size:.86rem}.vr-lq{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vr-li .pv-bar{margin:0}
+@media (max-width:600px){.vv-modes{grid-template-columns:1fr}.vv-mode{min-height:0}
+ .vr-stage{flex-direction:column;align-items:center;padding:12px}.vr-bubble{margin-bottom:0;width:100%;padding-right:40px}.vr-bubble::before{left:50%;top:-10px;bottom:auto;border:9px solid transparent;border-bottom:11px solid var(--card);border-top:none;transform:translateX(-50%)}
+ .vr-bot{width:78px}.vr-bot .ex-svg{width:78px;height:84px}.vr-timer{top:12px;right:12px;bottom:auto}.vr-q{font-size:1.06rem}}
+:root:not([data-theme="dark"]) .vv-mode{box-shadow:0 14px 30px -18px rgba(60,20,90,.6)}
+.vr:not(.vr-test) .vr-timer{display:none}
 </style></head>
 <body>
 <header id="top"><button id="backBtn" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="logo"><span class="mk is-logo" id="mk"><svg class="mdlogo mk-c" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="md-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2D33"/><stop offset="1" stop-color="#0D191B"/></linearGradient><linearGradient id="md-tri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4CC98A"/><stop offset=".5" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><linearGradient id="md-tri2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4CC98A"/><stop offset=".55" stop-color="#B48CF2"/><stop offset="1" stop-color="#7EA8FF"/></linearGradient><radialGradient id="md-glow" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#4CC98A" stop-opacity=".28"/><stop offset="1" stop-color="#4CC98A" stop-opacity="0"/></radialGradient><clipPath id="md-front"><rect x="0" y="50" width="100" height="50"/></clipPath></defs><rect width="100" height="100" rx="24" fill="url(#md-t)"/><rect width="100" height="100" rx="24" fill="url(#md-glow)"/><rect x="1.5" y="1.5" width="97" height="97" rx="23" fill="none" stroke="rgba(76,201,138,.55)" stroke-width="2"/><g transform="translate(10.76 65.14) scale(0.058 -0.058)" fill="#E6EFEC" ><path transform="translate(0 0)" d="M40 0V660H283L418 191H420L552 660H782V0H632V497H630L481 0H339L192 497H190V0Z"/><path transform="translate(792 0)" d="M114 0V135H285Q323 135 355.5 151.0Q388 167 408.0 208.5Q428 250 428 328Q428 384 417.0 422.0Q406 460 385.5 482.5Q365 505 335.5 515.0Q306 525 268 525H114V660H261Q378 660 452.0 621.0Q526 582 561.0 509.5Q596 437 596 336Q596 258 578.5 201.0Q561 144 530.0 105.0Q499 66 460.0 43.0Q421 20 377.0 10.0Q333 0 290 0ZM40 0V660H202V0Z"/></g><rect x="21.50" y="70" width="17.00" height="5" rx="2.5" fill="#4CC98A"/><rect x="41.50" y="70" width="17.00" height="5" rx="2.5" fill="#B48CF2"/><rect x="61.50" y="70" width="17.00" height="5" rx="2.5" fill="#7EA8FF"/></svg></span><span class="t" id="ttl">Class 11 Revision</span></div><button class="subjbtn hidden" id="subjBtn" aria-label="Switch subject"></button><span id="syncDot" class="hidden small muted" title="Synced">Synced</span><button class="netpill hidden" id="netPill" aria-live="polite"></button><button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode"></button></header>
@@ -1835,7 +1917,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 /* Version rule (set by Mrudul): 1.0 = first release (Ch 5, 6). Each new chapter adds 1 to the middle number
    and resets the bug-fix count; each bug fix adds 1 to the last number. e.g. 1.1 → 1.1.1 … 1.1.5 → (new chapter) 1.2
    History: 1.0 – Ch 5 & 6 · 1.1 – Ch 1 The Living World */
-const APP_VERSION='6.5'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
+const APP_VERSION='6.6'; /* Chapter.Feature.Fix – see rule and history in CHANGELOG (about.js). One user message = one step. */
 const LESSONS={1:[],5:[],6:[]};
 const allLessons=()=>Object.values(LESSONS).flat();
 const DIAGRAMS={};
@@ -1906,7 +1988,7 @@ function showVersion(){const c=CHANGELOG.find(x=>x.v===APP_VERSION)||CHANGELOG[0
 function confirmBox(title,msg,okText='Yes'){return new Promise(res=>{const m=$('#modal');m.innerHTML=`<div class="box"><h2>${title}</h2><p class="muted">${msg}</p><div class="row mt"><button class="btn ghost" data-r="0" style="flex:1">Cancel</button><button class="btn bad" data-r="1" style="flex:1">${okText}</button></div></div>`;m.classList.add('on');
   m.onclick=e=>{const b=e.target.closest('[data-r]');if(b||e.target===m){m.classList.remove('on');res(b?b.dataset.r==='1':false);}};});}
 function addScore(n,why){S.score=(S.score||0)+n;S.pointLog=S.pointLog||[];const top=App.stack[App.stack.length-1];
-  const where=why||(top?top.title:({home:'Home',learn:'Learn',practice:'Practice',tests:'Tests',games:'Games',wrong:'Wrong Tab',progress:'Progress'}[App.tab]||'Revision'));
+  const where=why||(top?top.title:({home:'Home',learn:'Learn',practice:'Practice',tests:'Tests',viva:'Viva',games:'Games',wrong:'Wrong Tab',progress:'Progress'}[App.tab]||'Revision'));
   const L=S.pointLog[0];if(L&&L.why===where&&Date.now()-L.t<10*60000){L.n+=n;L.k=(L.k||1)+1;L.t=Date.now();}else S.pointLog.unshift({t:Date.now(),n,why:where,k:1});
   S.pointLog=S.pointLog.slice(0,400);save();}
 
@@ -1930,6 +2012,7 @@ const IC={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',swap:'<path d="M7 4L3 8l4 4
  learn:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7.5h6"/>',
  practice:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/>',
  tests:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12.5l2 2 4-4.5M9 18h6"/>',
+ viva:'<path d="M12 3a3.5 3.5 0 0 1 3.5 3.5v4a3.5 3.5 0 0 1-7 0v-4A3.5 3.5 0 0 1 12 3z"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M8.5 21h7"/>',
  games:'<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="17.8" cy="13.8" r=".9"/>',
  wrong:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/><path d="M10 10l4 4M14 10l-4 4"/>',
  progress:'<path d="M5 20V11M11 20V5M17 20v-6"/><path d="M3 20h18"/>',
@@ -1982,7 +2065,7 @@ function revealOnScroll(root){if(!('IntersectionObserver' in window))return;cons
   els.forEach(e=>{e.classList.add('rv');io.observe(e);});}
 
 /* ---------- shell / router ---------- */
-const TABS=[['home','Home'],['learn','Learn'],['practice','Practice'],['tests','Tests'],['games','Games'],['wrong','Wrong Tab'],['progress','Progress']];
+const TABS=[['home','Home'],['learn','Learn'],['practice','Practice'],['tests','Tests'],['viva','Viva'],['games','Games'],['wrong','Wrong Tab'],['progress','Progress']];
 const App={tab:'home',stack:[],subj:null,learnCh:5,
   init(){
     const tabs=$('#tabs');
@@ -2011,8 +2094,8 @@ const App={tab:'home',stack:[],subj:null,learnCh:5,
      bb.setAttribute('aria-label',homeMode?'Home – choose a subject':'Back');}
     const S0=SUBJECTS.find(s=>s.id===subj);{const mk=$('#mk'),sym=(top&&top.opts.ch)?S0.sym:null;mk.classList.toggle('is-logo',!sym);if(sym)mk.textContent=sym;else if(!mk.querySelector('.mdlogo'))mk.innerHTML=MD_LOGO;}
     if(top){$('#ttl').textContent=top.title;top.fn(scr);animateScreen(scr);}
-    else{$('#ttl').textContent={home:'Class 11 Revision',learn:'Learn',practice:'Practice',tests:'Tests',games:'Games',wrong:'Wrong Tab',progress:'Progress'}[this.tab];
-      ({home:renderHome,learn:renderLearn,practice:renderPractice,tests:renderTests,games:renderGames,wrong:renderWrong,progress:renderProgress})[this.tab](scr);
+    else{$('#ttl').textContent={home:'Class 11 Revision',learn:'Learn',practice:'Practice',tests:'Tests',viva:'Viva',games:'Games',wrong:'Wrong Tab',progress:'Progress'}[this.tab];
+      ({home:renderHome,learn:renderLearn,practice:renderPractice,tests:renderTests,viva:renderViva,games:renderGames,wrong:renderWrong,progress:renderProgress})[this.tab](scr);
       animateScreen(scr);if(this.tab==='home')scr.insertAdjacentHTML('beforeend',`<footer class="foot">${App.subj?'':'<button class="ablink">About this site</button><br>'}<button class="verlink" type="button">Version ${APP_VERSION} <span class="latest">(latest version)</span></button><br>© ${new Date().getFullYear()} Mrudul. All rights reserved.</footer>`);$('.ablink',scr)&&($('.ablink',scr).onclick=openAbout);$('.verlink',scr)&&($('.verlink',scr).onclick=showVersion);}
     if(!quiet)window.scrollTo({top:0,behavior:'instant'});
   }
@@ -5334,6 +5417,7 @@ function openPoints(){
    several fixes in one message -> one fix bump. If a message mixes features and fixes -> one feature bump listing both.
    Keep `was` (old number) for history. Newest first. */
 const CHANGELOG=[
+ {v:'6.6',items:['Flashcards: from 351 to about 2,000 cards – key terms, every labelled diagram part, and quick-recall questions.','Flashcards now work like Practice: Smart study, New, Learning, Terms, Diagrams, Quick recall, Revise mastered, topic picking and card search.','New engine, Recall: each card comes back after 1, 3, 7, 16 and 35 days, so it sticks.','New Viva tab: Oracle the examiner asks tough oral questions. Answer out loud, then tick the points you said. Practise with hints and follow-ups, or take a timed viva test and get graded.','Examiner voice: Oracle can read each question aloud.']},
  {v:'6.5',items:['Battery saver: the site now notices when your phone or iPad is saving battery. On Auto it switches to Lite by itself; on Full it asks you first. Full comes back when saver is off.','A brighter, more colourful light mode – every subject has its own colours.','Fixed the engines diagram on iPad, and fixed crowded text on phones with larger system fonts.','There are Easter eggs hidden around the site now. Happy hunting.']},
  {v:'6.4.1',items:['Tapping an option now only selects it – press Check answer to lock it in, so an accidental tap never counts.','Stuck? Show answer reveals it with the explanation and puts the question in your Wrong Tab to try again later.']},
  {v:'6.4',items:['New engine, Radar: answer an easy question right and fast for fast-answer points. Answer a long, hard one faster than it can be read and Radar calls it too fast to be true – a guess or outside help – and Sage brings it back.','Radar also checks every test and lists the answers that came too fast.','Meet the engines: About this site now shows how they work together, and each one introduces itself when you tap it.','Faster and smoother: the background no longer moves, so phones redraw far less, and saving is batched.','A cleaner, sharper light mode, and all tabs now fit on small phones.']},
@@ -12654,7 +12738,7 @@ function renderPractice(el){
   $('#pvGo',w).onclick=()=>{const ft=focus.map(f=>f[0]);startQuiz('mix',0,'x',{pick:()=>smartPick(pool,nSmart,knowState(s.id),ft.length?ft:null),title:plan.name});};
   $('#pvFix',w)&&($('#pvFix',w).onclick=()=>{App.wrongTab='wrong';App.go('wrong');});
   const fl=FLASH.filter(f=>subjOf(f.ch)&&subjOf(f.ch).id===s.id);const got=fl.filter(f=>S.flash[f.id]==='got').length;
-  const fb=$('#pFlash',w);fb.innerHTML=`<div class="em">${got}</div><div><div class="tt">Flashcards <small class="muted">· ${fl.length} cards</small></div><div class="ss">${s.chapters.map(c=>`Ch ${c.num}: ${fl.filter(f=>f.ch===c.key).length}`).join(' · ')} · number shows cards mastered</div></div><span class="muted" style="margin-left:auto">${icon('next')}</span>`;fb.onclick=()=>openFlash();
+  const fb=$('#pFlash',w);fb.innerHTML=`<div class="em">${got}</div><div><div class="tt">Flashcards <small class="muted">· ${fl.length} cards</small></div><div class="ss">${fl.filter(f=>f.k==='term').length} key terms · ${fl.filter(f=>f.k==='part').length} diagram parts · ${fl.filter(f=>f.k==='qa').length} quick recall · number shows cards mastered</div></div><span class="muted" style="margin-left:auto">${icon('next')}</span>`;fb.onclick=()=>openFlash();
   const tb=h(`<button class="pv-totests">${icon('tests')}<span><b>Ready for a timed paper?</b><small>Make your own paper, or let the site build one from your weaknesses, in the Tests tab.</small></span>${icon('next')}</button>`);w.appendChild(tb);tb.onclick=()=>App.go('tests');
 }
 
@@ -12755,6 +12839,10 @@ const ENG=[
   say:['Vault. Nothing gets lost with me.','I save your progress the moment it changes and keep a backup copy.','Bad internet? I hold everything and sync when you’re back.']},
  {n:'Herald',c:'#3FAE73',role:'Reminders',g:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
   say:['Ding! Herald here.','I send your study reminders and show your Wrong Tab count on the app icon.']},
+ {n:'Oracle',c:'#7B3FC6',role:'The viva examiner',g:'<path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
+  say:['Good morning. I am Oracle, your viva examiner.','I ask the kind of questions examiners love – why, how, and what happens if.','You answer out loud, then tick what you really said. No bluffing – I can see the key points.','Shaky answers? I bring them back until they are solid.']},
+ {n:'Recall',c:'#E07A2F',role:'Spaced repetition',g:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/>',
+  say:['Hi, I’m Recall. I decide when you see each flashcard again.','Got it? I hide that card for 1 day, then 3, 7, 16 and 35.','Again? It comes straight back today.','That spacing is how facts move into long-term memory.']},
  {n:'Courier',c:'#46A0C8',role:'Quiet updates',g:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/>',
   say:['Courier, delivering.','When there’s a new version I bring it in quietly – no pop-ups, no waiting.']}];
 const engGlyph=(e,cls='eg')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${e.g}</svg>`;
@@ -12763,7 +12851,7 @@ const engBy=n=>ENG.find(e=>e.n===n);
 function enginesHTML(){
   const step=(n,txt)=>{const e=engBy(n);return `<button class="el-st" data-eng="${n}" style="--ec:${e.c}">${engGlyph(e)}<span><b>${n}</b><small>${txt}</small></span></button>`;};
   return `<div class="card eng-card"><h2>The engines behind it</h2>
-   <p class="muted small">Fifteen small engines run the site – all on your own phone or iPad, so your answers never leave your device. Tap one to meet it.</p>
+   <p class="muted small">${ENG.length} small engines run the site – all on your own phone or iPad, so your answers never leave your device. Tap one to meet it.</p>
    <div class="eng-snake" aria-label="How the engines work together">
      <div class="es-you">You answer</div><i class="el-ar es-a1"></i>${step('Tempo','times it').replace('el-st','el-st es-t')}<i class="el-ar es-a2"></i>${step('Radar','judges the speed').replace('el-st','el-st es-r')}
      <i class="el-ar el-down es-d1"></i>
@@ -12821,6 +12909,411 @@ function engMeet(name){
 /* replace the plain list on the About page with the interactive version */
 {const _ra=renderAbout;renderAbout=function(scr){_ra.apply(this,arguments);const old=scr.querySelector('.eng-old');if(!old)return;
   const n=h(enginesHTML());old.replaceWith(n);n.addEventListener('click',ev=>{const b=ev.target.closest('[data-eng]');if(b)engMeet(b.dataset.eng);});};}
+
+/* =================== v6.6: many more flashcards + a study screen like Practice ===================
+   Three kinds of card:
+   - term : key terms from the notes (as before)
+   - part : every labelled part of every diagram – "what is / what does X do?"
+   - qa   : quick-recall cards made from short, direct questions in the bank (one clear answer)
+   Recall (spaced repetition): Got it → the card comes back after 1, 3, 7, 16 then 35 days. Again → today. */
+const FC_GAPS=[0,1,3,7,16,35];
+{const _bf=buildFlash;buildFlash=function(){_bf();FLASH.forEach(f=>f.k=f.k||'term');
+  const seen=new Set(FLASH.map(f=>f.t.toLowerCase()));const lessonCh=id=>{const l=allLessons().find(x=>x.id===id);return l?l.ch:null;};
+  /* diagram parts */
+  const home=typeof FIGQ_HOME!=='undefined'?FIGQ_HOME:{};
+  Object.values(DIAGRAMS).forEach(dg=>{const lid=home[dg.id];const ch=lid?lessonCh(lid):null;if(!ch||!dg.parts)return;
+    const title=String(dg.title||'').replace(/^Fig\.?\s*[\d.()a-z\s]*[–-]\s*/i,'').replace(/<[^>]+>/g,'');
+    dg.parts.forEach(p=>{if(!p.name||!p.desc||p.desc.length<12)return;const key=(dg.id+'|'+p.name).toLowerCase();if(seen.has(key))return;seen.add(key);
+      FLASH.push({id:'f-'+hashStr('p|'+dg.id+'|'+p.name),k:'part',l:lid,ch,t:p.name,d:p.desc+(p.fn&&p.fn.trim()!==p.desc.trim()&&!p.desc.includes(p.fn)?` <i>(${p.fn})</i>`:''),dg:title});});});
+  /* quick recall from the question bank */
+  const bad=/\b(not|incorrect|except|false|wrong|odd one|match|statement|assertion|reason|which of these|following|correctly|choose|select|identify the|labelled|figure|diagram|graph|table|column)\b/i;
+  const badAns=/^(all|none|both|neither)\b|\band\b.*\bonly\b|^[a-d]\b|^\(?[ivx]+\)?\s*(and|,)/i;
+  const seenQ=new Set();
+  MCQ.forEach(q=>{if(q.num||q.fig||q.case||!q.o||q.o===AR||(typeof TF!=='undefined'&&q.o===TF))return;
+    const qt=String(q.q).replace(/<[^>]+>/g,'').trim(),ans=String(q.o[q.a]||'').replace(/<[^>]+>/g,'').trim();
+    if(qt.length>170||qt.length<18||ans.length>70||ans.length<2||bad.test(qt)||badAns.test(ans)||/\n/.test(qt))return;
+    const key=(ans+'|'+qt.slice(0,60)).toLowerCase();if(seenQ.has(key))return;seenQ.add(key);
+    const tid=q.t||null;FLASH.push({id:'f-'+hashStr('q|'+q.id),k:'qa',l:tid,ch:q.ch,t:qt,d:`<b>${q.o[q.a]}</b>${q.e?`<br><span class="fq-e">${q.e}</span>`:''}`,a:q.o[q.a],qid:q.id});});};}
+
+/* spaced repetition memory: S.fsr[id]=[box,dueTs] */
+const fsr=id=>(S.fsr||{})[id];
+const fcDue=f=>{const r=fsr(f.id);return r&&r[1]<=Date.now();};
+const fcState=f=>S.flash[f.id]==='got'?'got':S.flash[f.id]==='again'?'again':'new';
+function fcGrade(f,ok){S.fsr=S.fsr||{};const r=S.fsr[f.id]||[0,0];const box=ok?Math.min(FC_GAPS.length-1,r[0]+1):0;
+  S.fsr[f.id]=[box,Date.now()+FC_GAPS[box]*864e5-(ok?0:1)];}
+
+/* Smart study: due reviews first, then cards marked Again, then new ones from weak topics, then any new */
+function fcSmart(cards,n){const out=[],used=new Set();const add=c=>{if(c&&!used.has(c.id)&&out.length<n){used.add(c.id);out.push(c);}};
+  shuffle(cards.filter(f=>fcState(f)!=='new'&&fcDue(f))).forEach(add);
+  shuffle(cards.filter(f=>fcState(f)==='again')).forEach(add);
+  const weak=new Set((typeof weakTopics==='function'?weakTopics(App.subj):[]).map(x=>x[0]));
+  shuffle(cards.filter(f=>fcState(f)==='new'&&weak.has(f.l))).slice(0,Math.ceil(n*.3)).forEach(add);
+  const kinds=['term','part','qa'];let k=0,guard=0;const fresh=shuffle(cards.filter(f=>fcState(f)==='new'));
+  while(out.length<n&&guard++<n*6){const want=kinds[k++%3];const c=fresh.find(f=>f.k===want&&!used.has(f.id))||fresh.find(f=>!used.has(f.id));if(!c)break;add(c);}
+  shuffle(cards).forEach(add);return out;}
+
+/* ---------- the Flashcards screen ---------- */
+const FC_KIND={term:'Key terms',part:'Diagram parts',qa:'Quick recall'};
+function openFlash(){App.push(scr=>renderFlashHub(scr),'Flashcards',{});}
+function renderFlashHub(scr){
+  const s=SUBJECTS.find(x=>x.id===App.subj)||SUBJECTS[0];const FL=FLASH.filter(f=>subjOf(f.ch)&&subjOf(f.ch).id===s.id);
+  const got=FL.filter(f=>fcState(f)==='got').length,again=FL.filter(f=>fcState(f)==='again').length,due=FL.filter(f=>fcState(f)!=='new'&&fcDue(f)).length;
+  const byK=k=>FL.filter(f=>f.k===k).length;
+  scr.innerHTML=`<div class="ph"><h1>Flashcards</h1><p>${FL.length} cards for ${s.name}: key terms, every labelled diagram part, and quick-recall questions. Got it sends a card further away – 1, 3, 7, 16, then 35 days – Again brings it back today.</p></div>
+   <div class="pv2">
+    <div class="pv-stats"><div class="pv-st"><span>Cards</span><b>${FL.length}</b></div><div class="pv-st ok"><span>Mastered</span><b>${got}</b></div><div class="pv-st bad"><span>Still learning</span><b>${again}</b></div><div class="pv-st"><span>Due today</span><b>${due}</b></div></div>
+    <section class="pv-coach fc-coach"><div class="pv-ey">Smart study</div><h2>${due?`${due} card${due>1?'s':''} due for review`:again?'Finish the ones you are still learning':'Learn something new'}</h2>
+      <p>${due?'Reviewing them today is what moves them into long-term memory.':again?`${again} card${again>1?'s':''} you marked Again come first, then new cards.`:'A mix of key terms, diagram parts and quick-recall cards, with your weak topics first.'}</p>
+      <div class="fc-mix"><span>${byK('term')} key terms</span><span>${byK('part')} diagram parts</span><span>${byK('qa')} quick recall</span></div>
+      <button class="btn" id="fcGo">Start smart study (20 cards)</button></section>
+    <input class="pv-search fc-search" type="search" placeholder="Search a card, e.g. ${s.id==='phy'?'projectile, velocity':'xylem, Hydra, mycelium'}" aria-label="Search flashcards">
+    <div class="fc-found hidden"></div>
+    <section class="pv-list card"><h2 class="pv-sh">${s.name}</h2><div class="pv-rows"></div></section></div>`;
+  const rows=$('.pv-rows',scr);
+  const run=(cards,title)=>{if(!cards.length){toast('No cards match – try other settings');return;}flashPlayer(cards,title);};
+  const chRow=c=>{const cs=c?FL.filter(f=>f.ch===c.key):FL;const g=cs.filter(f=>fcState(f)==='got').length,a=cs.filter(f=>fcState(f)==='again').length,du=cs.filter(f=>fcState(f)!=='new'&&fcDue(f)).length;
+    const lessons=c?(LESSONS[c.key]||[]):[];const tps=lessons.filter(l=>cs.some(f=>f.l===l.id));
+    const r=h(`<div class="pv-row" data-text="${esc(((c?c.title:'all chapters')+' '+lessons.map(l=>l.title).join(' ')).toLowerCase())}">
+      <div class="pv-top"><div class="pv-info"><b>${c?`<span class="pv-cn">Ch ${c.num}</span>${c.title}`:'All chapters'}</b>
+        <small>${cs.length} cards · ${g} mastered${a?` · <span class="bad">${a} learning</span>`:''}${du?` · <span class="fc-due">${du} due</span>`:''}</small>
+        <div class="pv-bar"><i style="width:${cs.length?(g/cs.length*100).toFixed(1):0}%" class="${g>=cs.length&&cs.length?'done':''}"></i></div></div>
+        <div class="pv-acts"><button class="btn sm" data-a="smart">Smart study</button><button class="pv-b" data-a="new">New 20</button>${a?`<button class="pv-b" data-a="again">Learning (${a})</button>`:''}<button class="pv-b" data-a="term">Terms</button><button class="pv-b" data-a="part">Diagrams</button><button class="pv-b" data-a="qa">Quick recall</button>${g?`<button class="pv-b pv-rev" data-a="got">Revise mastered (${g})</button>`:''}</div></div>
+      <details class="pv-more"><summary>Choose cards and topics</summary><div class="pv-form">
+        <label>How many cards? <input type="number" class="pv-n" min="1" max="${cs.length}" value="${Math.min(30,cs.length)}" inputmode="numeric"></label>
+        <select class="fc-k" aria-label="Kind of card"><option value="x">All kinds</option><option value="term">Key terms</option><option value="part">Diagram parts</option><option value="qa">Quick recall</option></select>
+        <select class="pv-which" aria-label="Which cards"><option value="new">New ones first</option><option value="any">Any</option><option value="again">Only still learning</option><option value="got">Only mastered</option></select>
+        ${tps.length?`<details class="pv-tp"><summary><span class="pv-tps">All topics</span></summary><div class="pv-tpl"><label class="pv-tall"><input type="checkbox" checked data-all> All topics</label>${tps.map(l=>`<label><input type="checkbox" value="${l.id}" checked> ${lessonName(l)} <small>${cs.filter(f=>f.l===l.id).length}</small></label>`).join('')}</div></details>`:''}
+        <button class="btn sm pv-start">Start</button></div></details></div>`);
+    const ttl=x=>(c?`Ch ${c.num} · `:'')+x;const newFirst=a=>shuffle(a.filter(f=>fcState(f)==='new')).concat(shuffle(a.filter(f=>fcState(f)!=='new')));
+    r.querySelector('.pv-acts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+      if(a==='smart')run(fcSmart(cs,20),ttl('Smart study'));else if(a==='new')run(shuffle(cs.filter(f=>fcState(f)==='new')).slice(0,20),ttl('New cards'));
+      else if(a==='again')run(shuffle(cs.filter(f=>fcState(f)==='again')),ttl('Still learning'));else if(a==='got')run(shuffle(cs.filter(f=>fcState(f)==='got')).slice(0,30),ttl('Revise mastered'));
+      else run(newFirst(cs.filter(f=>f.k===a)).slice(0,20),ttl(FC_KIND[a]));};
+    const tp=$('.pv-tp',r);if(tp){const boxes=$$('input[value]',tp),allB=$('input[data-all]',tp),lab=$('.pv-tps',tp);
+      const sync=()=>{const on=boxes.filter(b=>b.checked);allB.checked=on.length===boxes.length;lab.textContent=on.length===boxes.length?'All topics':on.length?`${on.length} topic${on.length>1?'s':''} chosen`:'No topic chosen';};
+      allB.onchange=()=>{boxes.forEach(b=>b.checked=allB.checked);sync();};boxes.forEach(b=>b.onchange=sync);}
+    $('.pv-start',r).onclick=()=>{const n=Math.max(1,parseInt($('.pv-n',r).value)||20),k=$('.fc-k',r).value,w=$('.pv-which',r).value;
+      const on=tp?new Set($$('input[value]',tp).filter(b=>b.checked).map(b=>b.value)):null;if(on&&!on.size){toast('Choose at least one topic');return;}
+      let base=cs.filter(f=>(!on||!f.l||on.has(f.l))&&(k==='x'||f.k===k));if(w==='again')base=base.filter(f=>fcState(f)==='again');else if(w==='got')base=base.filter(f=>fcState(f)==='got');
+      run((w==='new'?newFirst(base):shuffle(base)).slice(0,n),ttl('Your deck'));};
+    return r;};
+  s.chapters.forEach(c=>rows.appendChild(chRow(c)));if(s.chapters.length>1)rows.appendChild(chRow(null));
+  $('#fcGo',scr).onclick=()=>run(fcSmart(FL,20),'Smart study');
+  /* search finds cards directly */
+  const found=$('.fc-found',scr);
+  $('.fc-search',scr).oninput=e=>{const v=e.target.value.trim().toLowerCase();$$('.pv-row',scr).forEach(r=>r.classList.toggle('hidden',!!v&&!r.dataset.text.includes(v)));
+    if(v.length<3){found.classList.add('hidden');return;}const hits=FL.filter(f=>(f.t+' '+f.d).toLowerCase().includes(v));
+    found.classList.toggle('hidden',!hits.length);found.innerHTML=hits.length?`<button class="btn sm">Study ${Math.min(hits.length,40)} card${hits.length>1?'s':''} about “${esc(v)}”</button>`:'';
+    if(hits.length)$('button',found).onclick=()=>run(shuffle(hits).slice(0,40),`Cards: ${v}`);};}
+
+/* ---------- the card player (swipe right = Got it, left = Again) ---------- */
+function flashPlayer(cards,title){
+  App.push(scr=>{
+    let deck=cards.slice(),i=0,busy=false,gotN=0;const total=deck.length;
+    scr.innerHTML=`<div class="fbody"></div>`;const body=$('.fbody',scr);
+    const lab=c=>c.k==='part'?`Diagram part${c.dg?` · ${c.dg}`:''}`:c.k==='qa'?'Quick recall':'What is…';
+    const face=c=>`<div class="in"><div class="face front fk-${c.k}"><div class="small fc-lab">${lab(c)}</div><h2 class="${c.k==='qa'?'fq':''}">${c.t}</h2><div class="small" style="opacity:.8">Tap to flip</div></div>
+      <div class="face back"><b class="term" style="font-size:1.1rem">${c.k==='qa'?'Answer':c.t}</b><p style="font-size:1.04rem">${c.d}</p><div class="small muted">Chapter ${(chapOf(c.ch)||{}).num||c.ch}${c.l?' · '+topicName(c.l):''}</div></div></div><div class="stamp yes">Got it</div><div class="stamp no">Again</div>`;
+    const head=()=>{const h1=$('.fhead',body);if(h1)h1.innerHTML=`<span>Card ${Math.min(i+1,deck.length)} of ${deck.length}</span><span>${gotN} got it</span>`;const pb=$('.fpb i',body);if(pb)pb.style.width=(Math.min(i,deck.length)/deck.length*100)+'%';};
+    const done=()=>{body.innerHTML=`<div class="card center mt fdone"><h2>Deck complete</h2><p class="muted">${gotN} of ${total} cards got it. Cards you marked Again came back until you got them, and Recall will bring each one back at the right time.</p><div class="row" style="justify-content:center;gap:8px"><button class="btn ghost" id="fBack">Back to flashcards</button><button class="btn" id="fRe">Go again</button></div></div>`;
+      $('#fRe',body).onclick=()=>{deck=shuffle(cards.slice());i=0;gotN=0;render();};$('#fBack',body).onclick=()=>App.back();if(total)confetti(40);};
+    const render=()=>{if(i>=deck.length)return done();
+      body.innerHTML=`<div class="qhead mt fhead"></div><div class="progressbar fpb"><i></i></div><div class="fdeck"></div>
+       <div class="row"><button class="btn bad" style="flex:1" id="fAgain">‹ Again</button><button class="btn ok" style="flex:1" id="fGot">Got it ›</button></div>
+       <p class="small muted center" style="margin-top:10px">Tap the card to flip · swipe right for <b>Got it</b> · swipe left for <b>Again</b></p>`;
+      const dk=$('.fdeck',body);for(let k=2;k>=0;k--){if(deck[i+k])dk.insertAdjacentHTML('beforeend',`<div class="fcard3 d${k}">${face(deck[i+k])}</div>`);}
+      head();bindTop(true);$('#fGot',body).onclick=()=>commit(1);$('#fAgain',body).onclick=()=>commit(-1);};
+    const top=()=>$('.fdeck .fcard3.d0',body);
+    const flip=()=>{const t=top();if(!t||busy)return;t.classList.toggle('flipped');if(!FX.lite)t.animate([{transform:'scale(1)'},{transform:'scale(1.045)',offset:.45},{transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});};
+    const bindTop=first=>{const t=top();if(!t)return;
+      if(!first&&!FX.lite)$('.in',t).animate([{transform:'rotateY(-100deg) scale(.96)',opacity:.4},{transform:'rotateY(12deg) scale(1.02)',offset:.65},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});
+      let sx=null,sy=0,dx=0,t0=0,moved=0;
+      t.addEventListener('pointerdown',e=>{if(busy)return;sx=e.clientX;sy=e.clientY;dx=0;moved=0;t0=performance.now();t.style.transition='none';try{t.setPointerCapture(e.pointerId);}catch(_){}});
+      t.addEventListener('pointermove',e=>{if(sx===null)return;dx=e.clientX-sx;const dy=e.clientY-sy;moved=Math.max(moved,Math.abs(dx),Math.abs(dy));if(Math.abs(dx)<4)return;
+        t.style.transform=`translateX(${dx}px) rotate(${dx*.06}deg)`;const k=Math.min(1,Math.abs(dx)/110);$('.stamp.yes',t).style.opacity=dx>0?k:0;$('.stamp.no',t).style.opacity=dx<0?k:0;});
+      const up=e=>{if(sx===null)return;sx=null;const v=Math.abs(dx)/Math.max(1,performance.now()-t0);
+        if(Math.abs(dx)>95||(Math.abs(dx)>40&&v>.55)){commit(dx>0?1:-1,true);return;}
+        t.style.transition='transform .45s cubic-bezier(.3,1.5,.5,1)';t.style.transform='';$$('.stamp',t).forEach(s=>s.style.opacity=0);if(moved<8&&e.type==='pointerup')flip();};
+      t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up);};
+    const commit=(dir,dragged)=>{const t=top();if(!t||busy)return;busy=true;const c=deck[i];
+      if(dir>0){if(S.flash[c.id]!=='got')addScore(2);S.flash[c.id]='got';gotN++;}else{S.flash[c.id]='again';deck.push(c);}fcGrade(c,dir>0);save();
+      $(`.stamp.${dir>0?'yes':'no'}`,t).style.opacity=1;const from=getComputedStyle(t).transform;t.style.transition='none';
+      const fly=t.animate([{transform:from==='none'?'none':from},{transform:`translateX(${dir*130}vw) translateY(-30px) rotate(${dir*28}deg)`}],{duration:FX.lite?120:dragged?300:420,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'});
+      fly.onfinish=()=>{i++;busy=false;if(i>=deck.length)return done();t.remove();
+        const d1=$('.fdeck .d1',body),d2=$('.fdeck .d2',body);if(d1){d1.classList.remove('d1');d1.classList.add('d0');}if(d2){d2.classList.remove('d2');d2.classList.add('d1');}
+        if(deck[i+2])$('.fdeck',body).insertAdjacentHTML('afterbegin',`<div class="fcard3 d2">${face(deck[i+2])}</div>`);head();bindTop(false);};};
+    render();
+  },title,{});}
+
+/* =================== Viva questions (NCERT-based, examiner style) ===================
+   [chapterKey, level m|h, topic, question, model answer, key points[], follow-up?, follow-up answer?] */
+const VIVA_RAW=[
+/* ---------- Ch 1 The Living World ---------- */
+[1,'m','What is living?','Growth is a property of living things, yet a mountain and a crystal also "grow". How do you defend growth as a defining feature of life?','You cannot. Non-living things grow by accumulating material on the surface (extrinsic growth), whereas living organisms grow from inside by cell division and increase in mass. Even so, growth alone is not a defining property, because many non-living things grow and some living things (sterile mules, worker bees) never reproduce yet are alive.',['Living growth is from inside (intrinsic)','Non-living growth is accumulation on the surface','Growth alone is not defining'],'Then what IS a defining property of life?','Metabolism and cellular organisation – and above all consciousness, the ability to sense and respond to the environment.'],
+[1,'h','What is living?','A mule cannot reproduce. Is it living? Use NCERT\'s argument.','Yes. Reproduction cannot be an all-inclusive defining feature of life because many organisms – mules, sterile worker bees, infertile human couples – do not reproduce but are clearly alive. Metabolism, cellular organisation and consciousness are the defining features.',['Reproduction is not a defining feature','Examples: mule, worker bee, infertile couple','Defining: metabolism, cellular organisation, consciousness']],
+[1,'h','What is living?','Why does NCERT say "all organisms are self-conscious"? Is a plant conscious?','Consciousness here means the ability to sense the surroundings and respond to stimuli – light, water, temperature, pollutants, other organisms. Plants respond to light and gravity, prokaryotes to chemicals. So yes, in this sense every organism, including a plant, is conscious. Humans are the only organisms aware of themselves (self-consciousness).',['Consciousness = sensing and responding to environment','Plants respond to light, water, gravity','Only humans are self-aware'],'Is a patient in a coma living?','Yes – metabolism and cellular organisation continue even though the patient does not respond to stimuli; NCERT uses this to show how hard life is to define.'],
+[1,'m','What is living?','Metabolism is called a defining property of life. Can metabolic reactions happen outside a living body?','Yes – isolated metabolic reactions can be carried out in a test tube, and those reactions are not living. But no non-living object shows metabolism as an organised whole. So the sum of all chemical reactions in an organised body is what defines life.',['Isolated reactions in vitro are not living','No non-living thing shows metabolism','Metabolism is a defining feature']],
+[1,'m','Diversity','What is the difference between identification, nomenclature and classification?','Identification is finding the correct name of an organism by comparing it with known characters. Nomenclature is giving it a standardised, universally accepted scientific name. Classification is placing it into convenient categories (taxa) based on easily observable characters.',['Identification: correct description','Nomenclature: standard scientific name','Classification: grouping into taxa']],
+[1,'h','Nomenclature','Why do we need ICBN and ICZN if every scientist already knows the local name of an organism?','Local names vary from place to place and language to language, so the same organism may have many names and one name may mean different organisms. ICBN (plants) and ICZN (animals) give a single scientific name that is unique and recognised everywhere.',['Local names vary by region and language','One name per organism, worldwide','ICBN for plants, ICZN for animals']],
+[1,'m','Nomenclature','State the rules of binomial nomenclature, using Mangifera indica as the example.','Each name has two parts: the generic name (Mangifera) and the specific epithet (indica). Names are in Latin or Latinised and written in italics (underlined separately when handwritten). The genus begins with a capital letter, the species with a small letter. The author\'s name may be written after the species in abbreviated form, e.g. Mangifera indica Linn.',['Genus + specific epithet','Latin, italics or underlined separately','Genus capital, species small','Author name after, abbreviated'],'Who proposed binomial nomenclature?','Carolus Linnaeus.'],
+[1,'h','Taxonomic categories','The species is the basic unit of classification. Why is it defined by the ability to interbreed?','A species is a group of individuals with fundamental similarities that can interbreed and produce fertile offspring. Interbreeding keeps the gene pool shared, so the group stays distinct from others – which is why it is the natural, basic taxonomic unit.',['Fundamental similarities','Interbreed to give fertile offspring','Basic unit of classification']],
+[1,'h','Taxonomic categories','As you go up from species to kingdom, what happens to the number of common characters and why?','Common characters decrease. A genus groups closely related species with many shared characters; a family, order, class, phylum and kingdom each group broader assemblages, so fewer characters are shared by all members and it becomes harder to decide relationships at higher levels.',['Common characters decrease going up','Number of organisms increases','Relationships harder to fix at higher levels']],
+[1,'m','Taxonomic categories','Place the housefly and man in the hierarchy: what do they share and where do they separate?','Both belong to kingdom Animalia. Man is in phylum Chordata, class Mammalia, order Primata, family Hominidae, genus Homo, species sapiens. The housefly is in phylum Arthropoda, class Insecta, order Diptera, family Muscidae, genus Musca, species domestica. They separate at the phylum level.',['Both Animalia','Man: Chordata, Mammalia, Primata, Hominidae','Housefly: Arthropoda, Insecta, Diptera, Muscidae','Separate at phylum']],
+[1,'m','Taxonomic categories','Potato, brinjal and petunia are in the same family. Name it, and why are they grouped together?','Solanaceae. They are grouped in one family because they share vegetative and reproductive features – the family groups related genera that have fewer similarities than species within a genus.',['Family Solanaceae','Grouped by vegetative and reproductive features','Family = group of related genera']],
+[1,'h','Taxonomic aids','How is a herbarium different from a botanical garden? Which is more useful for a taxonomist on a field trip?','A herbarium is a store of plant specimens that are dried, pressed and preserved on sheets, labelled with name, date, place and collector, and arranged by an accepted system – a quick reference. A botanical garden has living plants grown for reference, each labelled with its scientific name and family. A field taxonomist mostly uses herbarium sheets for quick identification.',['Herbarium: dried, pressed, labelled sheets','Botanical garden: living plants for reference','Herbarium = quick referral system']],
+[1,'h','Taxonomic aids','What is the difference between a key, a flora, a manual and a monograph?','A key is a set of paired contrasting characters (couplets – lead) used to identify organisms. A flora is the actual account of the habitat and distribution of plants of a given area. Manuals give information for identifying names of species in an area. A monograph contains information on any one taxon.',['Key: couplets of contrasting characters','Flora: plants of an area','Manual: identifying species in an area','Monograph: one taxon'],'Is a key analytical in nature?','Yes – keys are analytical; each couplet gives a choice (lead) and you accept one and reject the other.'],
+[1,'m','Taxonomic aids','Why are insects stored in insect boxes and larger animals stuffed in museums?','Insects are collected, killed and pinned and stored in insect boxes after drying. Larger animals like birds and mammals are usually stuffed and preserved, and others are kept in preservative solutions in jars. Museums hold these preserved plant and animal specimens for study and reference.',['Insects pinned in boxes','Birds and mammals stuffed','Others preserved in solutions']],
+[1,'h','Diversity','Why is "systematics" a broader term than "taxonomy"?','Taxonomy is identification, nomenclature and classification. Systematics, from "systema" (systematic arrangement), also takes account of evolutionary relationships between organisms. So systematics includes taxonomy and adds the study of phylogeny.',['Taxonomy: identify, name, classify','Systematics adds evolutionary relationships','Word from systema – arrangement']],
+/* ---------- Ch 2 Biological Classification ---------- */
+[2,'m','Five kingdoms','On what criteria did Whittaker base his five-kingdom classification?','Cell structure, body organisation, mode of nutrition, reproduction and phylogenetic relationships.',['Cell structure','Body organisation','Mode of nutrition','Reproduction and phylogeny']],
+[2,'h','Five kingdoms','What was wrong with the two-kingdom system? Give two examples.','It did not distinguish prokaryotes from eukaryotes, unicellular from multicellular, or photosynthetic (green algae) from non-photosynthetic (fungi) organisms. Fungi were put in plants despite having chitin walls and heterotrophic nutrition; bacteria and blue-green algae were lumped with plants.',['Did not separate prokaryotes and eukaryotes','Fungi with plants though heterotrophic','Unicellular and multicellular mixed']],
+[2,'h','Kingdom Monera','Archaebacteria live in extreme conditions. What feature of their cell lets them survive?','A different cell wall structure. Halophiles (salty areas), thermoacidophiles (hot springs) and methanogens (marshy areas and the gut of ruminants) survive because their cell wall differs from that of other bacteria.',['Different cell wall structure','Halophiles, thermoacidophiles, methanogens','Methanogens make methane (biogas) in ruminant gut']],
+[2,'m','Kingdom Monera','Cyanobacteria are called "blue-green algae". Are they algae? Explain.','No – they are prokaryotes (Monera), not algae, which are eukaryotic plants. They are photosynthetic autotrophs with chlorophyll a like plants; some like Nostoc and Anabaena fix nitrogen in specialised cells called heterocysts, and they may form blooms in polluted water.',['Prokaryotes, not true algae','Chlorophyll a, photosynthetic','Heterocysts fix nitrogen (Nostoc, Anabaena)']],
+[2,'h','Kingdom Monera','Why are mycoplasma resistant to penicillin?','Mycoplasma completely lack a cell wall, and penicillin works by blocking cell-wall formation. They are the smallest living cells known and can survive without oxygen; many are pathogenic in animals and plants.',['No cell wall','Penicillin targets cell wall','Smallest living cells, anaerobic survival']],
+[2,'h','Kingdom Monera','How do chemosynthetic autotrophic bacteria get energy, and why are they important?','They oxidise inorganic substances such as nitrates, nitrites and ammonia and use the released energy to make ATP. They play a great role in recycling nutrients like nitrogen, phosphorus, iron and sulphur.',['Oxidise inorganic substances','Nitrates, nitrites, ammonia','Recycle N, P, Fe, S']],
+[2,'m','Kingdom Protista','Why is the boundary of kingdom Protista "not well defined"?','Protista contains all single-celled eukaryotes – some photosynthetic, some heterotrophic, some both – so it acts as a link with plants, animals and fungi. What is photosynthetic and unicellular may be called a plant by one biologist and a protist by another.',['All single-celled eukaryotes','Mixed nutrition','Link with plants, animals, fungi']],
+[2,'h','Kingdom Protista','Euglena behaves like a plant in sunlight and an animal in the dark. Explain.','Euglenoids are mostly fresh-water organisms with a protein-rich pellicle instead of a cell wall. They have chlorophyll and photosynthesise in sunlight, but when deprived of light they behave like heterotrophs, preying on smaller organisms. The pigments are identical to those of higher plants.',['Pellicle, no cell wall','Photosynthetic in light','Heterotrophic in dark']],
+[2,'h','Kingdom Protista','Why are dinoflagellates responsible for "red tides", and what is special about their walls?','Some dinoflagellates such as Gonyaulax multiply so fast that the sea appears red, and their toxins may kill fish. Their cell walls have stiff cellulose plates on the outer surface; most have two flagella – one longitudinal, one transverse in a furrow between the wall plates.',['Gonyaulax multiply rapidly – red tides','Toxins kill marine animals','Cellulose plates, two flagella in furrows']],
+[2,'m','Kingdom Protista','What makes diatoms the "chief producers" of the ocean, and what is diatomaceous earth?','Diatoms are microscopic, photosynthetic and float passively in water, so they produce much of the ocean\'s food. Their cell walls are embedded with silica and form two thin overlapping shells like a soap box. These walls are indestructible, so huge deposits build up over billions of years – diatomaceous earth, used in polishing and filtration of oils and syrups.',['Chief producers in oceans','Silica walls, two shells fit like a soap box','Diatomaceous earth: polishing, filtration']],
+[2,'h','Kingdom Protista','Slime moulds are called saprophytic protists. What happens to them in unfavourable conditions?','Under suitable conditions they form an aggregate called a plasmodium that may grow and spread over several feet. In unfavourable conditions the plasmodium differentiates and forms fruiting bodies bearing spores at their tips. The spores have true walls, are extremely resistant and survive for many years, dispersed by air currents.',['Plasmodium in good conditions','Fruiting bodies with spores in bad conditions','Spores have true walls, survive years']],
+[2,'m','Kingdom Fungi','Why are fungi kept out of the plant kingdom even though they have cell walls?','Fungi are heterotrophic – they lack chlorophyll and absorb soluble organic matter as saprophytes, parasites or symbionts – and their cell walls are made of chitin and polysaccharides, not cellulose.',['No chlorophyll – heterotrophic','Chitin cell wall','Saprophytic, parasitic or symbiotic']],
+[2,'h','Kingdom Fungi','What is a dikaryon, and in which classes of fungi is the dikaryophase seen?','After plasmogamy (fusion of protoplasm), the two haploid nuclei may not fuse at once; the cell has two nuclei (n + n), called a dikaryon, and this stage is the dikaryophase. It is seen in Ascomycetes and Basidiomycetes. Later karyogamy forms the diploid nucleus and meiosis gives haploid spores.',['Plasmogamy without karyogamy','n + n cell = dikaryon','Ascomycetes and Basidiomycetes']],
+[2,'h','Kingdom Fungi','Why are Deuteromycetes called "imperfect fungi"?','Only their asexual or vegetative phases are known. When the sexual stage of one is discovered it is moved to Ascomycetes or Basidiomycetes. They reproduce only by conidia; the mycelium is septate and branched. Examples: Alternaria, Colletotrichum, Trichoderma.',['Sexual stage unknown','Reproduce only by conidia','Moved when sexual stage found','Alternaria, Colletotrichum, Trichoderma']],
+[2,'m','Kingdom Fungi','Compare the spores of Phycomycetes, Ascomycetes and Basidiomycetes.','Phycomycetes: asexual zoospores (motile) or aplanospores (non-motile) made endogenously in sporangia; sexual zygospores. Ascomycetes: asexual conidia formed exogenously on conidiophores; sexual ascospores formed endogenously in asci in ascocarps. Basidiomycetes: no asexual spores, but fragmentation is common; sexual basidiospores formed exogenously on the basidium in basidiocarps.',['Phycomycetes: zoospores/aplanospores, zygospore','Ascomycetes: conidia, ascospores in asci','Basidiomycetes: basidiospores on basidium']],
+[2,'h','Viruses','Why is a virus called "a living chemical" or an inert crystal outside a host?','Outside a living cell a virus is inert and can even be crystallised, showing no metabolism. Once it infects a host it uses the host machinery to replicate itself and kills the host. So it shows living features only inside a host – it lies between the living and the non-living.',['Inert, crystallisable outside a cell','Replicates only inside a host','Obligate parasite']],
+[2,'h','Viruses','Who discovered viruses and viroids, and how do the two differ?','D. J. Ivanowsky (1892) recognised the tobacco mosaic agent as smaller than bacteria; M. W. Beijerinck called it "contagium vivum fluidum"; W. M. Stanley showed viruses can be crystallised. T. O. Diener (1971) discovered viroids, which cause potato spindle tuber disease – free RNA without a protein coat and of low molecular weight, whereas viruses have a protein coat (capsid).',['Ivanowsky – TMV; Beijerinck; Stanley crystallised','Diener 1971 – viroids','Viroid: free RNA, no protein coat']],
+[2,'m','Lichens','What is the relationship in a lichen and why are lichens good pollution indicators?','A lichen is a symbiotic association between algae (phycobiont) and fungi (mycobiont). The alga makes food for the fungus; the fungus gives shelter and absorbs mineral nutrients and water. Lichens do not grow in polluted areas, so they are very good indicators of pollution.',['Alga = phycobiont, fungus = mycobiont','Mutual benefit','Do not grow in polluted areas']],
+/* ---------- Ch 4 Animal Kingdom ---------- */
+[4,'m','Basis of classification','A sponge, a Hydra and a flatworm show three levels of organisation. Name and explain them.','Sponges are at the cellular level – cells are loose aggregates. Coelenterates (Hydra) are at the tissue level – cells performing the same function are arranged into tissues. Platyhelminthes show the organ level – tissues grouped into organs, each for a specific function; Annelids onwards show organ-system level.',['Sponge: cellular level','Hydra: tissue level','Flatworm: organ level','Annelids onwards: organ system']],
+[4,'h','Basis of classification','Differentiate coelomate, pseudocoelomate and acoelomate. Which phylum is pseudocoelomate?','A coelom is a body cavity lined by mesoderm. In coelomates (annelids to chordates) it is fully lined. In pseudocoelomates the mesoderm is present as scattered pouches between ectoderm and endoderm – Aschelminthes. In acoelomates there is no body cavity – Platyhelminthes.',['Coelom lined by mesoderm','Pseudocoelom: mesoderm in scattered pouches – Aschelminthes','Acoelomate – Platyhelminthes']],
+[4,'h','Basis of classification','What is metamerism? Name a phylum that shows it and one that is segmented-looking but is not.','Metamerism (metameric segmentation) is the external and internal division of the body into segments with serial repetition of at least some organs. It is seen in earthworm (Annelida). Arthropods are also segmented; NCERT cites earthworm as the classic example.',['Body divided externally and internally','Serial repetition of organs','Earthworm (Annelida)']],
+[4,'m','Basis of classification','Why are echinoderm adults radially symmetrical while their larvae are bilaterally symmetrical, and what does this tell you?','Adult echinoderms are radially symmetrical, but their larvae are bilaterally symmetrical. This shows that the radial symmetry of adults is a secondary condition and that echinoderms are related to the bilateral animals.',['Adults radial','Larvae bilateral','Radial symmetry is secondary']],
+[4,'h','Porifera','Trace the path of water through a sponge and say what it is used for.','Water enters through minute pores called ostia in the body wall into a central cavity, the spongocoel, and leaves through the osculum. This water transport (canal) system helps in food gathering, respiratory exchange and removal of wastes. Choanocytes (collar cells) line the spongocoel and the canals.',['Ostia → spongocoel → osculum','Food, gas exchange, waste removal','Choanocytes line the canals']],
+[4,'h','Porifera','Sponges are hermaphrodite yet have internal fertilisation and indirect development. Explain.','Eggs and sperms are produced by the same individual (hermaphrodite). Fertilisation is internal and development is indirect, with a larval stage morphologically distinct from the adult. Asexual reproduction is by fragmentation.',['Hermaphrodite','Internal fertilisation','Indirect development – larva','Fragmentation']],
+[4,'h','Cnidaria','What is metagenesis? Name the animal NCERT uses.','In cnidarians that exist as both forms, polyps produce medusae asexually and medusae form polyps sexually. This alternation of generations is metagenesis – for example, Obelia.',['Polyp and medusa forms','Polyps give medusae asexually','Medusae give polyps sexually','Obelia']],
+[4,'m','Cnidaria','What are cnidoblasts and what do they do?','Cnidoblasts (cnidocytes) are stinging cells on the tentacles and body of cnidarians. They contain stinging capsules or nematocysts used for anchorage, defence and capture of prey.',['Stinging cells','Contain nematocysts','Anchorage, defence, capturing prey']],
+[4,'h','Ctenophora','How do ctenophores swim and what is special about them?','Ctenophores (sea walnuts, comb jellies) have eight external rows of ciliated comb plates that help in locomotion. They are diploblastic, radially symmetrical, marine, with tissue-level organisation and both extra- and intracellular digestion. Bioluminescence – the ability to emit light – is well marked. They reproduce only sexually, fertilisation is external, and development is indirect.',['Eight rows of comb plates','Bioluminescence','Only sexual reproduction, external fertilisation']],
+[4,'h','Platyhelminthes','Flame cells – what are they, and which animals have them?','Flame cells are specialised cells of flatworms (Platyhelminthes) that help in osmoregulation and excretion. Flatworms are dorso-ventrally flattened, bilaterally symmetrical, triploblastic and acoelomate, with organ-level organisation. Examples: Taenia, Fasciola.',['Osmoregulation and excretion','Platyhelminthes','Taenia, Fasciola']],
+[4,'m','Platyhelminthes','How are parasitic flatworms adapted to life inside a host?','Hooks and suckers in parasitic forms help them attach; some absorb nutrients from the host directly through their body surface.',['Hooks and suckers','Absorb food through body surface']],
+[4,'h','Aschelminthes','How can you tell a male from a female roundworm?','The sexes are separate (dioecious) and often show sexual dimorphism: females are longer than males. Roundworms have a complete alimentary canal with a well-developed muscular pharynx; an excretory tube removes body wastes through the excretory pore.',['Dioecious','Females longer than males','Complete gut, muscular pharynx']],
+[4,'h','Annelida','How does an earthworm move without legs, and how does Nereis differ?','Annelids have longitudinal and circular muscles that help in locomotion. Aquatic annelids like Nereis have lateral appendages called parapodia for swimming. Annelids have a closed circulatory system, nephridia for excretion, and a nervous system of paired ganglia connected by lateral nerves to a double ventral nerve cord.',['Longitudinal and circular muscles','Nereis: parapodia for swimming','Closed circulation, nephridia']],
+[4,'h','Arthropoda','Arthropoda is the largest phylum. Name four organs and the job of each that help it succeed.','Arthropods have a chitinous exoskeleton; jointed appendages; respiratory organs – gills, book gills, book lungs or tracheal system; sensory organs – antennae, simple and compound eyes, and statocysts (balancing organs); and excretion through Malpighian tubules. Circulation is open.',['Chitinous exoskeleton, jointed appendages','Gills, book gills, book lungs, trachea','Statocysts balance','Malpighian tubules excrete']],
+[4,'m','Mollusca','What are the radula and the ctenidia?','The radula is a file-like rasping organ in the mouth of molluscs used for feeding. Ctenidia are feather-like gills in the space between the hump and the mantle (mantle cavity), with respiratory and excretory functions.',['Radula: file-like rasping feeding organ','Ctenidia: feather-like gills','Respiratory and excretory']],
+[4,'h','Echinodermata','What is the most distinctive feature of echinoderms and what does it do?','The water vascular system, which helps in locomotion, capture and transport of food, and respiration. Echinoderms also have an endoskeleton of calcareous ossicles (hence "spiny skinned"), have no excretory system, and the adults are radially symmetrical.',['Water vascular system','Locomotion, food capture, respiration','Calcareous ossicles, no excretory system']],
+[4,'h','Hemichordata','Why was Balanoglossus once placed under Chordata, and why is it a separate phylum now?','Hemichordates have a rudimentary structure in the collar called the stomochord, similar to a notochord, so they were once a sub-phylum of Chordata. It is not a true notochord, so they are now a separate phylum among non-chordates. Body has proboscis, collar and trunk; open circulation; gills for respiration; proboscis gland for excretion.',['Stomochord resembles notochord','Not a true notochord – separate phylum','Proboscis, collar, trunk; proboscis gland']],
+[4,'h','Chordata','Name the three fundamental characters of chordates and say where each lies.','A notochord – a rod on the dorsal side; a dorsal hollow nerve cord; and paired pharyngeal gill slits. Chordates are triploblastic, coelomate, bilaterally symmetrical with organ-system level, a post-anal tail and a closed circulatory system.',['Notochord, dorsal','Dorsal hollow nerve cord','Paired pharyngeal gill slits'],'Where is the heart of a chordate?','Ventral – in non-chordates the heart, if present, is dorsal.'],
+[4,'h','Chordata','"All vertebrates are chordates but not all chordates are vertebrates." Justify.','Vertebrates have a notochord during the embryonic period that is replaced by a cartilaginous or bony vertebral column in the adult. Urochordates and cephalochordates (protochordates) have a notochord but no vertebral column, so they are chordates but not vertebrates.',['Notochord replaced by vertebral column in vertebrates','Protochordates keep notochord, no vertebrae','Urochordata, Cephalochordata']],
+[4,'m','Chordata','In which protochordate does the notochord stay only in the larval tail, and in which from head to tail for life?','In Urochordata (e.g. Ascidia, Salpa, Doliolum) the notochord is present only in the larval tail. In Cephalochordata (e.g. Branchiostoma, amphioxus) it extends from head to tail and persists throughout life.',['Urochordata: larval tail only','Cephalochordata: head to tail, whole life','Ascidia vs Branchiostoma']],
+[4,'h','Fishes','How do cyclostomes reproduce, and why are they called "jawless"?','All living cyclostomes are ectoparasites on some fishes. They have a sucking, circular mouth without jaws, an elongated body with 6–15 pairs of gill slits, no scales or paired fins, and a cartilaginous cranium and vertebral column. They are marine but migrate to fresh water for spawning; after spawning they die, and their larvae return to the ocean after metamorphosis.',['Circular sucking mouth, no jaws','Ectoparasites on fishes','Migrate to fresh water to spawn and die','Petromyzon, Myxine']],
+[4,'h','Fishes','Sharks must keep swimming to avoid sinking. Why?','Cartilaginous fishes (Chondrichthyes) have no air bladder, so they have to swim constantly to avoid sinking. They have a ventral mouth, placoid scales, a persistent notochord, gill slits without operculum, powerful jaws, and are predaceous.',['No air bladder','Swim constantly','Placoid scales, no operculum']],
+[4,'m','Fishes','How does a bony fish stay afloat?','Osteichthyes have an air bladder that regulates buoyancy. They have four pairs of gills covered by an operculum, cycloid or ctenoid scales, a mostly terminal mouth and a bony endoskeleton.',['Air bladder regulates buoyancy','Operculum covers 4 pairs of gills','Cycloid/ctenoid scales']],
+[4,'h','Fishes','Torpedo and Trygon: what is special about each?','Torpedo has electric organs, and Trygon has a poison sting. Both are cartilaginous fishes (Chondrichthyes).',['Torpedo: electric organs','Trygon: poison sting','Both Chondrichthyes']],
+[4,'h','Amphibia','Frogs have a cloaca and moist skin. What do these tell you about their excretion, reproduction and breathing?','The alimentary canal, urinary and reproductive tracts open into a common chamber, the cloaca, which opens to the exterior. The moist skin has no scales and helps in respiration along with gills and lungs. Sexes are separate, fertilisation is external, they are oviparous and development is direct or indirect. The heart is three-chambered.',['Cloaca common opening','Moist scaleless skin, cutaneous breathing','External fertilisation, oviparous','3-chambered heart']],
+[4,'h','Reptilia','Crocodile is a reptile, yet its heart differs from other reptiles. How?','Reptiles usually have a three-chambered heart (two auricles and one incompletely divided ventricle), but crocodiles have a four-chambered heart. Reptiles are poikilotherms with dry cornified skin, epidermal scales or scutes, and shed scales as skin cast; fertilisation is internal and they are oviparous with direct development.',['Most reptiles: 3 chambers','Crocodile: 4 chambers','Dry skin with scales/scutes']],
+[4,'h','Aves','Give three adaptations of birds for flight from NCERT.','Forelimbs modified into wings; long bones are hollow with air cavities (pneumatic); and the body is covered by feathers. They also have a beak instead of teeth, a crop and gizzard in the digestive tract, air sacs connected to lungs, a four-chambered heart and are homoiothermous.',['Wings from forelimbs','Pneumatic bones','Feathers; air sacs with lungs']],
+[4,'h','Mammalia','What two features are unique to mammals? Name a mammal that lays eggs and one that flies.','Mammary glands that produce milk to nourish the young, and hair on the skin. External ears (pinnae) are also present and they are homoiothermous with a four-chambered heart. Ornithorhynchus (platypus) is oviparous; Pteropus (flying fox) flies.',['Mammary glands','Hair on skin','Platypus lays eggs; Pteropus flies']],
+/* ---------- Ch 5 Morphology of Flowering Plants ---------- */
+[5,'m','The root','Distinguish tap root, fibrous root and adventitious root with one example each.','In dicots the primary root elongates directly from the radicle and forms a tap root system (mustard). In monocots the primary root is short-lived and is replaced by many roots from the base of the stem – a fibrous root system (wheat). Roots arising from parts other than the radicle are adventitious (grass, Monstera, banyan).',['Tap root from radicle – mustard','Fibrous from stem base – wheat','Adventitious from other parts – banyan, Monstera']],
+[5,'h','The root','Name the regions of a root tip and the job of each.','Root cap protects the tender apex. Behind it is the region of meristematic activity – small, thin-walled cells with dense protoplasm that divide repeatedly. Then the region of elongation, where cells enlarge rapidly and increase root length. Then the region of maturation, which differentiates and bears root hairs that absorb water and minerals.',['Root cap protects','Meristematic region divides','Elongation region lengthens','Maturation region bears root hairs']],
+[5,'h','The root','Why do mangroves (Rhizophora) have roots growing upwards?','In swampy areas the soil is waterlogged and poor in oxygen. Rhizophora has pneumatophores – roots that grow vertically upwards above the ground to get oxygen for respiration.',['Swampy, oxygen-poor soil','Pneumatophores grow upward','Get oxygen for respiration']],
+[5,'m','The root','Prop roots and stilt roots – how are they different? Give examples.','Both are supporting adventitious roots. Prop roots hang down from the branches of a banyan tree and support the large tree. Stilt roots arise from the lower nodes of the stem in maize and sugarcane.',['Prop roots: from branches – banyan','Stilt roots: from lower nodes – maize, sugarcane','Both support']],
+[5,'h','The stem','How would you prove that a potato is a stem and not a root?','A potato tuber has nodes and internodes – the "eyes" are nodes that bear buds, and scale leaves are present. Roots do not have nodes, internodes or buds. So the potato is an underground stem modified to store food.',['Has eyes = nodes with buds','Scale leaves','Roots have no nodes']],
+[5,'h','The stem','Tendrils of cucumber and pea look alike. Are they the same organ?','No. In cucumber (and pumpkin, watermelon, grapevine) tendrils develop from axillary buds – stem tendrils. In pea, the tendrils are modified leaflets – leaf tendrils. They are analogous: same function, different origin.',['Cucumber: stem tendril from axillary bud','Pea: leaf tendril from leaflets','Analogous organs']],
+[5,'m','The stem','What is a phylloclade? How is Opuntia adapted to a desert?','A phylloclade is a flattened (Opuntia) or fleshy cylindrical (Euphorbia) green stem that carries out photosynthesis, while the leaves are reduced to spines to cut water loss.',['Flattened green photosynthetic stem','Leaves reduced to spines','Opuntia, Euphorbia']],
+[5,'h','The stem','Runner, stolon, offset and sucker – how do they spread the plant?','All are sub-aerial stems for vegetative propagation. Runner: grass and strawberry spread to new niches; when older parts die, new plants remain. Stolon: a slender lateral branch from the base arches downward to touch the ground (mint, jasmine). Offset: a short, one-internode branch with a rosette of leaves and a tuft of roots in aquatic plants (Pistia, Eichhornia). Sucker: lateral branches from the basal underground stem grow obliquely upward and give leafy shoots (banana, pineapple, Chrysanthemum).',['Runner – grass, strawberry','Stolon – mint, jasmine','Offset – Pistia, Eichhornia','Sucker – banana, pineapple, Chrysanthemum']],
+[5,'h','The leaf','Differentiate a pinnately compound leaf from a leaf with incised lamina. How do you tell them apart?','In a compound leaf the incisions reach the midrib, forming many leaflets. A bud is present in the axil of the petiole of a compound leaf, but not in the axil of individual leaflets. In a simple leaf the incisions do not touch the midrib.',['Compound: incisions reach midrib','Bud in axil of petiole, not leaflets','Simple: lamina entire or incised, not to midrib']],
+[5,'m','The leaf','What is phyllotaxy? Give an example of each type.','Phyllotaxy is the pattern of arrangement of leaves on the stem or branch. Alternate – a single leaf at each node in alternate manner (china rose, mustard, sunflower). Opposite – a pair of leaves at each node opposite each other (Calotropis, guava). Whorled – more than two leaves at a node forming a whorl (Alstonia).',['Alternate – china rose, mustard','Opposite – Calotropis, guava','Whorled – Alstonia']],
+[5,'h','The leaf','In Australian Acacia the leaves are small and short-lived. What takes over photosynthesis?','The petioles expand, become green and make food. These flattened green petioles (phyllodes) photosynthesise.',['Leaves small, short-lived','Petioles expand and turn green','Petioles make food']],
+[5,'h','The inflorescence','Distinguish racemose and cymose inflorescence.','In racemose the main axis keeps growing and flowers are borne laterally in acropetal succession (older below, younger above). In cymose the main axis terminates in a flower, so it is limited in growth, and flowers are borne in basipetal order.',['Racemose: axis continues, acropetal','Cymose: axis ends in flower, basipetal']],
+[5,'h','The flower','Define hypogynous, perigynous and epigynous flowers with examples.','Hypogynous: gynoecium highest, other parts below it; ovary superior (mustard, china rose, brinjal). Perigynous: gynoecium in the centre, other parts on the rim of the thalamus at about the same level; ovary half-inferior (plum, rose, peach). Epigynous: thalamus margin grows upward enclosing the ovary fully, other parts arise above it; ovary inferior (guava, cucumber, ray florets of sunflower).',['Hypogynous – superior ovary – mustard','Perigynous – half-inferior – plum, rose','Epigynous – inferior – guava, cucumber']],
+[5,'h','The flower','What is vexillary or papilionaceous aestivation? In which family?','Found in pea and bean flowers (Fabaceae). There are five petals: the largest – standard (vexillum) – overlaps the two lateral petals (wings), which in turn overlap the two smallest anterior petals (keel).',['Pea, bean – Fabaceae','Standard overlaps wings','Wings overlap keel']],
+[5,'h','The flower','What are epipetalous and epiphyllous stamens? Give examples.','When stamens are attached to the petals they are epipetalous, as in brinjal. When attached to the perianth they are epiphyllous, as in the flowers of lily.',['Epipetalous – on petals – brinjal','Epiphyllous – on perianth – lily']],
+[5,'h','The flower','Name the types of placentation with one example each.','Marginal – placenta forms a ridge along the ventral suture (pea). Axile – placenta axial, ovules on it in a multilocular ovary (china rose, tomato, lemon). Parietal – ovules on the inner wall or peripheral part, false septum makes it two-chambered (mustard, Argemone). Free central – ovules on the central axis, septa absent (Dianthus, Primrose). Basal – placenta at the base, a single ovule (sunflower, marigold).',['Marginal – pea','Axile – china rose, tomato, lemon','Parietal – mustard, Argemone','Free central – Dianthus; Basal – sunflower']],
+[5,'h','The fruit','Mango and coconut are drupes. Why is the edible part different in each?','A drupe develops from a monocarpellary superior ovary and is one-seeded. In mango the pericarp is differentiated into a thin outer epicarp, a fleshy edible mesocarp and a stony hard endocarp. In coconut the mesocarp is fibrous, and we eat the endosperm.',['Drupe: one-seeded, monocarpellary','Mango: fleshy mesocarp eaten','Coconut: fibrous mesocarp, endosperm eaten']],
+[5,'h','The seed','Compare the seed of a dicot (gram) and a monocot (maize).','Gram: seed coat (testa and tegmen), hilum, micropyle; embryo of an embryonal axis and two cotyledons; usually non-endospermous. Maize: seed coat fused with the fruit wall; endospermic – bulky endosperm stores food, separated from the embryo by the aleurone layer; one large shield-shaped cotyledon (scutellum); plumule and radicle enclosed in coleoptile and coleorhiza.',['Dicot: two cotyledons, often no endosperm','Monocot: endospermous, aleurone layer','Scutellum; coleoptile and coleorhiza']],
+[5,'h','Semi-technical description','Write the floral formula of Fabaceae and explain the symbols.','% ⚥ K(5) C1+2+(2) A(9)+1 G1. % – zygomorphic; ⚥ – bisexual; K(5) – five sepals, gamosepalous; C1+2+(2) – papilionaceous corolla: standard, two wings, two fused keel petals; A(9)+1 – diadelphous stamens, nine fused and one free; G1 – monocarpellary superior ovary.',['Zygomorphic, bisexual','Papilionaceous corolla','Diadelphous (9)+1 stamens','Monocarpellary superior ovary']],
+[5,'h','Families','Why is Solanaceae called the "potato family"? Name its floral features.','It includes potato, and also tomato, brinjal, chilli, belladonna (medicine) and tobacco. Flowers are bisexual and actinomorphic, with five united persistent sepals, five united petals, five epipetalous stamens, and a bicarpellary syncarpous superior ovary with axile placentation, obliquely placed. Fruit a berry or capsule.',['Potato, tomato, brinjal, tobacco','Epipetalous stamens','Bicarpellary, obliquely placed ovary, axile']],
+[5,'h','Families','Liliaceae is a monocot family. What features would you see in its flower?','Bisexual, actinomorphic flowers; perianth of six tepals (3+3), often united into a tube; six stamens (3+3), epitepalous; tricarpellary, syncarpous superior ovary, trilocular, with axile placentation; fruit a capsule, rarely berry. Examples: tulip, Gloriosa, Asparagus, Aloe, Colchicum.',['Six tepals, often united','Six epitepalous stamens','Tricarpellary, trilocular, axile']],
+/* ---------- Ch 6 Anatomy of Flowering Plants ---------- */
+[6,'m','Meristems','Apical, intercalary and lateral meristems – where are they and what do they produce?','Apical meristems at root and shoot tips cause primary growth in length. Intercalary meristems occur between mature tissues, at the base of internodes in grasses, and regenerate parts eaten by herbivores. Lateral meristems – fascicular vascular cambium, interfascicular cambium and cork cambium – occur in mature regions and cause secondary growth (thickness).',['Apical: tips, length','Intercalary: grasses, regrowth','Lateral: cambium, cork cambium – thickness']],
+[6,'h','Simple tissues','Collenchyma and sclerenchyma both support. How are they different?','Collenchyma cells are living, with thickened corners due to cellulose, hemicellulose and pectin; they occur in layers below the epidermis of dicots, give mechanical support to growing parts and may have chloroplasts. Sclerenchyma cells are dead, with very thick lignified walls and few or numerous pits; fibres and sclereids provide mechanical support to organs.',['Collenchyma: living, thick corners, pectin','Sclerenchyma: dead, lignified','Collenchyma in young dicot stem; sclereids in nut shells, guava pulp']],
+[6,'h','Complex tissues','Gymnosperms lack vessels. What conducts water in them, and what is missing in their phloem?','Water is conducted by tracheids. Gymnosperm phloem lacks sieve tubes and companion cells; instead it has albuminous cells and sieve cells.',['Tracheids conduct water','No sieve tubes, no companion cells','Albuminous cells and sieve cells instead']],
+[6,'h','Complex tissues','Protoxylem and metaxylem – what are endarch and exarch?','The first-formed primary xylem is protoxylem, the later is metaxylem. In stems protoxylem lies towards the centre (pith) and metaxylem towards the periphery – endarch. In roots protoxylem lies towards the periphery and metaxylem towards the centre – exarch.',['Stem: endarch','Root: exarch','Protoxylem first-formed']],
+[6,'h','Complex tissues','Why does the companion cell die when its sieve tube dies?','Sieve tube elements lose their nucleus at maturity, and their functions are controlled by the nucleus of the companion cells. The companion cells are specialised parenchyma connected to the sieve tube by pit fields, so the two depend on each other.',['Mature sieve tube has no nucleus','Companion cell nucleus controls it','Connected by pit fields']],
+[6,'m','Tissue systems','Describe a stomatal apparatus in a grass leaf.','Stomata regulate transpiration and gas exchange. Each has two bean-shaped guard cells enclosing the stomatal pore; in grasses the guard cells are dumb-bell shaped. Their outer walls are thin and inner walls (towards the pore) highly thickened; they have chloroplasts. Subsidiary cells around them, with the guard cells and pore, form the stomatal apparatus.',['Grass guard cells dumb-bell shaped','Inner walls thick, outer thin','Subsidiary cells; stomatal apparatus']],
+[6,'h','Anatomy of root','Why is the endodermis of the root called a "barrier"?','The endodermis is a single layer of barrel-shaped cells without intercellular spaces whose tangential and radial walls have a deposit of water-impermeable, waxy suberin – the Casparian strips. These force water and minerals to pass through the cell protoplasm into the vascular cylinder.',['Single layer, no gaps','Suberin – Casparian strips','Controls entry into the stele']],
+[6,'h','Anatomy of root','Lateral roots and vascular cambium both start in one layer of the dicot root. Which one?','The pericycle – thick-walled parenchyma just inside the endodermis. Lateral roots and the vascular cambium during secondary growth originate in these cells.',['Pericycle','Lateral roots arise here','Vascular cambium arises here']],
+[6,'h','Anatomy of root','A root section shows six or more xylem bundles and a large pith. Dicot or monocot? Why?','Monocot. A monocot root has more than six xylem bundles (polyarch) and a large, well-developed pith, and does not undergo secondary growth. A dicot root has two to four xylem bundles and a small or no pith.',['Polyarch, more than six bundles','Large pith','No secondary growth']],
+[6,'h','Anatomy of stem','How would you identify a monocot stem section under the microscope?','A sclerenchymatous hypodermis; many scattered vascular bundles, each surrounded by a sclerenchymatous bundle sheath; a large conspicuous parenchymatous ground tissue; no distinct pith; vascular bundles conjoint and closed; peripheral bundles smaller than central ones; and phloem parenchyma absent, with water-containing cavities in the bundles.',['Scattered bundles with sheath','Conjoint and closed','No pith; phloem parenchyma absent','Water cavities']],
+[6,'h','Anatomy of leaf','Why are there more stomata on the lower surface of a dicot leaf, and how does a monocot leaf differ?','A dicot (dorsiventral) leaf has its abaxial (lower) epidermis bearing more stomata, and its mesophyll is differentiated into palisade parenchyma (adaxial) and spongy parenchyma (abaxial). An isobilateral monocot leaf has stomata on both surfaces and its mesophyll is not differentiated into palisade and spongy.',['Dicot: more stomata on lower surface','Palisade above, spongy below','Monocot: stomata both sides, undifferentiated mesophyll']],
+[6,'h','Anatomy of leaf','What are bulliform cells and why do grass leaves roll?','In grasses, some adaxial epidermal cells along the veins become large, empty and colourless – bulliform cells. When turgid they expose the leaf surface; when flaccid due to water stress they make the leaf curl inwards to reduce water loss.',['Large colourless adaxial cells','Turgid: leaf open','Flaccid under water stress: leaf rolls']],
+[6,'h','Secondary growth','Spring wood and autumn wood – how do they make annual rings, and what do they tell us?','In spring the cambium is very active, producing many xylem elements with wider vessels – spring or early wood, lighter and lower density. In winter it is less active, producing fewer, narrower vessels – autumn or late wood, darker and denser. One ring of each forms an annual ring, so counting rings estimates the age of the tree.',['Spring wood: wide vessels, light','Autumn wood: narrow, dense, dark','One pair = annual ring – age of tree']],
+[6,'h','Secondary growth','Heartwood vs sapwood – which conducts water and why is heartwood durable?','In old trees the central secondary xylem is dark brown due to deposition of tannins, resins, oils, gums, aromatic substances and essential oils – heartwood. It does not conduct water but gives mechanical support and resists microorganisms and insects. The peripheral, lighter secondary xylem – sapwood – conducts water and minerals.',['Heartwood: dark, deposits, durable','Heartwood does not conduct','Sapwood conducts water']],
+[6,'h','Secondary growth','What does "bark" mean in NCERT, and how are lenticels formed?','Bark is a non-technical term for all tissues outside the vascular cambium, including secondary phloem – periderm plus secondary phloem. Phellogen forms phellem (cork) outside and phelloderm inside; together they are the periderm. At places phellogen cuts off loosely arranged parenchyma instead of cork, which ruptures the epidermis as lens-shaped openings – lenticels – for gas exchange.',['Bark = everything outside vascular cambium','Periderm = phellem + phellogen + phelloderm','Lenticels: gas exchange in woody trees']],
+/* ---------- Physics Ch 3 Motion in a Plane ---------- */
+[103,'m','Vectors','Is time a vector? Is current a vector? Defend your answer.','Time is a scalar – it has only magnitude. Electric current has a direction but does not obey the laws of vector addition (currents meeting at a junction add algebraically), so it is a scalar. A physical quantity is a vector only if it has magnitude and direction and follows the triangle or parallelogram law.',['Time: scalar','Current has direction but is scalar','Vector must obey vector addition laws']],
+[103,'h','Vectors','Can the sum of two vectors of different magnitudes be zero? Can three such vectors add to zero?','Two vectors of different magnitudes can never give a zero resultant – the resultant ranges from (A − B) to (A + B), and A − B ≠ 0. Three vectors can sum to zero if they form a closed triangle, i.e. each magnitude is less than the sum of the other two.',['Two unequal: never zero','Resultant between A−B and A+B','Three can: closed triangle']],
+[103,'h','Vectors','What is a null vector and why do we need it?','A null (zero) vector has zero magnitude and an arbitrary direction. It is needed so that the sum of a vector and its negative is still a vector (A + (−A) = 0), and it describes, for example, the displacement of a body that returns to its starting point.',['Zero magnitude, any direction','A + (−A) = 0','Displacement after returning to start']],
+[103,'h','Vectors','Show that a unit vector has no unit or dimension.','A unit vector is a vector divided by its own magnitude, â = A/|A|. The units cancel, so it is dimensionless and unitless; its only role is to specify direction.',['â = A/|A|','Units cancel','Only gives direction']],
+[103,'h','Vectors','Why is vector addition commutative and associative but subtraction not commutative?','By the parallelogram/triangle law A + B = B + A and (A + B) + C = A + (B + C). Subtraction is the addition of the negative: A − B = A + (−B), while B − A = −(A − B), so the two are equal in magnitude but opposite in direction.',['A + B = B + A','Associative too','A − B = −(B − A)']],
+[103,'h','Projectile','At the highest point of a projectile, what are its velocity and acceleration?','Velocity is not zero – the vertical component is zero but the horizontal component u cos θ continues, so the speed is u cos θ, directed horizontally. Acceleration is g, vertically downward, at every point including the top.',['Velocity = u cos θ, horizontal','Vertical velocity zero','Acceleration g downward always']],
+[103,'h','Projectile','For what angle of projection is the range maximum, and which two angles give the same range?','R = u² sin 2θ / g, maximum when sin 2θ = 1, i.e. θ = 45°, giving R = u²/g. Complementary angles θ and (90° − θ) give the same range because sin 2θ = sin(180° − 2θ).',['R = u² sin2θ/g','Max at 45°, R = u²/g','θ and 90° − θ give equal range']],
+[103,'h','Projectile','Prove that the path of a projectile is a parabola.','Horizontally x = (u cos θ) t, so t = x/(u cos θ). Vertically y = (u sin θ) t − ½ g t². Substituting, y = x tan θ − g x² / (2u² cos² θ), which is of the form y = ax − bx², the equation of a parabola.',['x = u cosθ t','y = u sinθ t − ½gt²','y = x tanθ − gx²/(2u²cos²θ)']],
+[103,'h','Projectile','A ball is dropped and another thrown horizontally from the same height at the same time. Which lands first?','Both land together. The horizontal motion does not affect the vertical motion; both start with zero vertical velocity and fall under the same g, so they take the same time t = √(2h/g).',['Independent horizontal and vertical motion','Same vertical start velocity (zero)','t = √(2h/g) for both']],
+[103,'h','Circular motion','A car moves on a circle at constant speed. Is it accelerated? Is any work done by the centripetal force?','Yes – the direction of velocity keeps changing, so there is a centripetal acceleration v²/r directed towards the centre. The centripetal force is always perpendicular to the velocity, so it does no work and the speed (kinetic energy) stays constant.',['Direction changes – accelerated','a = v²/r = ω²r, towards centre','Force ⟂ velocity – no work']],
+[103,'h','Circular motion','Relate angular speed, linear speed, time period and frequency in uniform circular motion.','v = ωr; ω = 2π/T = 2πν; so v = 2πr/T and the centripetal acceleration a = v²/r = ω²r = 4π²ν²r.',['v = ωr','ω = 2π/T = 2πν','a = ω²r = 4π²ν²r']],
+[103,'m','Relative velocity','Rain falls vertically but a running person tilts the umbrella forward. Why?','Relative to the running person, the rain\'s velocity is v_rain − v_person, which has a horizontal component opposite to the person\'s motion. So the rain appears to come slantingly from the front, and the umbrella must be tilted forward at an angle tan θ = v_person / v_rain from the vertical.',['Relative velocity v_r − v_p','Rain appears to come from front','tan θ = v_p/v_r']],
+[103,'h','Motion in a plane','Can a body have zero velocity and non-zero acceleration? Give two examples.','Yes. A ball thrown upward has zero velocity at the highest point but acceleration g downward. A pendulum bob at its extreme position has zero velocity but non-zero (tangential) acceleration.',['Ball at top of flight','Pendulum at extreme','Acceleration ≠ 0 though v = 0']],
+[103,'h','Motion in a plane','Average velocity vs instantaneous velocity: when are they equal?','Average velocity is total displacement divided by total time. Instantaneous velocity is the limit Δr/Δt as Δt → 0 and is tangent to the path. They are equal only when the velocity is constant, i.e. uniform motion in a straight line.',['Average = Δr/Δt over interval','Instantaneous = limit, tangent to path','Equal only for constant velocity']]
+];
+const VIVA=VIVA_RAW.map((r,i)=>({id:'v'+String(i+1).padStart(3,'0'),ch:r[0],d:r[1],tp:r[2],q:r[3],a:r[4],k:r[5]||[],fq:r[6]||null,fa:r[7]||null}));
+
+/* =================== Viva: practise and test oral questions with Oracle, the examiner ===================
+   You answer out loud (or jot it down), then tick the key points you actually said.
+   Score per question = points covered ÷ total points. S.viva[id]=[timesFaced,lastScore,bestScore] */
+const VIVA_SEC=60;
+const vivaRec=id=>(S.viva||{})[id];
+function vivaNote(q,sc){S.viva=S.viva||{};const r=S.viva[q.id]||[0,0,0];r[0]++;r[1]=sc;r[2]=Math.max(r[2],sc);S.viva[q.id]=r;}
+const vivaShaky=q=>{const r=vivaRec(q.id);return r&&r[1]<.6;};
+const vivaGrade=p=>p>=.85?['Distinction','Outstanding. The examiner has nothing left to ask.']:p>=.7?['First class','Strong answers – a couple of points slipped.']:p>=.5?['Pass','You know the ideas; say them more completely.']:['Another go','Read the model answers and face me again.'];
+const vivaVoiceOK=()=>'speechSynthesis' in window;
+function vivaSay(t){if(!S.vivaVoice||!vivaVoiceOK())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,''));u.lang='en-IN';u.rate=.98;speechSynthesis.speak(u);}catch(e){}}
+function vivaHush(){try{vivaVoiceOK()&&speechSynthesis.cancel();}catch(e){}}
+
+function vivaPick(pool,n,how){const fresh=pool.filter(q=>!vivaRec(q.id)),shaky=pool.filter(vivaShaky);
+  if(how==='tough')return shuffle(pool.filter(q=>q.d==='h')).slice(0,n);
+  if(how==='shaky')return shuffle(shaky).slice(0,n);
+  /* smart: shaky first, then new, then the rest – with tough ones mixed in */
+  const out=[],used=new Set();const add=q=>{if(q&&!used.has(q.id)&&out.length<n){used.add(q.id);out.push(q);}};
+  shuffle(shaky).slice(0,Math.ceil(n*.4)).forEach(add);shuffle(fresh).forEach(add);shuffle(pool).forEach(add);return out;}
+
+/* ---------- the Viva tab ---------- */
+function renderViva(el){
+  const s=SUBJECTS.find(x=>x.id===App.subj);if(!s)return needSubject(el,'Viva','Pick a subject to face its viva.');
+  el.innerHTML=`<div class="ph"><h1>Viva</h1><p>Face the examiner. Oracle asks – you answer out loud, as if you were in the viva room – then tick the points you really said and see the model answer.</p></div>`;
+  el.appendChild(subjPicker(()=>App.render(false,true)));
+  const w=h('<div class="pv2 vv"></div>');el.appendChild(w);
+  const pool=VIVA.filter(q=>subjOf(q.ch)&&subjOf(q.ch).id===s.id);
+  if(!s.chapters.length||!pool.length){w.innerHTML=s.chapters.length?'<p class="muted">Viva questions for this subject are coming soon.</p>':emptySubject(s);return;}
+  const faced=pool.filter(q=>vivaRec(q.id)),avg=faced.length?Math.round(faced.reduce((a,q)=>a+vivaRec(q.id)[1],0)/faced.length*100):null;
+  const tests=(S.vivaTests||[]).filter(t=>t.subj===s.id),best=tests.length?Math.max(...tests.map(t=>t.pct)):null,shaky=pool.filter(vivaShaky).length;
+  const oracle=engBy('Oracle');
+  w.innerHTML=`
+   <div class="pv-stats"><div class="pv-st"><span>Questions faced</span><b>${faced.length}<small>/${pool.length}</small></b></div><div class="pv-st ok"><span>Average answer</span><b>${avg==null?'–':avg+'%'}</b></div>
+     <div class="pv-st bad"><span>Shaky answers</span><b>${shaky}</b>${shaky?'<button class="pv-ln" id="vvShaky">Fix them</button>':''}</div><div class="pv-st"><span>Best viva test</span><b>${best==null?'–':best+'%'}</b></div></div>
+   <div class="vv-modes">
+     <section class="vv-mode vv-p"><div class="vv-badge">${engGlyph(oracle)}</div><h2>Viva practice</h2><p>No clock. Hints if you are stuck, and the examiner asks follow-up questions.</p><button class="btn" id="vvPr">Practise 10 questions</button></section>
+     <section class="vv-mode vv-t"><div class="vv-badge vv-clock"><span>${VIVA_SEC}</span></div><h2>Viva test</h2><p>10 questions, ${VIVA_SEC} seconds each, no hints. The examiner grades you – Distinction, First class or Pass.</p><button class="btn" id="vvTe">Face the examiner</button></section>
+   </div>
+   ${vivaVoiceOK()?`<label class="vv-voice"><input type="checkbox" id="vvVoice" ${S.vivaVoice?'checked':''}><span class="vv-sw" aria-hidden="true"></span><span><b>Examiner voice</b><small>Oracle reads each question aloud</small></span></label>`:''}
+   <input class="pv-search" type="search" placeholder="Search a topic, e.g. ${s.id==='phy'?'projectile, vector':'coelom, placentation, Casparian'}" aria-label="Search viva topics">
+   <section class="pv-list card"><h2 class="pv-sh">${s.name} viva</h2><div class="pv-rows"></div></section>
+   ${tests.length?`<section class="card tv-res"><h2 class="pv-sh">Viva results</h2>${tests.slice(0,12).map(t=>`<div class="tv-r"><span class="tv-rt"><b>${esc(t.title)}</b><small>${new Date(t.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'})} · ${t.n} questions · ${t.grade}</small></span><span class="tv-rs"><b>${t.marks}/10</b><span class="pv-bar"><i style="width:${t.pct}%" class="${t.pct>=70?'done':t.pct>=50?'mid':''}"></i></span></span></div>`).join('')}</section>`:''}`;
+  const rows=$('.pv-rows',w);
+  const chRow=c=>{const cp=c?pool.filter(q=>q.ch===c.key):pool;if(!cp.length)return null;const fc=cp.filter(q=>vivaRec(q.id)).length,sk=cp.filter(vivaShaky).length;
+    const tps=[...new Set(cp.map(q=>q.tp))];
+    const r=h(`<div class="pv-row" data-text="${esc(((c?c.title:'all chapters')+' '+tps.join(' ')+' '+cp.map(q=>q.q).join(' ')).toLowerCase())}">
+      <div class="pv-top"><div class="pv-info"><b>${c?`<span class="pv-cn">Ch ${c.num}</span>${c.title}`:'All chapters'}</b><small>${cp.length} questions · ${fc} faced${sk?` · <span class="bad">${sk} shaky</span>`:''} · ${cp.filter(q=>q.d==='h').length} tough</small>
+        <div class="pv-bar"><i style="width:${(fc/cp.length*100).toFixed(1)}%"></i></div></div>
+        <div class="pv-acts"><button class="btn sm" data-a="p">Practise</button><button class="pv-b" data-a="t">Test</button><button class="pv-b" data-a="tough">Toughest 5</button><button class="pv-b" data-a="q5">Quick 5</button>${sk?`<button class="pv-b pv-rev" data-a="shaky">Shaky (${sk})</button>`:''}</div></div>
+      <details class="pv-more"><summary>Choose questions and topics</summary><div class="pv-form">
+        <label>How many? <input type="number" class="pv-n" min="1" max="${cp.length}" value="${Math.min(10,cp.length)}" inputmode="numeric"></label>
+        <select class="vv-m" aria-label="Mode"><option value="p">Practice – no clock</option><option value="t">Test – ${VIVA_SEC} s each</option></select>
+        <select class="pv-which" aria-label="Which questions"><option value="smart">Smart mix</option><option value="new">Not faced yet</option><option value="tough">Tough only</option><option value="shaky">Only shaky ones</option></select>
+        ${tps.length>1?`<details class="pv-tp"><summary><span class="pv-tps">All topics</span></summary><div class="pv-tpl"><label class="pv-tall"><input type="checkbox" checked data-all> All topics</label>${tps.map(t=>`<label><input type="checkbox" value="${esc(t)}" checked> ${esc(t)} <small>${cp.filter(q=>q.tp===t).length}</small></label>`).join('')}</div></details>`:''}
+        <button class="btn sm pv-start">Start</button></div></details></div>`);
+    const ttl=x=>(c?`Ch ${c.num} · `:'')+x;
+    r.querySelector('.pv-acts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+      if(a==='p')vivaRun(vivaPick(cp,10),'p',ttl('Viva practice'));else if(a==='t')vivaRun(vivaPick(cp,10),'t',ttl('Viva test'));
+      else if(a==='tough')vivaRun(vivaPick(cp,5,'tough'),'p',ttl('Toughest 5'));else if(a==='q5')vivaRun(vivaPick(cp,5),'p',ttl('Quick 5'));else vivaRun(vivaPick(cp,10,'shaky'),'p',ttl('Shaky answers'));};
+    const tp=$('.pv-tp',r);if(tp){const boxes=$$('input[value]',tp),allB=$('input[data-all]',tp),lab=$('.pv-tps',tp);
+      const sync=()=>{const on=boxes.filter(b=>b.checked);allB.checked=on.length===boxes.length;lab.textContent=on.length===boxes.length?'All topics':on.length?`${on.length} topic${on.length>1?'s':''} chosen`:'No topic chosen';};
+      allB.onchange=()=>{boxes.forEach(b=>b.checked=allB.checked);sync();};boxes.forEach(b=>b.onchange=sync);}
+    $('.pv-start',r).onclick=()=>{const n=Math.max(1,parseInt($('.pv-n',r).value)||10),m=$('.vv-m',r).value,wh=$('.pv-which',r).value;
+      const on=tp?new Set($$('input[value]',tp).filter(b=>b.checked).map(b=>b.value)):null;if(on&&!on.size){toast('Choose at least one topic');return;}
+      let base=cp.filter(q=>!on||on.has(q.tp));if(wh==='new')base=base.filter(q=>!vivaRec(q.id));
+      const qs=wh==='smart'||wh==='new'?vivaPick(base,n):vivaPick(base,n,wh);if(!qs.length){toast('No questions match – try other settings');return;}vivaRun(qs,m,ttl('Your viva'));};
+    return r;};
+  s.chapters.forEach(c=>{const r=chRow(c);r&&rows.appendChild(r);});if(s.chapters.length>1){const r=chRow(null);r&&rows.appendChild(r);}
+  $('#vvPr',w).onclick=()=>vivaRun(vivaPick(pool,10),'p','Viva practice');
+  $('#vvTe',w).onclick=()=>vivaRun(vivaPick(pool,10),'t','Viva test');
+  $('#vvShaky',w)&&($('#vvShaky',w).onclick=()=>vivaRun(vivaPick(pool,10,'shaky'),'p','Shaky answers'));
+  const vc=$('#vvVoice',w);vc&&(vc.onchange=()=>{S.vivaVoice=vc.checked;save();if(vc.checked)vivaSay('Good morning. I am Oracle, your examiner. Shall we begin?');else vivaHush();});
+  $('.pv-search',w).oninput=e=>{const v=e.target.value.trim().toLowerCase();$$('.pv-row',w).forEach(r=>r.classList.toggle('hidden',!!v&&!r.dataset.text.includes(v)));};}
+
+/* ---------- the viva room ---------- */
+function vivaRun(qs,mode,title){if(!qs.length){toast('No questions here yet');return;}
+  const test=mode==='t';
+  App.push(scr=>{
+    let i=0,tm=0,left=VIVA_SEC,t0=0;const sc=new Array(qs.length).fill(null);
+    const o=engBy('Oracle');
+    scr.innerHTML=`<div class="vr ${test?'vr-test':''}">
+      <div class="vr-top"><div class="vr-dots">${qs.map((_,k)=>`<i data-k="${k}"></i>`).join('')}</div><div class="vr-sc"><b class="vr-pts">0</b><small>/ ${qs.length}</small></div></div>
+      <div class="vr-stage"><div class="vr-bot">${oracleSVG(o)}</div>
+        <div class="vr-bubble"><div class="vr-meta"></div><p class="vr-q"></p><button class="vr-spk" aria-label="Read the question aloud" title="Read aloud">${'speechSynthesis' in window?'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a3.5 3.5 0 0 1 0 6M18.5 6.5a7 7 0 0 1 0 11"/></svg>':''}</button></div>
+        <div class="vr-timer"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="t0"/><circle cx="22" cy="22" r="19" class="t1"/></svg><b></b></div></div>
+      <div class="vr-body"></div></div>`;
+    const body=$('.vr-body',scr),bot=$('.vr-bot',scr),tq=$('.vr-q',scr),tmr=$('.vr-timer',scr),dots=$$('.vr-dots i',scr);
+    $('.vr-spk',scr).onclick=()=>{const q=qs[i];const was=S.vivaVoice;S.vivaVoice=true;vivaSay(q.q);S.vivaVoice=was;};
+    const stopT=()=>{clearInterval(tm);tm=0;};
+    const ring=()=>{const c=$('.t1',tmr);const f=test?left/VIVA_SEC:0;c.style.strokeDashoffset=String(119.4*(1-f));$('b',tmr).textContent=test?left:Math.floor((performance.now()-t0)/1000);tmr.classList.toggle('low',test&&left<=10);};
+    let typer=0;const type=(el,txt,done)=>{clearTimeout(typer);bot.classList.add('talk');const plain=txt;let c=0;
+      if(FX.lite||matchMedia('(prefers-reduced-motion: reduce)').matches){el.innerHTML=plain;bot.classList.remove('talk');done&&done();return;}
+      const tick=()=>{c+=3;el.textContent=plain.slice(0,c);if(c<plain.length)typer=setTimeout(tick,18);else{el.innerHTML=plain;bot.classList.remove('talk');done&&done();}};tick();};
+    const ask=()=>{stopT();vivaHush();const q=qs[i];dots.forEach((d,k)=>d.classList.toggle('cur',k===i));
+      $('.vr-meta',scr).innerHTML=`<span>Question ${i+1} of ${qs.length}</span><span class="vr-tp">${esc(q.tp)}</span>${q.d==='h'?'<span class="vr-tough">Tough</span>':''}`;
+      type(tq,q.q);vivaSay(q.q);
+      body.innerHTML=`<div class="vr-ans"><p class="vr-tip">${test?'Answer out loud now – the clock is running.':'Answer out loud, as you would in front of the examiner. Take your time.'}</p>
+        <details class="vr-write"><summary>Or write it down</summary><textarea rows="3" placeholder="Your answer (optional – only you see this)"></textarea></details>
+        <div class="vr-hint hidden"></div>
+        <div class="vr-btns">${test?'':'<button class="btn ghost" id="vrHint">Hint</button>'}<button class="btn" id="vrDone">I’ve answered – show the model answer</button></div></div>`;
+      if(!test){$('#vrHint',body).onclick=e=>{const hb=$('.vr-hint',body);hb.classList.remove('hidden');const k=q.k[0]||'';hb.innerHTML=`<b>Hint:</b> start with “${esc(k.split(/\s+/).slice(0,3).join(' '))}…” – there are ${q.k.length} key points to cover.`;e.target.disabled=true;};}
+      $('#vrDone',body).onclick=()=>reveal(false);
+      t0=performance.now();left=VIVA_SEC;ring();tm=setInterval(()=>{if(!scr.isConnected){stopT();vivaHush();return;}if(test){left--;if(left<=0){ring();reveal(true);return;}}ring();},1000);};
+    const reveal=timeUp=>{stopT();vivaHush();const q=qs[i];const mine=($('textarea',body)||{}).value||'';
+      body.innerHTML=`${timeUp?'<div class="vr-up">Time’s up – the examiner moves on.</div>':''}
+        <div class="vr-model"><div class="vr-mh">Model answer</div><p>${q.a}</p></div>
+        ${mine.trim()?`<div class="vr-mine"><div class="vr-mh">What you wrote</div><p>${esc(mine)}</p></div>`:''}
+        <div class="vr-kp"><div class="vr-mh">Tick every point you actually said</div><div class="vr-chips">${q.k.map((k,n)=>`<button class="vr-chip" data-n="${n}" aria-pressed="false"><span class="vr-ck"></span>${esc(k)}</button>`).join('')}</div>
+          <div class="vr-quick"><button class="btn ghost sm" data-all="1">I said all of it</button><button class="btn ghost sm" data-all="0">I missed it</button></div></div>
+        <div class="vr-fu hidden"></div>
+        <button class="btn w100 vr-next">${i+1<qs.length?'Next question':'See my result'}</button>`;
+      if(!FX.lite)$('.vr-model',body).animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:280});
+      const chips=$$('.vr-chip',body);const score=()=>chips.filter(c=>c.classList.contains('on')).length/Math.max(1,chips.length);
+      const say=()=>{const p=score();bot.dataset.mood=p>=.85?'happy':p>=.5?'ok':'sad';};
+      chips.forEach(c=>c.onclick=()=>{c.classList.toggle('on');c.setAttribute('aria-pressed',c.classList.contains('on'));try{navigator.vibrate&&navigator.vibrate(6);}catch(e){}say();});
+      $$('.vr-quick [data-all]',body).forEach(b=>b.onclick=()=>{chips.forEach(c=>{const on=b.dataset.all==='1';c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);});say();});
+      bot.dataset.mood='';
+      /* the examiner follows up (practice: always when there is one; test: shown after, not scored) */
+      if(q.fq){const fu=$('.vr-fu',body);fu.classList.remove('hidden');fu.innerHTML=`<div class="vr-mh">The examiner follows up</div><p class="vr-fq">${esc(q.fq)}</p><button class="btn ghost sm">Show answer</button>`;
+        $('button',fu).onclick=e=>{e.target.replaceWith(h(`<p class="vr-fa">${esc(q.fa||'')}</p>`));};}
+      $('.vr-next',body).onclick=()=>{const p=score();sc[i]=p;vivaNote(q,p);save();dots[i].classList.add(p>=.85?'g':p>=.5?'m':'b');
+        $('.vr-pts',scr).textContent=(sc.reduce((a,b)=>a+(b||0),0)).toFixed(1).replace(/\.0$/,'');
+        if(p>=.85&&!FX.lite)try{const r=$('.vr-next',body).getBoundingClientRect();confetti(10,r.left+r.width/2,r.top);}catch(e){}
+        i++;if(i<qs.length){if(!FX.lite)$('.vr-stage',scr).animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260});ask();}else finish();};};
+    const finish=()=>{stopT();vivaHush();const tot=sc.reduce((a,b)=>a+(b||0),0),pct=Math.round(tot/qs.length*100),marks=Math.round(tot/qs.length*20)/2;const [g,line]=vivaGrade(tot/qs.length);
+      if(test){S.vivaTests=S.vivaTests||[];S.vivaTests.unshift({date:Date.now(),subj:App.subj,title,n:qs.length,pct,marks,grade:g});S.vivaTests=S.vivaTests.slice(0,40);}
+      addScore(Math.round(tot*5),'Viva');save();
+      $('.vr-pts',scr).textContent=String(marks);
+      $('.vr-stage',scr).classList.add('vr-end');bot.dataset.mood=pct>=70?'happy':pct>=50?'ok':'sad';tmr.remove();$('.vr-spk',scr).remove();
+      $('.vr-meta',scr).innerHTML=`<span>${test?'Viva test result':'Practice done'}</span>`;type(tq,`${g}. ${line}`);vivaSay(`${g}. ${line}`);
+      body.innerHTML=`<div class="vr-res"><div class="vr-grade g-${g.split(' ')[0].toLowerCase()}"><b>${marks}<small>/10</small></b><span>${g}</span></div>
+        <div class="vr-list">${qs.map((q,k)=>`<div class="vr-li"><span class="vr-lq">${esc(q.q)}</span><span class="pv-bar"><i style="width:${Math.round((sc[k]||0)*100)}%" class="${sc[k]>=.85?'done':sc[k]>=.5?'mid':''}"></i></span></div>`).join('')}</div>
+        <div class="vr-btns"><button class="btn ghost" id="vrBack">Back to Viva</button>${qs.some((q,k)=>sc[k]<.6)?'<button class="btn" id="vrShaky">Redo the shaky ones</button>':'<button class="btn" id="vrAgain">Another viva</button>'}</div></div>`;
+      if(pct>=85)confetti(50);
+      $('#vrBack',body).onclick=()=>App.back();
+      const sh=$('#vrShaky',body);sh&&(sh.onclick=()=>{App.stack.pop();vivaRun(qs.filter((q,k)=>sc[k]<.6),'p','Shaky answers');});
+      const ag=$('#vrAgain',body);ag&&(ag.onclick=()=>{App.stack.pop();const pool=VIVA.filter(q=>subjOf(q.ch)&&subjOf(q.ch).id===App.subj);vivaRun(vivaPick(pool,qs.length),mode,title);});};
+    ask();
+  },title,{});}
+function oracleSVG(e){return `<svg viewBox="0 0 120 130" class="ex-svg" aria-hidden="true"><ellipse cx="60" cy="124" rx="34" ry="5" class="ex-sh"/>
+  <g class="ex-body"><path d="M60 8c28 0 44 18 44 46v34c0 18-14 30-44 30S16 106 16 88V54C16 26 32 8 60 8z" fill="${e.c}"/>
+  <path d="M60 8c28 0 44 18 44 46v6C96 40 80 30 60 30S24 40 16 60v-6C16 26 32 8 60 8z" fill="#fff" opacity=".18"/>
+  <g class="vr-specs"><circle cx="44" cy="52" r="11" fill="none" stroke="#142027" stroke-width="2.4"/><circle cx="76" cy="52" r="11" fill="none" stroke="#142027" stroke-width="2.4"/><path d="M55 52h10" stroke="#142027" stroke-width="2.4"/></g>
+  <g class="ex-eyes"><ellipse cx="44" cy="52" rx="6" ry="7" fill="#fff"/><ellipse cx="76" cy="52" rx="6" ry="7" fill="#fff"/><circle cx="45" cy="54" r="3.2" fill="#142027"/><circle cx="77" cy="54" r="3.2" fill="#142027"/></g>
+  <path class="vr-brow" d="M34 38q10-5 20 0M66 38q10-5 20 0" stroke="#142027" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <ellipse class="ex-mouth" cx="60" cy="73" rx="7" ry="3" fill="#142027"/>
+  <g transform="translate(42 82) scale(1.5)" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".95">${e.g}</g></g></svg>`;}
 
 /* =================== v6.5: battery saver → Lite, and Easter eggs =================== */
 
